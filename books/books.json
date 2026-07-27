@@ -1,0 +1,17 @@
+{
+  "books": [
+    {
+      "slug": "little-prince",
+      "file": "books/little-prince.md",
+      "title": "어린 왕자",
+      "author": "앙투안 드 생텍쥐페리",
+      "translator": "",
+      "cover": "linear-gradient(160deg, #1b2a4a 0%, #2f4372 45%, #b98b46 120%)",
+      "accent": "#c9a24b",
+      "date": "2026-07-27",
+      "epigraph": "가장 중요한 건 눈에 보이지 않아.",
+      "chapters": 27,
+      "minutes": 57
+    }
+  ]
+}
