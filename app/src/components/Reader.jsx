@@ -110,14 +110,24 @@ function ScrollBody({ book, parsed, tocOpen, setTocOpen }) {
     return () => clearTimeout(id)
   }, [progress, current, book.slug])
 
-  // Restore scroll position once.
+  // Restore scroll position once. Handles cross-mode: if the last session was
+  // paged, land at the same relative point via saved pct.
   useEffect(() => {
     const p = getProgress(book.slug)
-    if (p?.mode === 'scroll' && p.y) {
-      requestAnimationFrame(() => window.scrollTo(0, p.y))
-    } else if (p?.chapter) {
-      requestAnimationFrame(() => document.getElementById(`ch-${p.chapter}`)?.scrollIntoView())
+    if (!p) return
+    const restore = () => {
+      if (p.mode === 'scroll' && p.y) {
+        window.scrollTo(0, p.y)
+      } else if (typeof p.pct === 'number' && p.pct > 0) {
+        const doc = document.documentElement
+        window.scrollTo(0, p.pct * (doc.scrollHeight - doc.clientHeight))
+      } else if (p.chapter) {
+        document.getElementById(`ch-${p.chapter}`)?.scrollIntoView()
+      }
     }
+    // Wait for fonts/layout so scrollHeight is final.
+    requestAnimationFrame(() => requestAnimationFrame(restore))
+    if (document.fonts?.ready) document.fonts.ready.then(restore)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
@@ -149,84 +159,125 @@ function ScrollBody({ book, parsed, tocOpen, setTocOpen }) {
   )
 }
 
-/* ---------------- Paged mode ---------------- */
+/* ---------------- Paged mode ----------------
+   A fixed-size window (.paged-viewport) frames the prose, which is laid out
+   in CSS columns exactly one viewport-width wide. Turning a page slides the
+   prose left by one column width — a real page turn. Page width is measured
+   from the live element so column width and the translate always agree
+   (the previous fixed 544px column caused clipping on phones). */
 function PagedBody({ book, parsed, tocOpen, setTocOpen, settings }) {
+  const viewportRef = useRef(null)
   const proseRef = useRef(null)
   const [page, setPage] = useState(0)
   const [pages, setPages] = useState(1)
-  const [pageW, setPageW] = useState(0)
+  const [stride, setStride] = useState(0) // real per-page slide distance (px)
+  const restored = useRef(false)
 
+  // Set the column width to the viewport's inner width, then measure the REAL
+  // column stride from the rendered layout. The browser's used column width can
+  // differ from the requested column-width (it distributes slack), so computing
+  // stride as colW+gap drifts a few px per page and clips text. Reading the
+  // actual distance between consecutive column boxes keeps the slide exact.
   const measure = useCallback(() => {
+    const vp = viewportRef.current
     const el = proseRef.current
-    if (!el) return
-    const gap = parseFloat(getComputedStyle(el).columnGap) || 0
-    const w = el.clientWidth + gap
-    setPageW(w)
-    const total = Math.max(1, Math.round(el.scrollWidth / w))
+    if (!vp || !el) return
+    const cs = getComputedStyle(vp)
+    const padX = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+    const inner = vp.clientWidth - padX
+    const g = Math.round(Math.min(Math.max(inner * 0.11, 24), 56))
+    el.style.setProperty('--col-w', `${inner}px`)
+    el.style.setProperty('--col-gap', `${g}px`)
+
+    // Column start positions, transform-independent (both offsets carry the
+    // same translate). Distinct lefts == one per column; even spacing == stride.
+    const base = el.getBoundingClientRect().left
+    const kids = el.querySelectorAll('p, .chapter-no, h1, .paged-head')
+    const lefts = [...new Set([...kids].map((k) => Math.round(k.getBoundingClientRect().left - base)))].sort((a, b) => a - b)
+    let st = inner + g // fallback
+    if (lefts.length >= 2) {
+      const diffs = lefts.slice(1).map((v, i) => v - lefts[i]).filter((d) => d > 4)
+      diffs.sort((a, b) => a - b)
+      if (diffs.length) st = diffs[Math.floor(diffs.length / 2)] // median gap = stride
+    }
+    const maxLeft = lefts.length ? lefts[lefts.length - 1] : 0
+    const total = Math.max(1, Math.round(maxLeft / st) + 1)
+    setStride(st)
     setPages(total)
+    return { stride: st, total }
   }, [])
 
+  // Re-measure on layout-affecting changes. Wait for fonts so wrapping is final.
   useEffect(() => {
-    // Wait for fonts/layout, then measure.
-    const t = setTimeout(measure, 60)
-    window.addEventListener('resize', measure)
-    if (document.fonts?.ready) document.fonts.ready.then(measure)
-    return () => { clearTimeout(t); window.removeEventListener('resize', measure) }
+    restored.current = false
+    let raf = requestAnimationFrame(() => requestAnimationFrame(measure))
+    const onResize = () => measure()
+    window.addEventListener('resize', onResize)
+    if (document.fonts?.ready) document.fonts.ready.then(() => measure())
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', onResize) }
   }, [measure, parsed, settings.sizeIdx, settings.font])
 
-  // Restore page once measured.
+  // Restore saved page once we know how many there are (run once per book).
   useEffect(() => {
+    if (restored.current || pages <= 1 || !stride) return
+    restored.current = true
     const p = getProgress(book.slug)
-    if (p?.mode === 'paged' && p.page && pages > 1) {
-      setPage(Math.min(p.page, pages - 1))
-    }
+    if (p?.mode === 'paged' && p.page) setPage(Math.min(p.page, pages - 1))
+    else if (p?.pct) setPage(Math.round(p.pct * (pages - 1)))
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pages])
+  }, [pages, stride])
 
+  // Persist progress (also readable by scroll mode via pct).
   useEffect(() => {
     saveProgress(book.slug, { pct: pages > 1 ? page / (pages - 1) : 0, page, mode: 'paged' })
   }, [page, pages, book.slug])
 
-  const go = useCallback((d) => setPage((p) => Math.min(Math.max(p + d, 0), pages - 1)), [pages])
+  const go = useCallback((d) => {
+    setPage((p) => Math.min(Math.max(p + d, 0), pages - 1))
+  }, [pages])
 
-  // Keyboard + swipe.
+  // Keyboard.
   useEffect(() => {
-    const key = (e) => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1) }
+    const key = (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1) }
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(-1) }
+    }
     window.addEventListener('keydown', key)
     return () => window.removeEventListener('keydown', key)
   }, [go])
 
+  // Swipe (horizontal) — ignore mostly-vertical drags.
   const touch = useRef(null)
-  const onTouchStart = (e) => { touch.current = e.touches[0].clientX }
+  const onTouchStart = (e) => { touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY } }
   const onTouchEnd = (e) => {
-    if (touch.current == null) return
-    const dx = e.changedTouches[0].clientX - touch.current
-    if (Math.abs(dx) > 45) go(dx < 0 ? 1 : -1)
+    if (!touch.current) return
+    const dx = e.changedTouches[0].clientX - touch.current.x
+    const dy = e.changedTouches[0].clientY - touch.current.y
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1)
     touch.current = null
   }
+  // Tap zones: right third → next, left third → prev, middle → nothing.
   const onTap = (e) => {
-    // tap right third → next, left third → prev
     const x = e.clientX / window.innerWidth
-    if (x > 0.66) go(1)
-    else if (x < 0.34) go(-1)
+    if (x > 0.68) go(1)
+    else if (x < 0.32) go(-1)
   }
 
   const jump = useCallback((i) => {
     setTocOpen(false)
     const target = document.getElementById(`ch-${i}`)
-    if (target && pageW) {
-      const offset = target.offsetLeft
-      setPage(Math.round(offset / pageW))
-    }
-  }, [pageW, setTocOpen])
+    if (target && stride) setPage(Math.round(target.offsetLeft / stride))
+  }, [stride, setTocOpen])
 
   const currentChapter = useMemo(() => {
-    if (!pageW) return 0
+    if (!stride) return 0
     const secs = proseRef.current?.querySelectorAll('.chapter') || []
     let cur = 0
-    secs.forEach((s, i) => { if (Math.floor(s.offsetLeft / pageW) <= page) cur = i })
+    secs.forEach((s, i) => { if (Math.round(s.offsetLeft / stride) <= page) cur = i })
     return cur
-  }, [page, pageW])
+  }, [page, stride])
+
+  const pct = pages > 1 ? (page / (pages - 1)) * 100 : 0
 
   return (
     <div
@@ -234,15 +285,13 @@ function PagedBody({ book, parsed, tocOpen, setTocOpen, settings }) {
       onTouchStart={onTouchStart}
       onTouchEnd={onTouchEnd}
       onClick={onTap}
-      style={{ '--page-h': '78dvh' }}
     >
-      <div className="wrap">
+      <div className="paged-viewport" ref={viewportRef}>
         <div
           className="prose"
           ref={proseRef}
-          style={{ transform: `translateX(-${page * pageW}px)` }}
+          style={{ transform: `translate3d(-${page * stride}px, 0, 0)` }}
         >
-          {/* First "page" head inlined for paged mode */}
           <PagedHead book={book} />
           <Chapters parsed={parsed} />
         </div>
@@ -250,7 +299,10 @@ function PagedBody({ book, parsed, tocOpen, setTocOpen, settings }) {
 
       <div className="pager" onClick={(e) => e.stopPropagation()}>
         <button className="iconbtn" onClick={() => go(-1)} disabled={page === 0} style={{ transform: 'scaleX(-1)' }} aria-label="이전"><Icon.Chevron /></button>
-        <span className="count">{page + 1} / {pages}</span>
+        <div className="pager-mid">
+          <span className="count">{page + 1} / {pages}</span>
+          <span className="track"><i style={{ width: `${pct}%` }} /></span>
+        </div>
         <button className="iconbtn" onClick={() => go(1)} disabled={page >= pages - 1} aria-label="다음"><Icon.Chevron /></button>
       </div>
 
@@ -261,10 +313,11 @@ function PagedBody({ book, parsed, tocOpen, setTocOpen, settings }) {
 
 function PagedHead({ book }) {
   return (
-    <div style={{ breakInside: 'avoid' }}>
-      {book.author && <div className="r-author" style={{ textAlign: 'center' }}>{book.author}</div>}
-      <h1 style={{ fontFamily: 'var(--font-display)', fontWeight: 600, fontSize: '2.4rem', textAlign: 'center', margin: '0.6rem 0 2rem' }}>{book.title}</h1>
-    </div>
+    <header className="paged-head" style={{ breakInside: 'avoid-column' }}>
+      {book.author && <div className="r-author">{book.author}</div>}
+      <h1>{book.title}</h1>
+      {book.epigraph && <div className="r-epi">“{book.epigraph}”</div>}
+    </header>
   )
 }
 

@@ -17,6 +17,7 @@
   --step: clamp(0.5rem, 2vw, 0.85rem);
   --radius: 14px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --topbar-h: calc(3.8rem + env(safe-area-inset-top));
 }
 
 /* ---- Light: warm paper ---- */
@@ -300,16 +301,51 @@ a { color: inherit; }
 .reveal .prose .chapter p { opacity: 0; transform: translateY(10px); transition: opacity 0.8s var(--ease), transform 0.8s var(--ease); }
 .reveal .prose .chapter p.seen { opacity: 1; transform: none; }
 
-/* ---- Paginated mode ---- */
-.paged .prose {
-  column-width: var(--reader-measure);
-  column-gap: calc(var(--step) * 4);
-  height: var(--page-h, 70vh);
+/* ---- Paginated mode ----
+   The viewport is a fixed window (overflow hidden). Inside it, the prose is
+   laid out as CSS columns whose width equals the viewport's inner width, so
+   each column is exactly one page. We translate the prose left by whole pages
+   and it glides — a real, booklike page turn. Column width is set inline from
+   JS (--col-w) after measuring, so the translate math always lines up. */
+/* Full-screen flex column: [topbar space] [viewport flex:1] [pager]. */
+.reader.paged {
+  position: fixed;
+  inset: 0;
+  height: 100dvh;
   overflow: hidden;
-  max-width: none;
-  transition: transform 0.4s var(--ease);
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--topbar-h);
 }
-.paged .prose .chapter-no { margin-top: 1.6em; }
+.paged-viewport {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  position: relative;
+  padding: clamp(1rem, 4vw, 2rem) clamp(1.1rem, 6vw, 2rem) clamp(0.4rem, 2vw, 1rem);
+}
+/* In paged mode the pager sits in flow as the bottom row, not overlaid. */
+.reader.paged .pager { position: static; flex: 0 0 auto; }
+.paged .prose {
+  column-width: var(--col-w, 20rem);
+  column-gap: var(--col-gap, 2.5rem);
+  column-fill: auto;
+  height: 100%;
+  max-width: none;
+  width: max-content;
+  transition: transform 0.55s cubic-bezier(0.33, 0.02, 0.15, 1);
+  will-change: transform;
+}
+.paged .prose.turning { opacity: 0.92; }
+.paged .prose .chapter-no { margin-top: 0.4em; }
+.paged .prose .chapter:first-child .chapter-no { margin-top: 0.4em; }
+/* soft page edge shadow so turns feel physical */
+.paged-viewport::after {
+  content: '';
+  position: absolute; top: 0; bottom: 0; right: 0; width: 28px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--ink) 6%, transparent));
+  pointer-events: none; opacity: 0.6;
+}
 .pager {
   position: fixed;
   bottom: 0; left: 0; right: 0;
@@ -321,7 +357,19 @@ a { color: inherit; }
   border-top: 1px solid var(--line);
   z-index: 20;
 }
-.pager .count { font-variant-numeric: tabular-nums; color: var(--ink-soft); min-width: 5rem; text-align: center; font-size: 0.9rem; }
+.pager-mid { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; min-width: 8rem; }
+.pager .count { font-variant-numeric: tabular-nums; color: var(--ink-soft); text-align: center; font-size: 0.85rem; letter-spacing: 0.04em; }
+.pager .track { width: 7rem; height: 2px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.pager .track i { display: block; height: 100%; background: var(--accent); transition: width 0.55s var(--ease); }
+
+/* Title page in paged mode — vertically centered on the first column */
+.paged-head { text-align: center; padding-top: 12%; }
+.paged-head .r-author { color: var(--ink-soft); letter-spacing: 0.06em; font-size: 0.9rem; }
+.paged-head h1 {
+  font-family: var(--font-display); font-weight: 600;
+  font-size: clamp(2.2rem, 9vw, 3rem); margin: 0.6rem 0 1.4rem; line-height: 1.1;
+}
+.paged-head .r-epi { font-family: var(--font-serif); font-style: italic; color: var(--ink-soft); line-height: 1.7; }
 
 /* ---- Reading progress bar ---- */
 .readbar {

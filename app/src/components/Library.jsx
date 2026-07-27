@@ -6,7 +6,7 @@ export default function Library({ books, onOpen }) {
       <header className="lib-hero rise">
         <div className="kicker">주간 책방</div>
         <h1>책방</h1>
-        <p>매주 한 편의 글을 조용히 들이는 곳. 서두르지 않고, 마음으로 읽습니다.</p>
+        <p>Weekly.</p>
       </header>
 
       {books.length === 0 ? (
