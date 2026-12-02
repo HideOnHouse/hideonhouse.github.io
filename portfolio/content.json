@@ -35,8 +35,8 @@
       "en": "ML engineer who takes models from analysis to production, and keeps them healthy in live service."
     },
     "statement": {
-      "ko": "Electronic Arts 서울에서 라이브 서비스 온라인 축구 게임의 ML을 맡고 있습니다. 원천 이벤트 로그에서 문제를 정의하고, 이탈·구매 예측 모델을 만들고, 배치와 실시간으로 서빙한 뒤 그 파이프라인을 직접 운영합니다. 소형 LLM 파인튜닝 R&D를 주도했고, 비용 모델을 근거로 플랫폼을 이전해 예상 컴퓨팅 비용을 크게 낮췄습니다. 잘 된 결과만큼 안 된 결과도 그대로 보고합니다.",
-      "en": "I'm an ML engineer at Electronic Arts in Seoul, working on a live-service online football game. I own models end to end: framing the problem from raw event logs, building churn and purchase prediction, serving it in batch and in real time, and running the pipelines afterward. I've led R&D on small fine-tuned language models, and sharply cut projected compute costs by migrating pipelines with a cost model in hand. I report what didn't work as plainly as what did."
+      "ko": "Electronic Arts 서울에서 라이브 서비스 게임의 ML을 맡고 있습니다. 원천 이벤트 로그에서 문제를 정의하고, 이탈·구매 예측 모델을 만들고, 배치와 실시간으로 서빙한 뒤 그 파이프라인을 직접 운영합니다. 소형 LLM 파인튜닝 R&D를 주도했고, 비용 모델을 근거로 플랫폼을 이전해 예상 컴퓨팅 비용을 크게 낮췄습니다. 잘 된 결과만큼 안 된 결과도 그대로 보고합니다.",
+      "en": "I'm an ML engineer at Electronic Arts in Seoul, working on a live-service game. I own models end to end: framing the problem from raw event logs, building churn and purchase prediction, serving it in batch and in real time, and running the pipelines afterward. I've led R&D on small fine-tuned language models, and sharply cut projected compute costs by migrating pipelines with a cost model in hand. I report what didn't work as plainly as what did."
     },
     "focus_areas": [
       {
@@ -78,8 +78,8 @@
         "en": "Turned raw game event logs into risk scores that live operations use every day."
       },
       "context": {
-        "ko": "라이브 서비스 온라인 축구 게임. 라이브 운영팀은 리텐션 액션을 할 대상을 플레이어가 떠나기 전에 알아야 했습니다.",
-        "en": "A live-service online football game. Live operations needed to know who to target with retention actions before players left, not after."
+        "ko": "라이브 서비스 게임. 라이브 운영팀은 리텐션 액션을 할 대상을 플레이어가 떠나기 전에 알아야 했습니다.",
+        "en": "A live-service game. Live operations needed to know who to target with retention actions before players left, not after."
       },
       "problem": {
         "ko": "이탈 직전이거나 결제로 전환될 플레이어를 미리 알려주는 신호가 없었고, 대응은 사후적이었습니다.",
