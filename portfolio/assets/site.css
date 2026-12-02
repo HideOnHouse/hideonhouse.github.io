@@ -1,7 +1,7 @@
 /* ==========================================================================
    HideOnHouse portfolio — one stylesheet, no build step.
    Concept: an engineer's lab notebook. Paper and ink, mono annotations,
-   one signal colour, and a ledger for the things that didn't work.
+   one signal colour, and a ledger of validated decisions.
    ========================================================================== */
 
 /* ---------- tokens ---------- */
@@ -324,7 +324,7 @@ main:focus { outline: none; }
   font-size: 0.72rem; line-height: 1.6; color: var(--ink-3);
   white-space: nowrap;
 }
-.tag--neg { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-ink); background: var(--accent-soft); }
+.tag--hl { border-color: color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent-ink); background: var(--accent-soft); }
 
 .stack { display: flex; flex-wrap: wrap; gap: 6px; }
 .stack li {
@@ -515,7 +515,7 @@ main:focus { outline: none; }
   .work__go { grid-column: 2; grid-row: 1; width: 36px; height: 36px; }
 }
 
-/* ---------- honest ledger (inverted band) ---------- */
+/* ---------- validation & decisions ledger (inverted band) ---------- */
 .band {
   background: var(--band-bg);
   color: var(--band-ink);
@@ -535,7 +535,7 @@ main:focus { outline: none; }
 .ledger { border-top: 1px solid var(--band-ink-2); counter-reset: led; }
 .ledger__row {
   display: grid;
-  grid-template-columns: 150px minmax(0, 0.9fr) minmax(0, 1.4fr) 64px;
+  grid-template-columns: 150px minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr) 56px;
   gap: 28px;
   padding: 24px 0;
   border-bottom: 1px solid var(--line);
@@ -551,12 +551,15 @@ main:focus { outline: none; }
   white-space: nowrap;
 }
 .ledger__verdict::before {
-  content: ""; width: 9px; height: 9px; flex: none;
-  background: linear-gradient(45deg, transparent 45%, currentColor 45% 55%, transparent 55%), linear-gradient(-45deg, transparent 45%, currentColor 45% 55%, transparent 55%);
+  content: ""; width: 9px; height: 5px; flex: none;
+  border-left: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor;
+  transform: rotate(-45deg) translateY(-1px);
 }
 .ledger__k { display: block; font-size: 0.68rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
-.ledger__tried p { font-weight: 600; line-height: 1.5; }
-.ledger__result p { color: var(--ink-2); line-height: 1.65; }
+.ledger__q p { font-weight: 600; line-height: 1.55; }
+.ledger__v p { color: var(--ink-2); line-height: 1.65; }
+.ledger__d { padding-left: 14px; border-left: 2px solid var(--accent); }
+.ledger__d p { line-height: 1.6; }
 .ledger__case {
   justify-self: end;
   display: inline-flex; align-items: center; gap: 4px;
@@ -566,11 +569,16 @@ main:focus { outline: none; }
   transition: color 0.2s, border-color 0.2s;
 }
 .ledger__case:hover { color: var(--accent-ink); border-color: var(--accent); }
+@media (max-width: 1120px) and (min-width: 861px) {
+  .ledger__row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px 28px; }
+  .ledger__verdict { grid-column: 1 / 3; grid-row: 1; }
+  .ledger__case { grid-column: 3; grid-row: 1; }
+}
 @media (max-width: 860px) {
-  .ledger__row { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; }
+  .ledger__row { grid-template-columns: minmax(0, 1fr) auto; gap: 14px 16px; }
   .ledger__verdict { grid-column: 1; grid-row: 1; }
   .ledger__case { grid-column: 2; grid-row: 1; }
-  .ledger__tried, .ledger__result { grid-column: 1 / -1; }
+  .ledger__q, .ledger__v, .ledger__d { grid-column: 1 / -1; }
 }
 
 /* ---------- timeline ---------- */
@@ -766,13 +774,19 @@ main:focus { outline: none; }
 }
 .note { margin-top: 12px; font-size: 0.72rem; color: var(--ink-3); }
 
-.case__sec--honest { padding: 24px; border-radius: 10px; background: var(--band-bg); color: var(--band-ink); --ink-2: var(--band-ink-2); --ink-3: var(--band-ink-2); --line: var(--band-line); --accent: var(--band-accent); --accent-ink: var(--band-accent); }
-.case__sec--honest .case__h { border-color: var(--band-line); }
-.misses { display: grid; gap: 18px; }
-.misses li { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 16px; align-items: start; }
-.misses__tried { font-weight: 600; margin-bottom: 4px; }
-.misses p:not(.misses__tried) { color: var(--ink-2); }
-@media (max-width: 560px) { .misses li { grid-template-columns: 1fr; gap: 8px; } }
+.case__sec--decisions { padding: 24px; border-radius: 10px; background: var(--band-bg); color: var(--band-ink); --ink: var(--band-ink); --ink-2: var(--band-ink-2); --ink-3: var(--band-ink-2); --line: var(--band-line); --accent: var(--band-accent); --accent-ink: var(--band-accent); }
+.case__sec--decisions .case__h { border-color: var(--band-line); }
+.calls { display: grid; gap: 26px; }
+.calls li { display: grid; gap: 12px; justify-items: start; }
+.calls li + li { padding-top: 22px; border-top: 1px solid var(--line); }
+.calls__dl { display: grid; gap: 10px; width: 100%; }
+.calls__dl > div { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 12px; }
+.calls__dl dt { font-size: 0.68rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.08em; padding-top: 0.35em; }
+.calls__dl dd { color: var(--ink-2); }
+.calls__dl > div:first-child dd { color: var(--ink); font-weight: 600; }
+.calls__d dt { color: var(--accent-ink) !important; }
+.calls__d dd { color: var(--ink) !important; }
+@media (max-width: 480px) { .calls__dl > div { grid-template-columns: 1fr; gap: 2px; } }
 
 .learn { display: grid; gap: 20px; }
 .learn li {
@@ -829,6 +843,6 @@ main:focus { outline: none; }
 /* ---------- print ---------- */
 @media print {
   .mast, .skip, .toc, .pager, .foot, .fig { display: none !important; }
-  .band, .case__sec--honest { background: none; color: inherit; }
+  .band, .case__sec--decisions { background: none; color: inherit; }
   body { background: #fff; color: #000; }
 }

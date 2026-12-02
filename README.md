@@ -51,8 +51,8 @@ Notes:
   or link is hidden. The build fails if the string `TODO` would appear in any output.
 - **Case studies**: each entry in `case_studies` gets a page at `/work/<id>/` and a
   row on the home page, in array order. Removing an entry deletes its folder on the next build.
-- **"What didn't work"**: `honest_results` entries reference a case `id`. They show in
-  the home-page ledger and in that case's page.
+- **Validation & decisions**: `decisions` entries (question → validation → decision) reference
+  a case `id`. They show in the home-page ledger and in that case's page.
 - **Public content only**: keep outcomes relative and leave out internal names,
   systems, people and raw metrics.
 - If the headline changes, refresh the social image with `node portfolio/tools/render-og.mjs`

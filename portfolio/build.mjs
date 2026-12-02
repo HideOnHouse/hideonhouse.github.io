@@ -72,7 +72,7 @@ const V = { css: hash('site.css'), js: hash('site.js') }
 const UI = {
   skip: { ko: '본문으로 건너뛰기', en: 'Skip to content' },
   navWork: { ko: '작업', en: 'Work' },
-  navHonest: { ko: '안 된 것', en: 'What didn’t work' },
+  navDecisions: { ko: '검증과 의사결정', en: 'Validation & decisions' },
   navTimeline: { ko: '연혁', en: 'Timeline' },
   navSkills: { ko: '기술', en: 'Skills' },
   navTalks: { ko: '발표', en: 'Talks' },
@@ -87,13 +87,14 @@ const UI = {
     en: 'Six case studies, each covering the context, my role, the approach, the outcome and what I learned.',
   },
   readCase: { ko: '사례 읽기', en: 'Read the case' },
-  honestTitle: { ko: '안 된 것도 기록합니다', en: 'What didn’t work, on the record' },
-  honestIntro: {
-    ko: '실패한 실험, 기각한 설계, 효과가 없었던 결과도 잘 된 결과와 같은 무게로 남깁니다. 그래야 다음 결정이 노이즈가 아니라 근거 위에서 이뤄집니다.',
-    en: 'Failed experiments, rejected designs and null results get written down as carefully as the wins, so the next decision rests on evidence rather than noise.',
+  decisionsTitle: { ko: '검증과 의사결정', en: 'Validation & decisions' },
+  decisionsIntro: {
+    ko: '질문을 가설로 세우고, 데이터로 검증한 뒤, 근거를 남겨 결정합니다. 사례 속 주요 결정을 그 과정과 함께 정리했습니다.',
+    en: 'Turn the question into a hypothesis, check it against data, then decide and write down why. Key calls from the cases, with how each was made.',
   },
-  colTried: { ko: '시도', en: 'Tried' },
-  colResult: { ko: '결과', en: 'Result' },
+  colQuestion: { ko: '질문', en: 'Question' },
+  colValidation: { ko: '검증', en: 'Validation' },
+  colDecision: { ko: '결정', en: 'Decision' },
   colCase: { ko: '사례', en: 'Case' },
   timelineTitle: { ko: '연혁', en: 'Timeline' },
   skillsTitle: { ko: '기술', en: 'Skills' },
@@ -133,7 +134,7 @@ const UI = {
   sRole: { ko: '내 역할', en: 'My role' },
   sApproach: { ko: '접근', en: 'Approach' },
   sOutcome: { ko: '결과', en: 'Outcome' },
-  sHonest: { ko: '안 된 것', en: 'What didn’t work' },
+  sDecisions: { ko: '검증과 의사결정', en: 'Validation & decisions' },
   sLearnings: { ko: '배운 점', en: 'Learnings' },
   sStack: { ko: '기술 스택', en: 'Stack' },
   prev: { ko: '이전 사례', en: 'Previous case' },
@@ -147,8 +148,8 @@ const UI = {
   // 404
   nfTitle: { ko: '페이지를 찾을 수 없습니다', en: 'Page not found' },
   nfBody: {
-    ko: '주소가 바뀌었거나 없는 페이지입니다. 이것도 일종의 무효과 결과네요.',
-    en: 'The address moved or never existed. Consider it a null result.',
+    ko: '주소가 바뀌었거나 없는 페이지입니다. 이 경로는 학습 데이터 분포 밖에 있었나 봅니다.',
+    en: 'The address moved or never existed. This route was outside the training distribution.',
   },
   nfHome: { ko: '홈으로', en: 'Back home' },
 }
@@ -160,7 +161,8 @@ const TALK_TYPE = {
 }
 
 const TAG_LABEL = {
-  'negative-result': { ko: '부정적 결과 기록', en: 'negative result' },
+  decision: { ko: '의사결정', en: 'decision' },
+  validation: { ko: '검증', en: 'validation' },
   'tabular-ml': 'tabular ML',
   'r-and-d': 'R&D',
   'fine-tuning': 'fine-tuning',
@@ -170,6 +172,7 @@ const TAG_LABEL = {
   onnx: 'ONNX',
   mlops: 'MLOps',
 }
+const TAG_HL = new Set(['decision', 'validation'])
 const tagLabel = (tag) => TAG_LABEL[tag] ?? tag.replace(/-/g, ' ')
 
 /* -------------------------------------------------------------- profile */
@@ -250,7 +253,7 @@ function masthead({ home }) {
   const h = home ? '' : '/'
   const nav = [
     ['work', UI.navWork],
-    ['honest', UI.navHonest],
+    ['decisions', UI.navDecisions],
     ['timeline', UI.navTimeline],
     ['skills', UI.navSkills],
     ['talks', UI.navTalks],
@@ -379,7 +382,6 @@ function workList() {
     ${secHead('01', 'work', UI.workTitle, UI.workIntro)}
     <ol class="work">
       ${CASES.map((c, i) => {
-        const neg = c.tags.includes('negative-result')
         return `<li class="work__item reveal">
         <a class="work__link" href="/work/${c.id}/">
           <span class="work__num mono" aria-hidden="true">${pad(i + 1)}</span>
@@ -390,7 +392,7 @@ function workList() {
           </div>
           <span class="work__meta mono">
             <span class="work__period">${t(periodObj(c.period))}</span>
-            <span class="work__tags">${c.tags.map((tg) => `<span class="tag${tg === 'negative-result' ? ' tag--neg' : ''}">${t(tagLabel(tg))}</span>`).join('')}</span>
+            <span class="work__tags">${c.tags.map((tg) => `<span class="tag${TAG_HL.has(tg) ? ' tag--hl' : ''}">${t(tagLabel(tg))}</span>`).join('')}</span>
           </span>
           <span class="work__go" aria-hidden="true">${ICON.arrow}</span>
         </a>
@@ -401,18 +403,19 @@ function workList() {
 </section>`
 }
 
-function honest() {
-  return `<section class="sec band" id="honest" aria-labelledby="honest-title">
+function decisions() {
+  return `<section class="sec band" id="decisions" aria-labelledby="decisions-title">
   <div class="wrap">
-    ${secHead('02', 'honest', UI.honestTitle, UI.honestIntro)}
+    ${secHead('02', 'decisions', UI.decisionsTitle, UI.decisionsIntro)}
     <ol class="ledger">
-      ${C.honest_results.map((r) => {
+      ${C.decisions.map((r) => {
         const c = CASES.find((x) => x.id === r.case)
         return `<li class="ledger__row reveal">
-        <span class="ledger__verdict mono">${t(r.verdict)}</span>
-        <div class="ledger__tried"><span class="ledger__k mono">${t(UI.colTried)}</span>${bi('p', r.tried)}</div>
-        <div class="ledger__result"><span class="ledger__k mono">${t(UI.colResult)}</span>${bi('p', r.result)}</div>
-        <a class="ledger__case mono" href="/work/${c.id}/#honest"><span class="sr">${t(UI.caseLabel)} </span>${caseNum(c.id)}${ICON.arrow}<span class="sr">: ${t(c.title)}</span></a>
+        <span class="ledger__verdict mono">${t(r.label)}</span>
+        <div class="ledger__q"><span class="ledger__k mono">${t(UI.colQuestion)}</span>${bi('p', r.question)}</div>
+        <div class="ledger__v"><span class="ledger__k mono">${t(UI.colValidation)}</span>${bi('p', r.validation)}</div>
+        <div class="ledger__d"><span class="ledger__k mono">${t(UI.colDecision)}</span>${bi('p', r.decision)}</div>
+        <a class="ledger__case mono" href="/work/${c.id}/#decisions"><span class="sr">${t(UI.caseLabel)} </span>${caseNum(c.id)}${ICON.arrow}<span class="sr">: ${t(c.title)}</span></a>
       </li>`
       }).join('\n      ')}
     </ol>
@@ -530,7 +533,7 @@ function buildHome() {
   }
   return page(
     { title, desc, path: '/', jsonld, home: true, bodyClass: 'is-home' },
-    [hero(), workList(), honest(), timeline(), skills(), talks(), other(), education(), contact()].filter(Boolean).join('\n')
+    [hero(), workList(), decisions(), timeline(), skills(), talks(), other(), education(), contact()].filter(Boolean).join('\n')
   )
 }
 
@@ -540,7 +543,7 @@ function buildCase(c, i) {
   const n = pad(i + 1)
   const prev = CASES[(i - 1 + CASES.length) % CASES.length]
   const next = CASES[(i + 1) % CASES.length]
-  const misses = C.honest_results.filter((r) => r.case === c.id)
+  const calls = C.decisions.filter((r) => r.case === c.id)
   const sections = [
     ['context', UI.sContext, bi('p', c.context)],
     ['problem', UI.sProblem, bi('p', c.problem)],
@@ -555,11 +558,11 @@ function buildCase(c, i) {
       UI.sOutcome,
       `<ul class="outcomes">${c.outcome.map((o) => `<li>${bi('p', o)}</li>`).join('')}</ul>${bi('p', UI.outcomeNote, 'class="note mono"')}`,
     ],
-    misses.length && [
-      'honest',
-      UI.sHonest,
-      `<ul class="misses">${misses
-        .map((r) => `<li><span class="ledger__verdict mono">${t(r.verdict)}</span><div>${bi('p', r.tried, 'class="misses__tried"')}${bi('p', r.result)}</div></li>`)
+    calls.length && [
+      'decisions',
+      UI.sDecisions,
+      `<ul class="calls">${calls
+        .map((r) => `<li><span class="ledger__verdict mono">${t(r.label)}</span><dl class="calls__dl"><div><dt class="mono">${t(UI.colQuestion)}</dt><dd>${t(r.question)}</dd></div><div><dt class="mono">${t(UI.colValidation)}</dt><dd>${t(r.validation)}</dd></div><div class="calls__d"><dt class="mono">${t(UI.colDecision)}</dt><dd>${t(r.decision)}</dd></div></dl></li>`)
         .join('')}</ul>`,
     ],
     ['learnings', UI.sLearnings, `<ul class="learn">${c.learnings.map((x) => `<li>${bi('p', x)}</li>`).join('')}</ul>`],
@@ -586,7 +589,7 @@ function buildCase(c, i) {
       <dl class="facts reveal">
         <div><dt class="mono">${t(UI.period)}</dt><dd class="mono">${t(periodObj(c.period))}</dd></div>
         <div class="facts__wide"><dt class="mono">${t(UI.sRole)}</dt><dd>${t(c.role)}</dd></div>
-        <div><dt class="mono">${t(UI.tags)}</dt><dd><span class="work__tags">${c.tags.map((tg) => `<span class="tag${tg === 'negative-result' ? ' tag--neg' : ''}">${t(tagLabel(tg))}</span>`).join('')}</span></dd></div>
+        <div><dt class="mono">${t(UI.tags)}</dt><dd><span class="work__tags">${c.tags.map((tg) => `<span class="tag${TAG_HL.has(tg) ? ' tag--hl' : ''}">${t(tagLabel(tg))}</span>`).join('')}</span></dd></div>
       </dl>
     </div>
   </header>
@@ -598,7 +601,7 @@ function buildCase(c, i) {
     <div class="case__body">
       ${sections
         .map(
-          ([id, l, html], k) => `<section class="case__sec reveal${id === 'honest' ? ' case__sec--honest' : ''}" id="${id}" aria-labelledby="${id}-h">
+          ([id, l, html], k) => `<section class="case__sec reveal${id === 'decisions' ? ' case__sec--decisions' : ''}" id="${id}" aria-labelledby="${id}-h">
         <h2 class="case__h" id="${id}-h"><span class="case__hn mono" aria-hidden="true">${pad(k + 1)}</span>${t(l)}</h2>
         ${html}
       </section>`
@@ -621,7 +624,7 @@ function build404() {
   const body = `<section class="nf">
   <div class="wrap nf__in">
     <p class="nf__code display" aria-hidden="true">404</p>
-    <p class="eyebrow mono"><span class="pulse pulse--off" aria-hidden="true"></span>status: not found · p &gt; 0.05</p>
+    <p class="eyebrow mono"><span class="pulse pulse--off" aria-hidden="true"></span>status: 404 · out of distribution</p>
     <h1 class="nf__title">${t(UI.nfTitle)}</h1>
     ${bi('p', UI.nfBody, 'class="lede"')}
     <ul class="cta">
