@@ -4,7 +4,8 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "portfolio": "node portfolio/build.mjs",
-    "portfolio:og": "node portfolio/tools/render-og.mjs"
+    "build": "node tools/build.mjs",
+    "og": "node tools/og.mjs",
+    "qa": "node tools/qa.mjs"
   }
 }

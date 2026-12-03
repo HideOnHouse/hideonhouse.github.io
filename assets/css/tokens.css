@@ -1,0 +1,136 @@
+/* Metric-matched local fallbacks: shown while the CDN fonts load (font-display: swap), so the swap barely shifts layout */
+@font-face { font-family: "Pretendard Fallback"; src: local("Apple SD Gothic Neo"), local("Malgun Gothic"), local("Noto Sans KR"), local("Arial"); size-adjust: 97%; ascent-override: 95%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Hahmlet Fallback"; src: local("AppleMyungjo"), local("Batang"), local("Noto Serif KR"), local("Georgia"); size-adjust: 100%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
+@font-face { font-family: "JetBrains Mono Fallback"; src: local("Menlo"), local("Consolas"), local("Courier New"); size-adjust: 102%; ascent-override: 100%; descent-override: 30%; line-gap-override: 0%; }
+/* ==========================================================================
+   Tokens — the single source of truth. See /DESIGN.md for rationale.
+   ========================================================================== */
+
+:root {
+  /* ---- Type families -------------------------------------------------- */
+  --font-sans: "Pretendard Variable", Pretendard, "Pretendard Fallback", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", system-ui, sans-serif;
+  --font-display: "Hahmlet", "Hahmlet Fallback", "Pretendard Variable", "Noto Serif KR", Georgia, serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Pretendard Variable", monospace;
+
+  /* ---- Type scale: fluid between 375px and 1440px viewports ---------- */
+  --fs-micro: 0.6875rem;                                   /* 11  mono labels */
+  --fs-xs:    0.75rem;                                     /* 12 */
+  --fs-sm:    0.875rem;                                    /* 14 */
+  --fs-body:  clamp(1rem, 0.96rem + 0.17vw, 1.0625rem);    /* 16 → 17 */
+  --fs-lead:  clamp(1.125rem, 1.03rem + 0.4vw, 1.375rem);  /* 18 → 22 */
+  --fs-h3:    clamp(1.1875rem, 1.12rem + 0.3vw, 1.375rem); /* 19 → 22 */
+  --fs-h2:    clamp(1.625rem, 1.33rem + 1.25vw, 2.5rem);   /* 26 → 40 */
+  --fs-h1:    clamp(2rem, 1.5rem + 2.1vw, 3.5rem);         /* 32 → 56 */
+  --fs-display: clamp(2.125rem, 1.4rem + 3.1vw, 4.25rem);  /* 34 → 68 */
+  --fs-num:   clamp(1.75rem, 1.5rem + 1vw, 2.5rem);        /* readout numerals */
+
+  --lh-tight: 1.16;
+  --lh-snug: 1.34;
+  --lh-body: 1.72;     /* Hangul needs more leading than Latin */
+  --track-display: -0.035em;
+  --track-h: -0.025em;
+  --track-mono: 0.02em;
+  --track-caps: 0.09em;
+
+  /* ---- Space: 4px base ------------------------------------------------ */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 128px;
+  --section-y: clamp(56px, 6vw, 96px);
+
+  /* ---- Layout --------------------------------------------------------- */
+  --max: 1320px;
+  --gutter: clamp(20px, 4.2vw, 60px);
+  --col-gap: clamp(16px, 1.8vw, 24px);
+  --nav-h: 64px;
+
+  /* ---- Shape ---------------------------------------------------------- */
+  --r-xs: 4px; --r-sm: 8px; --r-md: 14px; --r-lg: 22px; --r-pill: 999px;
+
+  /* ---- Motion --------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);      /* entrances, reveals */
+  --ease-std: cubic-bezier(0.2, 0, 0, 1);         /* state changes */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);  /* things that travel */
+  --d-1: 120ms;  /* hover, press */
+  --d-2: 220ms;  /* state, toggles */
+  --d-3: 420ms;  /* panels, chart transitions */
+  --d-4: 720ms;  /* reveal on scroll */
+  --d-5: 1400ms; /* diagram edge draw */
+
+  /* ---- Color: light (default) ----------------------------------------- */
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --bg-2: #ecE9e0;
+  --surface: #fbfaf6;
+  --surface-2: #f1efe8;
+  --ink: #15140f;
+  --ink-2: #47443c;
+  --ink-3: #6b675d;
+  --ink-4: #a9a498;
+  --line: rgb(21 20 15 / 0.11);
+  --line-2: rgb(21 20 15 / 0.2);
+  --accent: #e0461c;          /* signal: churn, focus, the one hot thing */
+  --accent-ink: #b5340d;      /* accent as text on light: 4.9:1 on --bg */
+  --accent-wash: rgb(224 70 28 / 0.09);
+  --cool: #3f63b0;            /* the other class: retained */
+  --cool-wash: rgb(63 99 176 / 0.1);
+  --on-accent: #fff8f3;
+  --shadow-1: 0 1px 0 rgb(21 20 15 / 0.04), 0 1px 2px rgb(21 20 15 / 0.05);
+  --shadow-2: 0 1px 0 rgb(21 20 15 / 0.04), 0 12px 32px -12px rgb(21 20 15 / 0.18);
+  --grain-opacity: 0.035;
+  /* sequential ramp for tiers 1→5: one hue, light → dark */
+  --tier-1: #e9d9cf; --tier-2: #e8b39c; --tier-3: #e88a66; --tier-4: #e0602f; --tier-5: #b8340e;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0d0d0c;
+  --bg-2: #131311;
+  --surface: #151513;
+  --surface-2: #1c1c19;
+  --ink: #edeae2;
+  --ink-2: #b9b4a8;
+  --ink-3: #8f8a7e;
+  --ink-4: #5a574f;
+  --line: rgb(237 234 226 / 0.09);
+  --line-2: rgb(237 234 226 / 0.17);
+  --accent: #f2602f;
+  --accent-ink: #ff8a5c;
+  --accent-wash: rgb(242 96 47 / 0.12);
+  --cool: #6f8fd6;
+  --cool-wash: rgb(111 143 214 / 0.13);
+  --on-accent: #160a05;
+  --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
+  --shadow-2: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -16px rgb(0 0 0 / 0.7);
+  --grain-opacity: 0.05;
+  --tier-1: #3a2a23; --tier-2: #6b3725; --tier-3: #a7472a; --tier-4: #e0582c; --tier-5: #ff8d62;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0d0d0c;
+    --bg-2: #131311;
+    --surface: #151513;
+    --surface-2: #1c1c19;
+    --ink: #edeae2;
+    --ink-2: #b9b4a8;
+    --ink-3: #8f8a7e;
+    --ink-4: #5a574f;
+    --line: rgb(237 234 226 / 0.09);
+    --line-2: rgb(237 234 226 / 0.17);
+    --accent: #f2602f;
+    --accent-ink: #ff8a5c;
+    --accent-wash: rgb(242 96 47 / 0.12);
+    --cool: #6f8fd6;
+    --cool-wash: rgb(111 143 214 / 0.13);
+    --on-accent: #160a05;
+    --shadow-1: 0 1px 0 rgb(0 0 0 / 0.3);
+    --shadow-2: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 18px 40px -16px rgb(0 0 0 / 0.7);
+    --grain-opacity: 0.05;
+    --tier-1: #3a2a23; --tier-2: #6b3725; --tier-3: #a7472a; --tier-4: #e0582c; --tier-5: #ff8d62;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-1: 0ms; --d-2: 0ms; --d-3: 0ms; --d-4: 0ms; --d-5: 0ms; }
+}

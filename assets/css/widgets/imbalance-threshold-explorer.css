@@ -1,0 +1,55 @@
+/* ==========================================================================
+   Widget: class weight and cut lines on imbalanced data (needs tokens.css + site.css)
+   ========================================================================== */
+.itx { padding: clamp(20px, 3vw, 40px); }
+.itx-top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-6); align-items: start; }
+.itx-ctls { grid-column: 1 / span 7; display: grid; grid-template-columns: 1fr 1fr; gap: 18px var(--col-gap); }
+.itx-ctls .ctl-row { grid-column: 1 / -1; }
+.itx-ctls .ctl[data-k="t"] { grid-column: 1 / -1; }
+.itx-cm { grid-column: 9 / span 4; }
+.itx-h { font-size: var(--fs-sm); font-weight: 650; margin-bottom: 10px; display: flex; justify-content: space-between; gap: 8px; }
+.cm { display: grid; grid-template-columns: auto 1fr 1fr; gap: 4px; font-size: var(--fs-xs); }
+.cm-h { color: var(--ink-3); text-align: center; padding: 2px 4px; align-self: end; }
+.cm-r { text-align: right; align-self: center; padding-right: 8px; }
+.cm-c { --a: 0; position: relative; display: grid; place-items: center; height: 62px; border-radius: var(--r-sm); font: 500 var(--fs-num-sm, 1.15rem) var(--font-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; background: var(--surface-2); overflow: hidden; isolation: isolate; }
+.cm-c::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: calc(0.15 + var(--a) * 1.6); transition: opacity var(--d-3) var(--ease-std); }
+.cm-c.is-tp::before { background: var(--accent); }
+.cm-c.is-fn::before { background: var(--accent); opacity: calc(0.06 + var(--a) * 0.9); }
+.cm-c.is-fp::before { background: var(--cool); opacity: calc(0.06 + var(--a) * 0.9); }
+.cm-c.is-tn::before { background: var(--cool); }
+.itx-insight { display: flex; gap: 12px; align-items: flex-start; margin: var(--s-6) 0 var(--s-5); padding: 14px 16px; background: var(--surface-2); border-radius: var(--r-sm); font-size: var(--fs-sm); line-height: 1.6; min-height: 3.4em; }
+.itx-main { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); row-gap: var(--s-6); }
+.itx-hist { grid-column: 1 / span 8; min-width: 0; }
+.itx-bars { grid-column: 9 / span 4; }
+.itx figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.itx-plot { width: 100%; min-height: 230px; }
+.itx-plot svg { display: block; overflow: visible; }
+.itx-n { fill: var(--cool); opacity: 0.3; transition: opacity var(--d-2); }
+.itx-n.is-on { opacity: 0.9; }
+.itx-p { fill: var(--accent); opacity: 0.3; transition: opacity var(--d-2); }
+.itx-p.is-on { opacity: 1; }
+.itx-bin.is-hot .itx-n, .itx-bin.is-hot .itx-p { opacity: 1; }
+.itx-cut { stroke-width: 1; stroke-dasharray: 3 3; }
+.itx-cut.is-f2 { stroke: var(--accent-ink); }
+.itx-cut.is-f08 { stroke: var(--cool); }
+.itx-cut-t { font-size: 10px; font-weight: 600; }
+.itx-cut-t.is-f2 { fill: var(--accent-ink); }
+.itx-cut-t.is-f08 { fill: var(--cool); }
+.itx-m { display: grid; gap: 12px; }
+.itx-r { display: grid; grid-template-columns: 5.2em 1fr; align-items: center; gap: 10px; }
+.itx-r dt { font-size: var(--fs-xs); color: var(--ink-3); }
+.itx-r dd { display: grid; grid-template-columns: 1fr 3.4em; align-items: center; gap: 10px; }
+.itx-r .v { text-align: right; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
+.itx-bar { height: 6px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.itx-bar i { display: block; height: 100%; background: var(--ink-2); transform-origin: left; transition: transform var(--d-3) var(--ease-out); }
+.itx-r.is-recall .itx-bar i, .itx-r.is-f2 .itx-bar i { background: var(--accent); }
+.itx-r.is-precision .itx-bar i, .itx-r.is-f08 .itx-bar i { background: var(--cool); }
+.itx-r.is-accuracy dt, .itx-r.is-accuracy .v { color: var(--ink-3); }
+@media (max-width: 900px) {
+  .itx-ctls, .itx-cm, .itx-hist, .itx-bars { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .itx-ctls { grid-template-columns: 1fr; }
+  .cm-c { height: 52px; }
+}
+@media (prefers-reduced-motion: reduce) { .itx * { transition: none !important; } }
