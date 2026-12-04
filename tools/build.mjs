@@ -56,7 +56,7 @@ const icons = {
 }
 const brandMark = `<svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect class="bm-box" x="1" y="1" width="22" height="22" rx="6"/><path class="bm-cut" d="M23 9.5V17a6 6 0 0 1-6 6H8.6Z"/></svg>`
 
-const OG_ALT = `${NAME} · ML 엔지니어 카드. 문구 "라벨 정의부터 실시간 서빙, 장애 대응까지. 측정한 근거로 결정합니다."와 이탈·구매 예측 파이프라인 구성도 축소판.`
+const OG_ALT = `${NAME} · ML 엔지니어 카드. 문구 "라벨 정의부터 실시간 서빙, 장애 대응까지. 측정한 근거로 결정한다."와 이탈·구매 예측 파이프라인 구성도 축소판.`
 
 /* ---- head / nav / footer -------------------------------------------------- */
 function head({ title, desc, path, css = [], noindex = false, type = 'website' }) {
@@ -132,7 +132,7 @@ function footer() {
   return `<footer class="footer"><div class="wrap">
   <p>© 2026 ${esc(NAME)} · ${L(P.role)} · ${L(P.location)}</p>
   <p class="fl"><a class="link" href="${P.links.github}" rel="me">GitHub</a><a class="link" href="#main">${L({ ko: '맨 위로', en: 'Back to top' })} ↑</a></p>
-  <p class="muted">${L({ ko: '사이트의 모든 시각화는 합성 데이터로 그린 예시이며 실제 지표가 아닙니다.', en: 'Every visualization on this site uses synthetic data for illustration; none show real metrics.' })}</p>
+  <p class="muted">${L({ ko: '사이트의 모든 시각화는 합성 데이터로 그린 예시이며 실제 지표가 아니다.', en: 'Every visualization on this site uses synthetic data for illustration; none show real metrics.' })}</p>
 </div></footer>`
 }
 
@@ -353,10 +353,10 @@ function home() {
 
   /* -- about this site */
   const colophon = [
-    { ko: '프레임워크와 런타임 의존성 없이, 정적 HTML과 바닐라 ES 모듈로 만들었습니다. 빌드 스크립트 하나가 콘텐츠 JSON에서 모든 페이지를 생성합니다.', en: 'Static HTML and vanilla ES modules, no framework and no runtime dependencies. One build script generates every page from a content JSON file.' },
-    { ko: '모든 차트는 고정 시드로 브라우저에서 만든 합성 데이터입니다. 실제 지표는 쓰지 않았습니다.', en: 'Every chart runs on synthetic data generated in the browser from a fixed seed. No real metrics are used.' },
-    { ko: 'JavaScript 없이도 모든 내용을 읽을 수 있습니다. 도식은 연결 목록으로 대체됩니다.', en: 'Everything reads without JavaScript: diagrams fall back to a list of connections.' },
-    { ko: '동작 줄이기 설정을 따르고, 키보드로 모든 컨트롤을 조작할 수 있으며, 라이트·다크와 한국어·영어를 지원합니다.', en: 'It honours reduced-motion settings, every control works from the keyboard, and it has light and dark themes in Korean and English.' },
+    { ko: '프레임워크와 런타임 의존성 없이 정적 HTML과 바닐라 ES 모듈로 구성했다. 빌드 스크립트 하나가 콘텐츠 JSON에서 모든 페이지를 생성한다.', en: 'Static HTML and vanilla ES modules, no framework and no runtime dependencies. One build script generates every page from a content JSON file.' },
+    { ko: '모든 차트는 고정 시드로 브라우저에서 생성한 합성 데이터다. 실제 지표는 사용하지 않았다.', en: 'Every chart runs on synthetic data generated in the browser from a fixed seed. No real metrics are used.' },
+    { ko: 'JavaScript 없이도 모든 내용을 읽을 수 있다. 도식은 연결 목록으로 대체된다.', en: 'Everything reads without JavaScript: diagrams fall back to a list of connections.' },
+    { ko: '동작 줄이기 설정을 따르고, 모든 컨트롤을 키보드로 조작할 수 있으며, 라이트·다크 테마와 한국어·영어를 지원한다.', en: 'It honours reduced-motion settings, every control works from the keyboard, and it has light and dark themes in Korean and English.' },
   ]
 
   const contacts = contactLinks()
@@ -382,8 +382,8 @@ ${nav('')}
       <figcaption class="wrap pipe-foot">
         <div class="pf-l">
           ${legend}
-          <p class="pf-cap" id="pipe-cap">${L({ ko: '플레이어 이벤트가 점수와 위험 등급이 되는 과정을 합성 데이터로 재현한 예시입니다. 실제 모델이나 지표가 아닙니다.', en: 'An illustration, on synthetic data, of player events becoming a score and a risk tier. Not the production model or its metrics.' })}</p>
-          <p class="nojs-note">${L({ ko: 'JavaScript를 켜면 이 파이프라인이 실시간으로 움직이고, 플레이어 한 명을 골라 따라갈 수 있습니다.', en: 'With JavaScript on, this pipeline runs live and you can follow a single player through it.' })}</p>
+          <p class="pf-cap" id="pipe-cap">${L({ ko: '플레이어 이벤트가 점수와 위험 등급이 되는 과정을 합성 데이터로 재현한 예시. 실제 모델이나 지표가 아님.', en: 'An illustration, on synthetic data, of player events becoming a score and a risk tier. Not the production model or its metrics.' })}</p>
+          <p class="nojs-note">${L({ ko: 'JavaScript를 켜면 이 파이프라인이 실시간으로 동작하며, 플레이어 한 명을 골라 추적할 수 있다.', en: 'With JavaScript on, this pipeline runs live and you can follow a single player through it.' })}</p>
         </div>
         <div class="pf-r js-only">
           <button class="btn is-small is-ghost" type="button" data-act="follow">${icons.target}${L({ ko: '한 명 따라가기', en: 'Follow a player' })}</button>
@@ -402,7 +402,7 @@ ${nav('')}
 
   <section class="section" id="decisions">
     <div class="wrap">
-      <div class="sec-head">${idx('02', '검증과 의사결정', 'Validation and decisions')}<h2>${L({ ko: '무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나', en: 'What was asked, what settled it, what was chosen' })}</h2></div>
+      <div class="sec-head">${idx('02', '검증과 의사결정', 'Validation and decisions')}<h2>${L({ ko: '질문, 근거, 선택', en: 'What was asked, what settled it, what was chosen' })}</h2></div>
       <div class="ledger" data-ledger>
         <div class="dec-bar js-only"><span class="dec-count">${L({ ko: `결정 ${content.decisions.length}개 · 사례 ${new Set(content.decisions.map((d) => d.case)).size}개`, en: `${content.decisions.length} decisions · ${new Set(content.decisions.map((d) => d.case)).size} cases` })}</span><button class="btn is-small is-ghost" type="button" data-expand aria-pressed="false">${L({ ko: '모두 펼치기', en: 'Expand all' })}</button></div>
         <div class="ldg-list">${ledger}</div>
@@ -448,7 +448,7 @@ ${nav('')}
     <div class="wrap">
       <div class="sec-head">${idx('07', '연락', 'Contact')}</div>
       <a class="contact-a" href="${P.links.github}" rel="me">
-        <span class="contact-k">${icons.gh}${L({ ko: '코드와 연락은 GitHub에서', en: 'Code and contact on GitHub' })}</span>
+        <span class="contact-k">${icons.gh}${L({ ko: '코드와 연락: GitHub', en: 'Code and contact on GitHub' })}</span>
         <span class="contact-t">github.com/${esc(P.links.github.split('/').pop())}</span>
         <span class="arrow" aria-hidden="true">${icons.arrow}</span>
       </a>
@@ -495,7 +495,7 @@ function archBlock(cs) {
     </div>
     <div class="arch-panel js-only" aria-live="polite">
       <p class="label">${L({ ko: '노드', en: 'Node' })}</p>
-      <p class="ap-hint">${L({ ko: '노드에 마우스를 올리거나 Tab으로 이동하면 입력·출력 흐름과 담당이 여기에 나옵니다. 화살표 키로 노드 사이를 이동할 수 있습니다.', en: 'Hover a node, or Tab to it, to see its inputs, outputs and who built it. Arrow keys move between nodes.' })}</p><p class="ap-hint-touch">${L({ ko: '노드를 탭하면 입력·출력 흐름과 담당이 나옵니다.', en: 'Tap a node to see its inputs, outputs and owner.' })}</p>
+      <p class="ap-hint">${L({ ko: '노드에 마우스를 올리거나 Tab으로 이동하면 입력·출력 흐름과 담당이 여기에 표시된다. 화살표 키로 노드 사이를 이동할 수 있다.', en: 'Hover a node, or Tab to it, to see its inputs, outputs and who built it. Arrow keys move between nodes.' })}</p><p class="ap-hint-touch">${L({ ko: '노드를 탭하면 입력·출력 흐름과 담당이 표시된다.', en: 'Tap a node to see its inputs, outputs and owner.' })}</p>
     </div>
     <script type="application/json">${JSON.stringify(edges).replace(/</g, '\\u003c')}</script>
   </div>`
@@ -534,7 +534,7 @@ function iterBlock(cs) {
         </details>
       </li>`).join('')}</ol>`
   return `<div class="tl" data-tl>${ruler}
-      <div class="tl-bar js-only"><span class="dec-count">${L({ ko: '제목과 이유만 보입니다. 항목을 열면 무엇을 바꿨는지 나옵니다.', en: 'Titles and reasons shown; open an entry for what changed.' })}</span><button class="btn is-small is-ghost" type="button" data-expand aria-pressed="false">${L({ ko: '모두 펼치기', en: 'Expand all' })}</button></div>
+      <div class="tl-bar js-only"><span class="dec-count">${L({ ko: '제목과 이유만 표시. 항목을 열면 변경 내용 확인 가능', en: 'Titles and reasons shown; open an entry for what changed.' })}</span><button class="btn is-small is-ghost" type="button" data-expand aria-pressed="false">${L({ ko: '모두 펼치기', en: 'Expand all' })}</button></div>
       ${list}</div>`
 }
 
@@ -608,7 +608,7 @@ ${nav('work')}
 
   <section class="section" id="ownership">
     <div class="wrap">
-      <div class="sec-head">${S('담당', 'Ownership')}<h2>${L({ ko: '직접 한 일과 함께 한 일', en: 'What I did, and what I did with others' })}</h2></div>
+      <div class="sec-head">${S('담당', 'Ownership')}<h2>${L({ ko: '직접 수행한 일과 함께 수행한 일', en: 'What I did, and what I did with others' })}</h2></div>
       <div class="own-grid">
         <div class="own-col is-me" data-reveal><p class="own-h"><i class="own-sw is-me" aria-hidden="true"></i>${L({ ko: '직접', en: 'Mine' })} <span class="mono tnum">${cs.ownership.me.length}</span></p><ul>${cs.ownership.me.map((o) => `<li>${L(o)}</li>`).join('')}</ul></div>
         <div class="own-col is-with" data-reveal style="--stagger:1"><p class="own-h"><i class="own-sw is-shared" aria-hidden="true"></i>${L({ ko: '함께', en: 'With others' })} <span class="mono tnum">${cs.ownership.with_others.length}</span></p><ul>${cs.ownership.with_others.map((o) => `<li>${L(o)}</li>`).join('')}</ul></div>
@@ -626,14 +626,14 @@ ${nav('work')}
 
   <section class="section" id="iterations">
     <div class="wrap">
-      <div class="sec-head">${S('반복', 'Iterations')}<h2>${L({ ko: '무엇이 바뀌었고, 왜 바꿨나', en: 'What changed, and why' })}</h2></div>
+      <div class="sec-head">${S('반복', 'Iterations')}<h2>${L({ ko: '변경 내용과 이유', en: 'What changed, and why' })}</h2></div>
       ${iterBlock(cs)}
     </div>
   </section>
 
   <section class="section" id="decisions">
     <div class="wrap">
-      <div class="sec-head">${S('결정 로그', 'Decision log')}<h2>${L({ ko: '무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나', en: 'What was asked, what settled it, what was chosen' })}</h2></div>
+      <div class="sec-head">${S('결정 로그', 'Decision log')}<h2>${L({ ko: '질문, 근거, 선택', en: 'What was asked, what settled it, what was chosen' })}</h2></div>
       ${decBlock(cs)}
     </div>
   </section>
@@ -671,8 +671,8 @@ function notFound() {
   const g = () => { let u = 0; for (let k = 0; k < 6; k++) u += r(); return u - 3 }
   let pts = ''
   for (let k = 0; k < 520; k++) { const x = 230 + g() * 62, y = 170 + g() * 40 + (x - 230) * 0.25; pts += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.1" style="--d:${(k % 40) * 12}ms"/>` }
-  const title = { ko: `페이지를 찾을 수 없습니다 — ${NAME}`, en: `Page not found — ${NAME}` }
-  return `${head({ title, desc: { ko: '없는 페이지입니다.', en: 'Page not found.' }, path: '/404.html', css: ['/assets/css/home.css'], noindex: true })}
+  const title = { ko: `페이지를 찾을 수 없음 — ${NAME}`, en: `Page not found — ${NAME}` }
+  return `${head({ title, desc: { ko: '존재하지 않는 페이지.', en: 'Page not found.' }, path: '/404.html', css: ['/assets/css/home.css'], noindex: true })}
 <body class="nf">
 <span hidden data-title-ko="${esc(title.ko)}" data-title-en="${esc(title.en)}"></span>
 ${nav('')}
@@ -680,8 +680,8 @@ ${nav('')}
   <div class="wrap nf-grid">
     <div class="nf-text">
       <p class="label"><span class="n">status: 404</span> · out of distribution</p>
-      <h1 class="nf-t">${L({ ko: '페이지를 찾을 수 없습니다', en: 'Page not found' })}</h1>
-      ${B('p', { ko: '주소가 바뀌었거나 없는 페이지입니다. 이 경로는 학습 데이터 분포 밖에 있었나 봅니다.', en: 'The address moved or never existed. This route was outside the training distribution.' }, ' class="nf-lede"')}
+      <h1 class="nf-t">${L({ ko: '페이지를 찾을 수 없음', en: 'Page not found' })}</h1>
+      ${B('p', { ko: '주소가 바뀌었거나 존재하지 않는 페이지다. 이 경로는 학습 데이터 분포 밖에 있었던 것으로 보인다.', en: 'The address moved or never existed. This route was outside the training distribution.' }, ' class="nf-lede"')}
       <div class="nf-acts"><a class="btn" href="/">${L({ ko: '홈으로', en: 'Back home' })}</a><a class="btn is-ghost" href="/#work">${L({ ko: '선별한 작업', en: 'Selected work' })}</a></div>
     </div>
     <figure class="nf-fig">
@@ -728,7 +728,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font-sans)}
 .og-r ul{margin-top:22px}
 </style></head><body><div class="og">
 <div><p class="og-k">${brandMark}${esc(NAME)} · ${esc(P.role.en)}</p>
-<h1>라벨 정의부터 실시간 서빙, 장애 대응까지.<br><em>측정한 근거로</em> 결정합니다.</h1>
+<h1>라벨 정의부터 실시간 서빙, 장애 대응까지.<br><em>측정한 근거로</em> 결정한다.</h1>
 <p>${esc(POS.headline.en)}</p></div>
 <div class="og-r">${minimap(cs, { big: true })}${ownLegend(cs, ' is-compact')}</div>
 <p class="og-f">hideonhouse.github.io</p>

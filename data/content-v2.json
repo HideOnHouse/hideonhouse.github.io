@@ -39,7 +39,7 @@
       "en": "From label definition to real-time serving and incident response: an ML engineer who decides on measured evidence."
     },
     "statement": {
-      "ko": "Electronic Arts 서울에서 라이브 서비스 게임의 ML을 맡고 있습니다. 이탈·구매 예측 모델을 라벨 설계부터 일일 배치, 로그인 시점 실시간 추론(데이터 플랫폼 팀과 함께 구축), 위험 등급 임계값 운영까지 직접 만들고 운영합니다. 게임 클라이언트에 탑재된 모델과 매치메이킹 파이프라인의 장애는 재학습 전에 원인부터 추적합니다. 지원이 종료되는 플랫폼에서는 작업별 비용 모델을 먼저 만든 뒤 파이프라인을 옮겼고, 소형 언어 모델 파인튜닝 R&D를 혼자 수행했습니다.",
+      "ko": "Electronic Arts 서울에서 라이브 서비스 게임의 ML을 담당한다. 이탈·구매 예측 모델을 라벨 설계부터 일일 배치, 로그인 시점 실시간 추론(데이터 플랫폼 팀과 함께 구축), 위험 등급 임계값 운영까지 직접 구축하고 운영한다. 게임 클라이언트에 탑재된 모델과 매치메이킹 파이프라인의 장애는 재학습 전에 원인부터 추적한다. 지원이 종료되는 플랫폼에서는 작업별 비용 모델을 먼저 만든 뒤 파이프라인을 이전했고, 소형 언어 모델 파인튜닝 R&D를 단독으로 수행했다.",
       "en": "I'm an ML engineer at Electronic Arts in Seoul, working on a live-service game. I build and run churn and purchase prediction end to end: label design, daily batch scoring, real-time scoring at login (built with the data platform team), and the risk-tier thresholds people act on. When a model inside the game client or the matchmaking pipeline misbehaves, I trace the cause before anything gets retrained. I moved our pipelines off a deprecated platform with a per-job cost model in hand, and ran small-language-model fine-tuning R&D on my own."
     },
     "focus_areas": [
@@ -77,15 +77,15 @@
       {
         "id": "own-end-to-end",
         "title": {
-          "ko": "끝까지 맡는다",
+          "ko": "끝까지 담당",
           "en": "Own it end to end"
         },
         "body": {
-          "ko": "모델 학습에서 멈추지 않습니다. 라벨 정의, 피처 SQL, 학습·추론 파이프라인, 운영팀이 실제로 쓰는 등급과 임계값, 예측과 실제를 비교하는 모니터링까지 맡고, 운영을 넘길 때는 런북을 씁니다.",
+          "ko": "모델 학습에서 멈추지 않는다. 라벨 정의, 피처 SQL, 학습·추론 파이프라인, 운영팀이 실제로 쓰는 등급과 임계값, 예측과 실제를 비교하는 모니터링까지 맡고, 운영을 넘길 때는 런북을 작성한다.",
           "en": "I don't stop at a trained model. I own the label definition, the feature SQL, the training and inference pipelines, the tiers and thresholds people actually act on, and the monitoring that compares predictions with what happened. When I hand something over, I write the runbook."
         },
         "evidence": {
-          "ko": "이탈 모델은 고정 구간 등급에서 백분위 등급, F-beta 기준선, 지역별 임계값으로 세 번 바뀌었고, 매번 운영 데이터에서 근거를 찾았습니다.",
+          "ko": "이탈 모델은 고정 구간 등급에서 백분위 등급, F-beta 기준선, 지역별 임계값으로 세 번 바뀌었고, 매번 운영 데이터에서 근거를 찾았다.",
           "en": "The churn tiers changed three times, from fixed bins to percentiles to F-beta cut lines with per-region thresholds, and each change came from evidence in production data."
         },
         "refs": [
@@ -102,15 +102,15 @@
       {
         "id": "measure-before-deciding",
         "title": {
-          "ko": "결정 전에 측정한다",
+          "ko": "결정 전 측정",
           "en": "Measure before deciding"
         },
         "body": {
-          "ko": "기술 선택은 비교 실험이나 비용 모델로 정합니다. 결과가 부정적이어도 기록해서, 같은 실험을 다시 하지 않게 합니다.",
+          "ko": "기술 선택은 비교 실험이나 비용 모델로 정한다. 부정적인 결과도 기록해 같은 실험의 반복을 막는다.",
           "en": "I settle technical choices with a comparison experiment or a cost model. Negative results get written down too, so nobody pays for the same experiment twice."
         },
         "evidence": {
-          "ko": "스트리밍에서 비싼 피처는 제거 시 성능 변화를 측정한 뒤 뺐고, GPU 작업 이전은 작업별 비용 모델로 결정했으며, 시퀀스 딥러닝이 GBM을 이기지 못한 결과는 문서로 남겼습니다.",
+          "ko": "스트리밍에서 비용이 큰 피처는 제거 시 성능 변화를 측정한 뒤 제외했고, GPU 작업 이전은 작업별 비용 모델로 결정했으며, 시퀀스 딥러닝이 GBM을 넘지 못한 결과는 문서로 남겼다.",
           "en": "Stream-expensive features were dropped only after measuring what removing them cost; the GPU move was decided on a per-job cost model; and the finding that sequence models didn't beat the GBM was written up."
         },
         "refs": [
@@ -131,15 +131,15 @@
       {
         "id": "quality-of-delivery",
         "title": {
-          "ko": "전달되는 결과의 품질까지 책임진다",
+          "ko": "전달되는 결과의 품질까지 책임",
           "en": "Care about what actually gets delivered"
         },
         "body": {
-          "ko": "모델이 맞는지와 별개로, 받는 사람에게 제대로 보이는지를 확인합니다. 플레이어가 보는 확률, 운영팀이 보는 등급, 이해관계자가 읽는 리포트가 그 대상입니다.",
+          "ko": "모델의 정확성과 별개로, 결과가 받는 쪽에 제대로 전달되는지 확인한다. 플레이어가 보는 확률, 운영팀이 보는 등급, 이해관계자가 읽는 리포트가 그 대상이다.",
           "en": "A model being right is not the same as the result reaching people correctly. I check what players see, what live ops sees, and what stakeholders read."
         },
         "evidence": {
-          "ko": "플레이어들이 극단적인 승률 표시를 지적하자 출력 분포를 다시 보정했습니다. 실시간 점수는 같은 유저·같은 날짜로 배치와 비교해 등급이 뒤집히는 전처리 차이 세 건을 출시 전에 고쳤습니다.",
+          "ko": "플레이어들이 극단적인 승률 표시를 지적한 뒤 출력 분포를 다시 보정했다. 실시간 점수는 같은 유저·같은 날짜 기준으로 배치와 비교해, 등급을 뒤집는 전처리 차이 세 건을 출시 전에 수정했다.",
           "en": "When players pointed out implausible near-certain win probabilities, I recalibrated the output. Before the real-time release, I compared each user's real-time score with the batch score for the same day and fixed three preprocessing mismatches that flipped tiers."
         },
         "refs": [
@@ -156,15 +156,15 @@
       {
         "id": "diagnose-first",
         "title": {
-          "ko": "고치기 전에 원인부터",
+          "ko": "수정 전 원인 규명",
           "en": "Diagnose before fixing"
         },
         "body": {
-          "ko": "'모델 문제'처럼 보이는 것의 상당수는 데이터, 규칙, 집단 구성의 문제입니다. 재학습이나 결론보다 원인 분리가 먼저입니다.",
+          "ko": "'모델 문제'로 보이는 현상의 상당수는 데이터, 규칙, 집단 구성의 문제다. 재학습이나 결론보다 원인 분리가 먼저다.",
           "en": "Much of what looks like a model problem turns out to be data, a rule, or who ended up in which group. I separate the cause before retraining or drawing a conclusion."
         },
         "evidence": {
-          "ko": "매치메이킹 장애 하나는 학습 데이터에 섞인 테스트 트래픽, 다른 하나는 모델 바깥의 보간 규칙이 원인이었습니다. A/B에서는 노출군이 좋아 보이는 차이가 누가 노출되는지에서 나온다는 것을 보였습니다.",
+          "ko": "매치메이킹 장애 하나는 학습 데이터에 섞인 테스트 트래픽, 다른 하나는 모델 바깥의 보간 규칙이 원인이었다. A/B에서는 노출군이 좋아 보이는 차이가 누가 노출되는지에서 비롯된다는 점을 보였다.",
           "en": "One matchmaking incident was test traffic mixed into training data; the other was an interpolation rule outside the model. In the A/B work, I showed that the exposed group looked better because of who got exposed."
         },
         "refs": [
@@ -193,19 +193,19 @@
         "en": "Churn and purchase prediction: from raw logs to risk tiers in production"
       },
       "hook": {
-        "ko": "라벨 정의부터 등급 임계값까지 직접 설계해, 라이브 운영팀이 매일 쓰는 이탈·구매 위험 등급으로 만들었습니다.",
+        "ko": "라벨 정의부터 등급 임계값까지 직접 설계해, 라이브 운영팀이 매일 쓰는 이탈·구매 위험 등급으로 만들었다.",
         "en": "Designed everything from the label to the tier thresholds, and turned it into churn and purchase risk tiers that live ops uses every day."
       },
       "context": {
-        "ko": "여러 지역에서 서비스되는 라이브 서비스 게임입니다. 운영팀과 운영 파트너는 리텐션 액션을 할 대상을 플레이어가 떠나기 전에 알아야 했고, 그 결과는 ML 담당자가 아닌 사람이 바로 쓸 수 있는 형태여야 했습니다.",
+        "ko": "여러 지역에서 서비스되는 라이브 서비스 게임이다. 운영팀과 운영 파트너는 리텐션 액션의 대상을 플레이어가 떠나기 전에 파악해야 했고, 그 결과는 ML 담당자가 아닌 사람도 바로 쓸 수 있는 형태여야 했다.",
         "en": "A live-service game running in several regions. Live ops and the operating partner needed to know who to target with retention actions before players left, in a form people outside ML could use directly."
       },
       "problem": {
-        "ko": "이탈 직전이거나 결제로 넘어갈 플레이어를 미리 알려주는 신호가 없었습니다. 이탈은 음성 클래스보다 몇 배 드물고 구매는 훨씬 더 드물며, 기준 비율은 지역마다 달랐습니다.",
+        "ko": "이탈 직전이거나 결제로 넘어갈 플레이어를 미리 알려 주는 신호가 없었다. 이탈은 음성 클래스보다 몇 배 드물고 구매는 훨씬 더 드물며, 기준 비율은 지역마다 달랐다.",
         "en": "There was no early signal for who was about to leave or start paying. Churners were several times rarer than non-churners, purchases far rarer still, and base rates differed by region."
       },
       "role": {
-        "ko": "주 담당자. 행동 데이터 모델, 라벨 설계, 피처 SQL, 모델 실험(팀원이 맡은 일부 실험 제외), 배치 파이프라인, 등급·임계값 로직, 리포트를 맡았습니다. 웨어하우스 집계는 데이터 플랫폼 팀, 대시보드 일부는 팀원이 담당했습니다.",
+        "ko": "주 담당자. 행동 데이터 모델, 라벨 설계, 피처 SQL, 모델 실험(팀원이 맡은 일부 실험 제외), 배치 파이프라인, 등급·임계값 로직, 리포트를 담당했다. 웨어하우스 집계는 데이터 플랫폼 팀, 대시보드 일부는 팀원이 담당했다.",
         "en": "Primary owner: behavior data model, label design, feature SQL, the model experiments (except a subset a teammate ran), the batch pipeline, tier and threshold logic, and the reports. Warehouse aggregation belonged to the data platform team; teammates owned parts of the dashboards."
       },
       "ownership": {
@@ -256,33 +256,33 @@
       },
       "approach": [
         {
-          "ko": "원천 이벤트 로그를 행동 → 세션(로그인~로그아웃) → 플레이어별 시퀀스로 구조화하고, K-Means(L2·코사인, 횟수·시간 기준)와 t-SNE로 행동 유형부터 파악했습니다.",
+          "ko": "원천 이벤트 로그를 행동 → 세션(로그인~로그아웃) → 플레이어별 시퀀스로 구조화하고, K-Means(L2·코사인, 횟수·시간 기준)와 t-SNE로 행동 유형부터 파악",
           "en": "Structured raw event logs as actions, then sessions (login to logout), then per-player sequences, and started with K-Means (L2 and cosine, count- and duration-based) plus t-SNE to see the behavior types."
         },
         {
-          "ko": "30일 비접속 이탈 라벨로 지도학습을 시작했습니다. 7일 피처 윈도 → 30일 라벨 윈도, 시간 기준 분할, 여러 기준일을 쌓은 학습셋을 썼습니다.",
+          "ko": "30일 비접속 이탈 라벨로 지도학습 시작. 7일 피처 윈도 → 30일 라벨 윈도, 시간 기준 분할, 여러 기준일을 쌓은 학습셋 사용",
           "en": "Moved to supervised learning on a 30-day inactivity label: a 7-day feature window predicting a 30-day label window, time-based splits, and training sets stacked from several reference dates."
         },
         {
-          "ko": "알고리즘, 피처셋, 피처·라벨 윈도, 멀티라벨, 통합 vs 지역별 모델, 재학습 주기를 하나씩 바꿔 비교했습니다.",
+          "ko": "알고리즘, 피처셋, 피처·라벨 윈도, 멀티라벨, 통합 vs 지역별 모델, 재학습 주기를 하나씩 바꿔 비교",
           "en": "Swept algorithm, feature set, feature and label windows, multi-label, pooled versus per-region models and retraining cadence, one factor at a time."
         },
         {
-          "ko": "이탈과 구매의 라벨 윈도가 달라 생기는 미정 라벨은 태스크별 loss weight를 0으로 두는 masking으로 처리해, 한 모델·한 번의 추론으로 두 점수를 냅니다.",
+          "ko": "이탈과 구매의 라벨 윈도 차이로 생기는 미정 라벨은 태스크별 loss weight를 0으로 두는 masking으로 처리해, 한 모델·한 번의 추론으로 두 점수 산출",
           "en": "Churn and purchase have different label windows, so recent rows have one label and not the other. Undefined labels get zero loss weight per task, so one model and one inference call produce both scores."
         },
         {
-          "ko": "확률을 운영팀이 쓰는 위험 등급으로 바꾸는 로직을 세 번 다시 설계했고, 지역별 임계값으로 마무리했습니다.",
+          "ko": "확률을 운영팀이 쓰는 위험 등급으로 바꾸는 로직을 세 번 재설계하고, 지역별 임계값으로 마무리",
           "en": "Redesigned the logic that turns probabilities into the risk tiers live ops uses three times, ending with per-region thresholds."
         },
         {
-          "ko": "예측과 실제 라벨을 이어 붙이는 라벨 이력 테이블로 운영 중 성능을 모니터링합니다.",
+          "ko": "예측과 실제 라벨을 결합하는 라벨 이력 테이블로 운영 중 성능 모니터링",
           "en": "A label-history table joins predictions with the labels that arrive later, so live performance is monitored, not assumed."
         }
       ],
       "architecture": {
         "caption": {
-          "ko": "일일 배치 경로. 색은 담당을 나타냅니다: 직접 구축 / 다른 팀과 공동 / 다른 팀 소유.",
+          "ko": "일일 배치 경로. 색으로 담당 구분: 직접 구축 / 다른 팀과 공동 / 다른 팀 소유.",
           "en": "The daily batch path. Colour shows ownership: built by me / built with another team / owned by another team."
         },
         "lanes": [
@@ -579,11 +579,11 @@
             "en": "Behavior data model and clustering"
           },
           "changed": {
-            "ko": "로그를 행동·세션·플레이어 시퀀스로 구조화하고, 행동 횟수·시간 벡터에 K-Means를 적용해 사람이 이름 붙일 수 있는 행동 유형을 얻었습니다.",
+            "ko": "로그를 행동·세션·플레이어 시퀀스로 구조화하고, 행동 횟수·시간 벡터에 K-Means를 적용해 사람이 이름 붙일 수 있는 행동 유형 도출",
             "en": "Structured logs as actions, sessions and per-player sequences, then ran K-Means on action-count and duration vectors to get behavior types a person could name."
           },
           "why": {
-            "ko": "어떤 목표를 예측할지 정하기 전에 데이터에 어떤 행동이 있는지부터 알아야 했습니다.",
+            "ko": "예측 목표를 정하기 전에 데이터에 어떤 행동이 있는지부터 파악 필요",
             "en": "Before choosing a target, I needed to know which behaviors the data actually contained."
           }
         },
@@ -594,11 +594,11 @@
             "en": "First supervised model and the system design"
           },
           "changed": {
-            "ko": "Random Forest + GridSearch로 이탈 예측을 시작하고, 수집 → 전처리 → 학습 → 검증 → 추론 → 저장 → 시각화 파이프라인과 학습·검증·추론 날짜 윈도를 설계했습니다.",
+            "ko": "Random Forest + GridSearch로 이탈 예측 시작. 수집 → 전처리 → 학습 → 검증 → 추론 → 저장 → 시각화 파이프라인과 학습·검증·추론 날짜 윈도 설계",
             "en": "Started churn prediction with Random Forest and grid search, and designed the collect → preprocess → train → validate → infer → store → visualise pipeline with its train, validate and infer date windows."
           },
           "why": {
-            "ko": "feature importance를 바로 볼 수 있어, 등급별 피처 분포를 파트너에게 설명하기 좋았습니다.",
+            "ko": "feature importance를 바로 확인할 수 있어, 등급별 피처 분포를 파트너에게 설명하기에 적합",
             "en": "Feature importance comes for free, which made it easy to show partners per-tier feature distributions."
           }
         },
@@ -609,11 +609,11 @@
             "en": "Purchase label, redefined four times"
           },
           "changed": {
-            "ko": "30일 비결제→결제 전환에서 시작해, 신규 유저 내 비교, 결제자만의 결제 직전 24시간 vs 이전 구간으로 좁혔습니다. 구간은 달력 날짜가 아닌 직전 로그인 기준으로 잡았습니다.",
+            "ko": "30일 비결제→결제 전환에서 출발해, 신규 유저 내 비교, 결제자만의 결제 직전 24시간 vs 이전 구간으로 범위 축소. 구간은 달력 날짜가 아닌 직전 로그인 기준으로 설정",
             "en": "Started from a 30-day non-payer-to-payer transition and narrowed down to comparing payers' last 24 hours before paying with their earlier windows. Windows were anchored on previous logins, not calendar days."
           },
           "why": {
-            "ko": "첫 정의는 정확도는 높았지만 재현율이 절반 수준이었습니다. 불균형에서 정확도가 속이는 전형적인 경우였고, 재정의마다 교란 요인(신규 vs 기존, 활동량 vs 의도)을 하나씩 제거했습니다.",
+            "ko": "첫 정의는 정확도는 높았으나 재현율은 절반 수준. 불균형 데이터에서 정확도가 성능을 과대 표시하는 전형적 사례였고, 재정의마다 교란 요인(신규 vs 기존, 활동량 vs 의도)을 하나씩 제거",
             "en": "The first definition had high accuracy but recall around half, the classic accuracy-under-imbalance trap. Each redefinition removed one confound: new versus veteran players, activity volume versus intent."
           }
         },
@@ -624,11 +624,11 @@
             "en": "Batch pipeline"
           },
           "changed": {
-            "ko": "학습 데이터 생성, 학습, 정확도 평가, 추론을 Airflow + EMR로 구현했습니다.",
+            "ko": "학습 데이터 생성, 학습, 정확도 평가, 추론을 Airflow + EMR로 구현",
             "en": "Implemented training-data generation, training, accuracy evaluation and inference on Airflow + EMR."
           },
           "why": {
-            "ko": "기존 공용 플랫폼이 지원 종료 예정이었습니다.",
+            "ko": "기존 공용 플랫폼의 지원 종료 예정",
             "en": "The shared platform the team had used was being deprecated."
           }
         },
@@ -639,11 +639,11 @@
             "en": "Systematic sweeps"
           },
           "changed": {
-            "ko": "알고리즘, 피처셋, 피처 윈도(7일이 30일·2일보다 나음), 라벨 윈도, 멀티라벨, 통합 vs 지역별 모델, 재학습 주기를 비교했습니다.",
+            "ko": "알고리즘, 피처셋, 피처 윈도(7일이 30일·2일보다 우세), 라벨 윈도, 멀티라벨, 통합 vs 지역별 모델, 재학습 주기 비교",
             "en": "Compared algorithms, feature sets, feature windows (7 days beat 30 and 2), label windows, multi-label, pooled versus per-region models, and retraining cadence."
           },
           "why": {
-            "ko": "운영 배포 전에 어떤 설정이 왜 좋은지 근거를 남겨야 했습니다.",
+            "ko": "운영 배포 전, 어떤 설정이 왜 나은지에 대한 근거 확보 필요",
             "en": "Before production, every setting needed a recorded reason."
           }
         },
@@ -654,11 +654,11 @@
             "en": "Odd probability distribution before partner hand-off"
           },
           "changed": {
-            "ko": "전처리 이중 적용, 과도한 양성 클래스 가중치, 단일 기준일 학습을 원인으로 찾아 고쳤습니다. 전처리를 학습과 분리하고, 가중치를 낮추고, 여러 기준일을 쌓고, LightGBM으로 바꿨습니다. 등급은 백분위 기준으로 바꿨습니다.",
+            "ko": "전처리 이중 적용, 과도한 양성 클래스 가중치, 단일 기준일 학습을 원인으로 특정해 수정. 전처리를 학습과 분리하고, 가중치를 낮추고, 여러 기준일을 쌓고, LightGBM으로 전환. 등급은 백분위 기준으로 전환",
             "en": "Found three causes: preprocessing applied twice, an oversized positive-class weight, and single-date training. Separated preprocessing from training, lowered the weight, stacked several reference dates, switched to LightGBM, and moved tiers to percentiles."
           },
           "why": {
-            "ko": "이전 실험과 비교해 차이를 좁혀 갔습니다. 수정 후 샘플을 다시 전달하고, 상위 등급의 콘텐츠 이용 패턴이 정상인지 확인했습니다.",
+            "ko": "이전 실험과의 비교로 차이의 범위를 좁힘. 수정 후 샘플을 재전달하고, 상위 등급의 콘텐츠 이용 패턴이 정상인지 확인",
             "en": "Narrowed it down by diffing against the previous experiment. After the fix, the samples were re-sent, and I checked that content usage in the upper tiers looked normal."
           }
         },
@@ -669,11 +669,11 @@
             "en": "Purchase-amount model"
           },
           "changed": {
-            "ko": "원시 금액 회귀 → log 회귀 → 순서형 구간 → 2단계 허들 모델(구매 여부 분류 후 log 금액 회귀)로 네 번 반복했습니다.",
+            "ko": "원시 금액 회귀 → log 회귀 → 순서형 구간 → 2단계 허들 모델(구매 여부 분류 후 log 금액 회귀)로 네 차례 반복",
             "en": "Four iterations: raw-amount regression, log regression, ordinal bins, then a two-stage hurdle model (classify buy or not, then regress log amount)."
           },
           "why": {
-            "ko": "대부분이 0이고 금액 범위가 몇 자릿수에 걸쳐 있어, 단일 회귀는 0으로 무너졌습니다.",
+            "ko": "대부분이 0이고 금액 범위가 몇 자릿수에 걸쳐 있어, 단일 회귀는 0으로 붕괴",
             "en": "Most values are zero and amounts span several orders of magnitude, so a single regressor collapsed toward zero."
           }
         },
@@ -684,11 +684,11 @@
             "en": "Improved model live, thresholds refined"
           },
           "changed": {
-            "ko": "개선된 이탈 모델과 7일 구매 모델이 운영에 들어갔습니다. 등급 경계를 F-beta 기준으로 정하고, 전역 임계값을 지역별 임계값으로 바꿨습니다. 추론일 하루 밀림, 미완료 집계 위에서 만들어진 테이블을 건너뛰는 문제, 상위 필드의 단위 변경으로 인한 값 범위 초과를 고쳤습니다.",
+            "ko": "개선된 이탈 모델과 7일 구매 모델 운영 투입. 등급 경계를 F-beta 기준으로 정하고, 전역 임계값을 지역별 임계값으로 전환. 추론일 하루 밀림, 미완료 집계 위에서 생성된 테이블을 건너뛰는 문제, 상위 필드 단위 변경으로 인한 값 범위 초과 수정",
             "en": "An improved churn model and a 7-day purchase model went live. Tier boundaries moved to F-beta cut lines, and one global threshold became per-region thresholds. Fixed an off-by-one inference date, a 'skip if table exists' rule that kept tables built on half-finished aggregation, and a value overflow after a unit change in an upstream field."
           },
           "why": {
-            "ko": "지역마다 기준 비율이 달라 전역 임계값 하나로는 등급이 맞지 않았습니다.",
+            "ko": "지역마다 기준 비율이 달라 전역 임계값 하나로는 등급이 맞지 않음",
             "en": "Base rates differ by region, so one global threshold misplaced the tiers."
           }
         },
@@ -699,11 +699,11 @@
             "en": "Pipeline coupling and redesign"
           },
           "changed": {
-            "ko": "실시간 추론이 운영되자, 과거 데이터를 재집계하면 운영 모델까지 즉시 바뀌는 결합이 드러났습니다. 설계 문서를 쓰고 분리 리팩터링을 시작했습니다.",
+            "ko": "실시간 추론 운영 이후, 과거 데이터를 재집계하면 운영 모델까지 즉시 바뀌는 결합 발견. 설계 문서 작성과 분리 리팩터링 착수",
             "en": "Once real-time inference was live, re-aggregating history immediately changed the live model too. I wrote a design doc and started a decoupling refactor."
           },
           "why": {
-            "ko": "집계, 이탈, 구매 파이프라인이 서로 의존하고 있었습니다.",
+            "ko": "집계, 이탈, 구매 파이프라인 간 상호 의존",
             "en": "The aggregation, churn and purchase pipelines depended on each other."
           }
         }
@@ -712,7 +712,7 @@
         {
           "id": "class-weight",
           "question": {
-            "ko": "극단적 불균형에서 무엇으로 균형을 잡을까?",
+            "ko": "극단적 불균형에서의 클래스 균형 방식",
             "en": "How to handle heavy class imbalance?"
           },
           "options": [
@@ -726,22 +726,22 @@
             }
           ],
           "evidence": {
-            "ko": "가중치를 하나씩 바꿔 비교했습니다. 1에서는 재현율이 무너지고, 10에서는 정밀도가 절반 넘게 떨어졌습니다. focal loss는 재현율이 거의 0이 될 만큼 보수적이 되었고, 날짜를 바꾸면 결과가 불안정했습니다.",
+            "ko": "가중치를 하나씩 바꿔 비교. 1에서는 재현율 붕괴, 10에서는 정밀도가 절반 넘게 하락. focal loss는 재현율이 거의 0이 될 만큼 보수적이었고, 날짜를 바꾸면 결과가 불안정",
             "en": "Varied the weight on its own. At 1, recall collapsed; at 10, precision fell by more than half. Focal loss became so conservative that recall went to almost zero, and it was unstable across evaluation dates."
           },
           "decision": {
-            "ko": "F1이 가장 높은 중간값(5)을 쓰고 focal loss는 기각했습니다.",
+            "ko": "F1이 가장 높은 중간값(5) 사용, focal loss 기각",
             "en": "Used the middle value (5), which maximised F1, and rejected focal loss."
           },
           "consequence": {
-            "ko": "이전 모델에서 확률 분포를 왜곡하던 과도한 가중치 문제가 사라졌습니다.",
+            "ko": "이전 모델에서 확률 분포를 왜곡하던 과도한 가중치 문제 해소",
             "en": "The distorted probability distribution caused by the earlier, larger weight went away."
           }
         },
         {
           "id": "tiering",
           "question": {
-            "ko": "확률을 어떤 기준으로 등급으로 나눌까?",
+            "ko": "확률을 등급으로 나누는 기준",
             "en": "How should probabilities become tiers?"
           },
           "options": [
@@ -759,22 +759,22 @@
             }
           ],
           "evidence": {
-            "ko": "가중치를 준 부스팅 모델로 바꾸자 확률 분포가 이동해 고정 구간이 인원을 제대로 나누지 못했습니다. 지역마다 기준 비율이 달라 전역 임계값은 한쪽 지역에서 맞지 않았습니다.",
+            "ko": "가중치를 준 부스팅 모델로 바꾸자 확률 분포가 이동해 고정 구간이 인원을 제대로 나누지 못함. 지역마다 기준 비율이 달라 전역 임계값은 한쪽 지역에서 부적합",
             "en": "Switching to a class-weighted boosted model shifted the probability distribution, so fixed bins no longer split the population sensibly. Base rates differ by region, so a single global threshold misfired somewhere."
           },
           "decision": {
-            "ko": "등급은 백분위로 나누고, 재현율 중심 F2로 3·4등급 경계를, 정밀도 쪽 F0.8로 차트용 이진 태그를 정했습니다. 임계값은 지역별로 둡니다.",
+            "ko": "등급은 백분위로 구분. 재현율 중심 F2로 3·4등급 경계, 정밀도 쪽 F0.8로 차트용 이진 태그 설정. 임계값은 지역별로 운영",
             "en": "Tiers became percentile-based. A recall-weighted F2 line separates tiers 3 and 4, and a precision-leaning F0.8 line sets the binary tag on charts. Thresholds are per region."
           },
           "consequence": {
-            "ko": "모델을 바꿔도 등급 크기가 안정적이고, 운영팀은 각 기준선이 무엇을 우선하는지 알고 씁니다.",
+            "ko": "모델을 바꿔도 등급 크기가 안정적이고, 운영팀은 각 기준선이 무엇을 우선하는지 알고 사용",
             "en": "Tier sizes stay stable across model swaps, and live ops knows what each cut line favours."
           }
         },
         {
           "id": "pooled-vs-region",
           "question": {
-            "ko": "지역별 모델을 따로 둘까, 하나로 합칠까? 재학습은 얼마나 자주?",
+            "ko": "지역별 개별 모델과 통합 모델 중 선택, 재학습 주기",
             "en": "Per-region models or one pooled model? How often to retrain?"
           },
           "options": [
@@ -788,22 +788,22 @@
             }
           ],
           "evidence": {
-            "ko": "같은 기준일로 비교했을 때 통합 모델은 표본이 약 2배였고 지역별 모델과 같거나 더 나은 성능을 냈습니다. 모델을 고정하고 +1·+7·+30일 뒤에 평가하니 성능 저하는 작고 단조롭지 않았습니다.",
+            "ko": "같은 기준일로 비교 시 통합 모델은 표본이 약 2배였고 지역별 모델과 같거나 더 나은 성능. 모델을 고정하고 +1·+7·+30일 뒤에 평가한 결과 성능 저하는 작고 단조롭지 않음",
             "en": "On the same reference date, the pooled model had about twice the samples and matched or beat the per-region models. Freezing the model and evaluating at +1, +7 and +30 days showed small, non-monotonic decay."
           },
           "decision": {
-            "ko": "통합 모델 하나를 쓰고, 월 1회 재학습·주 1회 모니터링으로 정했습니다.",
+            "ko": "통합 모델 하나 사용, 월 1회 재학습·주 1회 모니터링",
             "en": "One pooled model, retrained monthly and monitored weekly."
           },
           "consequence": {
-            "ko": "운영할 모델 수가 줄었고, 재학습 주기는 측정에 근거합니다.",
+            "ko": "운영 모델 수 감소, 재학습 주기는 측정에 근거",
             "en": "Fewer models to operate, and a retraining cadence based on measurement."
           }
         },
         {
           "id": "masked-multilabel",
           "question": {
-            "ko": "라벨 윈도가 다른 이탈(30일)과 구매(1일)를 한 모델로 학습할 수 있을까?",
+            "ko": "라벨 윈도가 다른 이탈(30일)과 구매(1일)의 단일 모델 학습 가능 여부",
             "en": "Can one model learn churn (30-day label) and purchase (1-day label) together?"
           },
           "options": [
@@ -821,22 +821,22 @@
             }
           ],
           "evidence": {
-            "ko": "합치기 전에 더미 피처로 masking 구현을 검증했습니다. 멀티라벨은 구매를 약간 올리고 이탈을 약간(1~2포인트) 낮췄습니다.",
+            "ko": "합치기 전에 더미 피처로 masking 구현 검증. 멀티라벨은 구매를 약간 올리고 이탈을 약간(1~2포인트) 낮춤",
             "en": "Validated the masking with synthetic dummy features before merging. Multi-label nudged purchase up and churn down slightly (one to two points)."
           },
           "decision": {
-            "ko": "운영 단순성을 위해 masking 멀티라벨을 채택했습니다.",
+            "ko": "운영 단순성을 위해 masking 멀티라벨 채택",
             "en": "Adopted masked multi-label for simpler operations."
           },
           "consequence": {
-            "ko": "추론 한 번으로 두 점수가 나오고, 추론 스키마를 고정했습니다. 이후 구매 금액 모델이 추가되면서 단일 모델 구조는 다시 나뉘었습니다.",
+            "ko": "추론 한 번으로 두 점수 산출, 추론 스키마 고정. 이후 구매 금액 모델 추가로 단일 모델 구조는 다시 분리",
             "en": "One inference call returns both scores, under a fixed schema. Adding the purchase-amount model later meant going back to more than one model."
           }
         },
         {
           "id": "hurdle",
           "question": {
-            "ko": "대부분이 0인 구매 금액을 어떻게 예측할까?",
+            "ko": "대부분이 0인 구매 금액의 예측 방식",
             "en": "How to predict purchase amount when most values are zero?"
           },
           "options": [
@@ -858,22 +858,22 @@
             }
           ],
           "evidence": {
-            "ko": "원시 회귀는 R²가 0에 가까웠고, log 회귀는 구매자를 한두 자릿수 과소 예측했으며, 구간 변환은 이득이 없었습니다. 허들 모델은 R²를 원시 회귀 대비 약 9배로 올렸고, 중간 구간은 대체로 ±1구간 안에 들었습니다. 최저·최고 구간은 여전히 약했습니다.",
+            "ko": "원시 회귀는 R²가 0에 근접, log 회귀는 구매자를 한두 자릿수 과소 예측, 구간 변환은 이득 없음. 허들 모델은 R²를 원시 회귀 대비 약 9배로 올렸고, 중간 구간은 대체로 ±1구간 안에 위치. 최저·최고 구간은 여전히 약함",
             "en": "Raw regression had R² near zero; log regression under-predicted buyers by one to two orders of magnitude; bins added nothing. The hurdle model raised R² about ninefold over raw regression and usually landed mid-range bins within one bin. The lowest and highest bins stayed weak."
           },
           "decision": {
-            "ko": "허들 모델을 채택했습니다.",
+            "ko": "허들 모델 채택",
             "en": "Adopted the hurdle model."
           },
           "consequence": {
-            "ko": "모델 수가 늘어나는 것을 프로젝트 리드와 합의했고, 목표 성능은 이해관계자와 먼저 정하기로 했습니다.",
+            "ko": "모델 수 증가를 프로젝트 리드와 합의, 목표 성능은 이해관계자와 먼저 정하기로 결정",
             "en": "Agreed with the project lead that the model count would go up, and that target performance would be set with stakeholders before more work."
           }
         },
         {
           "id": "sequence-dl",
           "question": {
-            "ko": "사람이 만든 피처에는 상한이 있을 텐데, 원천 시퀀스를 직접 학습하면 더 나을까?",
+            "ko": "사람이 만든 피처의 상한을 원천 시퀀스 직접 학습으로 넘을 수 있는지 여부",
             "en": "Hand-built features have a ceiling. Would learning from raw sequences do better?"
           },
           "options": [
@@ -891,52 +891,52 @@
             }
           ],
           "evidence": {
-            "ko": "같은 문제에서 비교했고 순위는 GBM > GRU > Transformer였습니다. Transformer의 이점은 attention을 통한 설명 가능성뿐이었습니다.",
+            "ko": "같은 문제에서 비교한 순위는 GBM > GRU > Transformer. Transformer의 이점은 attention을 통한 설명 가능성뿐",
             "en": "Compared on the same problem: GBM > GRU > Transformer. The Transformer's only added value was attention for explainability."
           },
           "decision": {
-            "ko": "GBM을 운영에 유지하고 딥러닝 트랙은 멈췄습니다. 가능한 이유(피처 상한 또는 라벨 품질)를 함께 기록했습니다.",
+            "ko": "GBM을 운영에 유지하고 딥러닝 트랙 중단. 가능한 이유(피처 상한 또는 라벨 품질)를 함께 기록",
             "en": "Kept the GBM in production and stopped the deep-learning track, writing down the possible reasons: a feature ceiling, or label quality."
           },
           "consequence": {
-            "ko": "같은 실험을 반복하는 GPU 비용을 아꼈습니다.",
+            "ko": "같은 실험을 반복하는 GPU 비용 절감",
             "en": "Nobody had to spend GPU time re-running the same experiment."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "이탈·구매 점수와 위험 등급이 매일 운영 배치로 나가고, 대시보드와 파트너 캠페인 타기팅에 쓰입니다.",
+          "ko": "이탈·구매 점수와 위험 등급을 매일 운영 배치로 제공, 대시보드와 파트너 캠페인 타기팅에 활용",
           "en": "Churn and purchase scores and risk tiers ship daily in production, feeding dashboards and partner campaign targeting."
         },
         {
-          "ko": "등급이 높을수록 실제 이탈률이 대체로 단조 증가했습니다. 인접 등급 한 쌍의 역전은 보정상 주의점으로 기록했습니다.",
+          "ko": "등급이 높을수록 실제 이탈률이 대체로 단조 증가. 인접 등급 한 쌍의 역전은 보정상 주의점으로 기록",
           "en": "Actual churn rose with the tier almost everywhere; one adjacent-tier inversion was recorded as a calibration caveat."
         },
         {
-          "ko": "통합 모델이 지역별 모델과 같거나 더 나은 성능을 냈습니다.",
+          "ko": "통합 모델이 지역별 모델과 같거나 더 나은 성능 달성",
           "en": "The pooled model matched or beat the per-region models."
         },
         {
-          "ko": "2026년 중반 개선된 이탈 모델이 이전 운영 모델을 대체했습니다.",
+          "ko": "2026년 중반 개선된 이탈 모델이 이전 운영 모델을 대체",
           "en": "An improved churn model replaced the earlier production model in mid-2026."
         },
         {
-          "ko": "시퀀스 딥러닝이 GBM을 이기지 못한다는 부정적 결과를 근거와 함께 남겼습니다.",
+          "ko": "시퀀스 딥러닝이 GBM을 넘지 못한다는 부정적 결과를 근거와 함께 기록",
           "en": "A documented negative result: sequence deep learning did not beat the GBM."
         }
       ],
       "learnings": [
         {
-          "ko": "불균형 데이터에서는 정확도를 보고하지 않습니다. 첫 구매 라벨은 정확도가 높았지만 재현율이 절반이었습니다.",
+          "ko": "불균형 데이터에서 정확도는 보고 지표로 쓰지 않음. 첫 구매 라벨은 정확도가 높았으나 재현율은 절반",
           "en": "On imbalanced data I don't report accuracy. The first purchase label scored high on accuracy with recall around half."
         },
         {
-          "ko": "등급 기준은 모델의 일부입니다. 모델을 바꾸면 확률 분포가 바뀌고, 고정 구간은 조용히 깨집니다.",
+          "ko": "등급 기준도 모델의 일부. 모델을 바꾸면 확률 분포가 바뀌고, 고정 구간은 경고 없이 무너짐",
           "en": "Tier boundaries are part of the model. Swap the model and the probability distribution moves, and fixed bins break silently."
         },
         {
-          "ko": "가장 비싼 버그는 모델이 아니라 날짜와 집계 타이밍에 있었습니다. 하루 밀린 추론일, 미완료 집계 위의 테이블이 그 예입니다.",
+          "ko": "비용이 가장 큰 버그는 모델이 아니라 날짜와 집계 타이밍에서 발생. 하루 밀린 추론일, 미완료 집계 위의 테이블이 그 사례",
           "en": "The most expensive bugs were in dates and aggregation timing, not in the model: an inference date one day off, and tables built on half-finished aggregation."
         }
       ],
@@ -979,23 +979,23 @@
         "end": "2026-11"
       },
       "title": {
-        "ko": "로그인 시점 실시간 스코어링: 실시간 점수가 배치와 같은 답을 내게 하기",
+        "ko": "로그인 시점 실시간 스코어링: 실시간 점수와 배치 결과의 일치",
         "en": "Scoring at login: making the real-time score agree with batch"
       },
       "hook": {
-        "ko": "접속하는 순간 점수를 계산하는 경로를 데이터 플랫폼 팀과 함께 만들고, 같은 유저·같은 날짜에서 배치와 결과가 일치하도록 맞췄습니다.",
+        "ko": "접속 시점에 점수를 계산하는 경로를 데이터 플랫폼 팀과 함께 구축하고, 같은 유저·같은 날짜에서 배치와 결과가 일치하도록 맞췄다.",
         "en": "Built a login-time scoring path with the data platform team, and made it give the same answer as batch for the same user on the same day."
       },
       "context": {
-        "ko": "이탈·구매 점수는 일일 배치로만 나와 최대 하루 늦었습니다. 배너나 제안 같은 개입은 플레이어가 접속해 있을 때 일어나고, 새로 추가될 지역의 데이터센터에는 Spark를 둘 수 없었습니다.",
+        "ko": "이탈·구매 점수는 일일 배치로만 산출되어 최대 하루 늦었다. 배너나 제안 같은 개입은 플레이어가 접속해 있을 때 일어나고, 새로 추가될 지역의 데이터센터에는 Spark를 둘 수 없었다.",
         "en": "Churn and purchase scores came only from a daily batch, so they could be up to a day stale. Interventions like banners and offers happen while the player is online, and the data centre for a newly added region could not run Spark."
       },
       "problem": {
-        "ko": "로그인 즉시 쓸 수 있는 점수가 필요했습니다. 모든 피처를 스트리밍으로 계산할 수 있어야 했고, 배치 SQL과 스트리밍이라는 두 구현이 같은 결과를 내야 했습니다.",
+        "ko": "로그인 즉시 쓸 수 있는 점수가 필요했다. 모든 피처를 스트리밍으로 계산할 수 있어야 했고, 배치 SQL과 스트리밍이라는 두 구현이 같은 결과를 내야 했다.",
         "en": "Live ops needed a score the moment a player logged in. Every feature had to be computable in a stream, and two implementations of each feature, batch SQL and streaming, had to produce the same result."
       },
       "role": {
-        "ko": "타당성 실험, 피처 가지치기, ONNX 변환, 배치·실시간 정합성 테스트와 수정, 모델·메타데이터 배포 계약을 맡았습니다. Kafka 트리거, Flink 잡, 상태 저장소는 데이터 플랫폼 팀이 만들었고 설계는 함께 했습니다. 실시간 추론 서비스는 데이터 플랫폼 팀과 함께 만들었습니다.",
+        "ko": "타당성 실험, 피처 가지치기, ONNX 변환, 배치·실시간 정합성 테스트와 수정, 모델·메타데이터 배포 계약을 담당했다. Kafka 트리거, Flink 잡, 상태 저장소는 데이터 플랫폼 팀이 구축했고 설계는 함께 했다. 실시간 추론 서비스는 데이터 플랫폼 팀과 함께 구축했다.",
         "en": "I owned the feasibility experiments, feature pruning, ONNX export, the batch/real-time parity tests and fixes, and the model-plus-metadata deployment contract. The Kafka trigger, Flink jobs and state store were built by the data platform team and designed together with them; the real-time inference service was built with them."
       },
       "ownership": {
@@ -1009,7 +1009,7 @@
             "en": "Ablations and the decision on stream-unfriendly feature groups"
           },
           {
-            "ko": "ONNX 변환과, 모델 구조 변경 후 기존 서비스에서 돌도록 변환·배포 단계 수정",
+            "ko": "ONNX 변환과, 모델 구조 변경 후 기존 서비스에서 실행되도록 변환·배포 단계 수정",
             "en": "ONNX export, and adapting the convert-and-deploy step so a restructured model ran in the existing service"
           },
           {
@@ -1046,29 +1046,29 @@
       },
       "approach": [
         {
-          "ko": "방향: 일일 배치에 더해 로그인 시점 추론을 추가하고, Spark가 없는 환경에서도 돌 수 있도록 순수 Python + ONNX로 추론합니다.",
+          "ko": "방향: 일일 배치에 로그인 시점 추론을 추가하고, Spark가 없는 환경에서도 실행되도록 순수 Python + ONNX로 추론",
           "en": "Direction: add login-time inference next to the daily batch, running as plain Python + ONNX so it works where Spark can't."
         },
         {
-          "ko": "트리거를 게임 서버 로그인 훅에서 기존 Kafka 로그인 토픽 구독으로 옮겨, 게임 서버 코드와 분리했습니다 (데이터 플랫폼 팀과 설계).",
+          "ko": "트리거를 게임 서버 로그인 훅에서 기존 Kafka 로그인 토픽 구독으로 옮겨 게임 서버 코드와 분리 (데이터 플랫폼 팀과 설계)",
           "en": "Moved the trigger from a game-server login hook to the existing Kafka login topic, decoupling inference from game-server code (designed with the data platform team)."
         },
         {
-          "ko": "피처를 중요도 순으로 하나씩 빼며 성능 변화를 측정하고, 스트리밍 비용이 큰 그룹은 손실과 비용을 비교해 제거했습니다.",
+          "ko": "피처를 중요도 순으로 하나씩 빼며 성능 변화를 측정하고, 스트리밍 비용이 큰 그룹은 손실과 비용을 비교해 제거",
           "en": "Removed features in importance order while measuring the metric change, and dropped stream-expensive groups after weighing the loss against the streaming cost."
         },
         {
-          "ko": "같은 유저·같은 날짜를 배치와 ONNX + 실시간 전처리 양쪽에 통과시켜 결과를 diff하고, 차이마다 전처리 단계까지 추적했습니다.",
+          "ko": "같은 유저·같은 날짜를 배치와 ONNX + 실시간 전처리 양쪽에 통과시켜 결과를 diff하고, 차이마다 전처리 단계까지 추적",
           "en": "Ran the same users and date through batch and through ONNX plus real-time preprocessing, diffed the outputs, and traced each discrepancy to a preprocessing step."
         },
         {
-          "ko": "모델과 메타데이터가 모두 새로울 때만 교체하도록 배포 단위를 정의했습니다.",
+          "ko": "모델과 메타데이터가 모두 새로울 때만 교체하도록 배포 단위 정의",
           "en": "Defined the deploy unit so the service swaps only when both the model and its metadata are new."
         }
       ],
       "architecture": {
         "caption": {
-          "ko": "오프라인 학습·배치 경로와 로그인 시점 온라인 경로. 두 경로를 잇는 정합성 테스트가 핵심입니다.",
+          "ko": "오프라인 학습·배치 경로와 로그인 시점 온라인 경로. 핵심은 두 경로를 잇는 정합성 테스트.",
           "en": "The offline training and batch path, and the online login-time path. The parity test that joins them is the core of the work."
         },
         "lanes": [
@@ -1339,11 +1339,11 @@
             "en": "Direction and first design"
           },
           "changed": {
-            "ko": "일일 배치에 로그인 시점 추론을 더하기로 했습니다. 데이터 플랫폼 팀과의 설계 세션에서 Flink가 유저별 모델 입력을 유지하고, 로그인 시 조회 후 추론하는 구조를 잡았습니다.",
+            "ko": "일일 배치에 로그인 시점 추론을 더하기로 결정. 데이터 플랫폼 팀과의 설계 세션에서 Flink가 유저별 모델 입력을 유지하고, 로그인 시 조회 후 추론하는 구조 확정",
             "en": "Agreed to add login-time inference to the daily batch. In design sessions with the data platform team, settled on Flink keeping each user's model inputs current, with a lookup and inference on login."
           },
           "why": {
-            "ko": "개입은 접속 중에 일어나는데 점수는 하루 늦었습니다.",
+            "ko": "개입은 접속 중에 일어나는데 점수는 하루 지연",
             "en": "Interventions happen in-session, but the score was a day late."
           }
         },
@@ -1354,26 +1354,26 @@
             "en": "Feasibility experiments"
           },
           "changed": {
-            "ko": "제거한 피처 수와 남긴 이력 길이에 따른 정확도 손실 곡선을 만들고, 로컬 마이크로벤치마크로 추론당 지연을 측정했습니다.",
+            "ko": "제거한 피처 수와 남긴 이력 길이에 따른 정확도 손실 곡선 작성, 로컬 마이크로벤치마크로 추론당 지연 측정",
             "en": "Built accuracy-loss curves against the number of features removed and the amount of history kept, and measured per-inference latency in a local micro-benchmark."
           },
           "why": {
-            "ko": "스트리밍으로 무엇을 포기할 수 있는지 숫자로 알아야 설계 논의가 가능했습니다.",
+            "ko": "스트리밍을 위해 포기할 수 있는 범위를 수치로 알아야 설계 논의가 가능",
             "en": "The design discussion needed numbers on what streaming could afford to give up."
           }
         },
         {
           "when": "2025-08",
           "title": {
-            "ko": "트리거를 Kafka 로그인 토픽으로",
+            "ko": "Kafka 로그인 토픽 기반 트리거로 전환",
             "en": "Trigger moved to the Kafka login topic"
           },
           "changed": {
-            "ko": "게임 서버 로그인 훅 대신 기존 로그인 이벤트 토픽을 구독합니다. 장시간 접속 유저용 주기적 트리거는 별도 과제로 남겼습니다.",
+            "ko": "게임 서버 로그인 훅 대신 기존 로그인 이벤트 토픽 구독. 장시간 접속 유저용 주기적 트리거는 별도 과제로 남김",
             "en": "Consume the existing login-event topic instead of a game-server hook. A periodic trigger for players who stay online for a long time was left as a follow-up."
           },
           "why": {
-            "ko": "게임 서버 코드 변경과 파트너 측 작업을 줄일 수 있었습니다.",
+            "ko": "게임 서버 코드 변경과 파트너 측 작업 축소",
             "en": "Fewer game-server code changes and less partner-side work."
           }
         },
@@ -1384,11 +1384,11 @@
             "en": "The bootstrap problem"
           },
           "changed": {
-            "ko": "웨어하우스 스냅샷으로 Flink 상태를 채우면 값이 언제 바뀌었는지 이력이 없어 이후 증분 집계가 어긋납니다. 일부 저중요도 피처에 소수의 NULL이 생겼고, 실험으로 NULL → 0이 무해함을 확인해 채택했습니다.",
+            "ko": "웨어하우스 스냅샷으로 Flink 상태를 채우면 값의 변경 시점 이력이 없어 이후 증분 집계가 어긋남. 일부 저중요도 피처에 소수의 NULL이 발생했고, 실험으로 NULL → 0의 무해함을 확인해 채택",
             "en": "Seeding Flink state from warehouse snapshots carries no history of when a value changed, so later incremental aggregation drifts. A small share of rows got NULLs in low-importance features; experiments showed NULL → 0 was harmless, so that was adopted."
           },
           "why": {
-            "ko": "몇 달치 원천 로그를 재생하는 것은 현실적이지 않았습니다.",
+            "ko": "몇 달치 원천 로그 재생은 비현실적",
             "en": "Replaying months of raw logs was not feasible."
           }
         },
@@ -1399,11 +1399,11 @@
             "en": "Pruning features for streaming"
           },
           "changed": {
-            "ko": "가장 무거운 로그 그룹은 중요도 상위권이었지만 Flink에 큰 부하를 줬습니다. 제거 시 정밀도 손실은 약 0.01로 작아 제거했습니다. 윈도 함수가 필요한 피처는 제거해도 지표 변화가 0.0001 미만이라 뺐습니다.",
+            "ko": "가장 무거운 로그 그룹은 중요도 상위권이었지만 Flink에 큰 부하. 제거 시 정밀도 손실이 약 0.01로 작아 제거. 윈도 함수가 필요한 피처는 제거해도 지표 변화가 0.0001 미만이라 제외",
             "en": "The heaviest log group ranked high on importance but put heavy load on Flink. Removing it cost about 0.01 precision, so it went. Features that need window functions changed metrics by less than 0.0001 when removed, so they went too."
           },
           "why": {
-            "ko": "중요도만이 아니라 스트리밍 비용과 같이 봐야 했습니다.",
+            "ko": "중요도뿐 아니라 스트리밍 비용도 함께 고려 필요",
             "en": "Importance alone was the wrong yardstick; streaming cost had to be weighed against it."
           }
         },
@@ -1414,11 +1414,11 @@
             "en": "ONNX errors after the model changed"
           },
           "changed": {
-            "ko": "멀티라벨과 새 전처리가 들어간 모델을 ONNX로 변환하자 추론 오류가 났습니다. 기존 서비스 인터페이스에서 돌도록 변환·배포 단계를 고치고, 추론 스키마를 확정했습니다.",
+            "ko": "멀티라벨과 새 전처리가 들어간 모델의 ONNX 변환 후 추론 오류 발생. 기존 서비스 인터페이스에서 실행되도록 변환·배포 단계를 수정하고 추론 스키마 확정",
             "en": "The multi-label model with new preprocessing failed at inference once converted to ONNX. Adapted the convert-and-deploy step to the existing service interface and fixed the inference schema."
           },
           "why": {
-            "ko": "모델이 바뀔 때마다 서비스 코드를 바꿀 수는 없었습니다.",
+            "ko": "모델이 바뀔 때마다 서비스 코드를 바꿀 수는 없는 구조",
             "en": "The service code couldn't change every time the model did."
           }
         },
@@ -1429,11 +1429,11 @@
             "en": "Features on a time-series DB"
           },
           "changed": {
-            "ko": "정제 레이어 피처 SQL을 원천 레이어로 이식해 배치 쿼리와 행·집계 단위로 대조했습니다. 시계열 DB의 윈도 근사는 당일 집계가 완결되지 않는 한계가 있어, 성능 영향을 측정했고 1포인트에 한참 못 미쳐 수용했습니다.",
+            "ko": "정제 레이어 피처 SQL을 원천 레이어로 이식해 배치 쿼리와 행·집계 단위로 대조. 시계열 DB의 윈도 근사는 당일 집계가 완결되지 않는 한계가 있어 성능 영향을 측정했고, 1포인트에 크게 못 미쳐 수용",
             "en": "Ported the cleaned-layer feature SQL to the raw layer and checked it against the batch query row by row and in aggregate. The time-series DB's window approximation can't finish same-day aggregation; I measured the impact at well under one point and accepted it."
           },
           "why": {
-            "ko": "스트리밍 쪽 데이터는 원천 레이어에만 있었습니다.",
+            "ko": "스트리밍 쪽 데이터는 원천 레이어에만 존재",
             "en": "The streaming side only had the raw layer."
           }
         },
@@ -1444,11 +1444,11 @@
             "en": "Parity work"
           },
           "changed": {
-            "ko": "NULL 처리, QuantileTransformer, 등급 구간 로직의 차이 세 가지를 찾아 고치고, 동료 리뷰를 거쳐 개발·운영 트랙 모두에 반영했습니다.",
+            "ko": "NULL 처리, QuantileTransformer, 등급 구간 로직의 차이 세 가지를 찾아 수정하고, 동료 리뷰를 거쳐 개발·운영 트랙 모두에 반영",
             "en": "Found and fixed three mismatches, in NULL handling, the QuantileTransformer and the tier-bucket logic, and shipped them to both dev and live after peer review."
           },
           "why": {
-            "ko": "모델 가중치가 같아도 전처리 차이만으로 운영팀이 보는 등급이 뒤집혔습니다.",
+            "ko": "모델 가중치가 같아도 전처리 차이만으로 운영팀이 보는 등급이 뒤집힘",
             "en": "With identical model weights, preprocessing differences alone flipped the tiers live ops sees."
           }
         },
@@ -1459,11 +1459,11 @@
             "en": "Deployment automation"
           },
           "changed": {
-            "ko": "서비스가 시간 단위로 폴링하고, 모델과 메타데이터가 모두 갱신됐을 때만 교체하도록 했습니다 (데이터 플랫폼 팀과 함께, 동료가 동작 검증).",
+            "ko": "서비스가 시간 단위로 폴링하고, 모델과 메타데이터가 모두 갱신됐을 때만 교체하도록 구성 (데이터 플랫폼 팀과 함께, 동료가 동작 검증)",
             "en": "The service polls hourly and swaps only when both model and metadata have been updated (with the data platform team; a colleague verified it)."
           },
           "why": {
-            "ko": "새 모델에 옛 임계값, 혹은 그 반대가 서빙되는 것을 막기 위해서입니다.",
+            "ko": "새 모델에 옛 임계값이, 혹은 그 반대 조합이 서빙되는 상황 방지",
             "en": "To make it impossible to serve a new model with old thresholds, or the reverse."
           }
         },
@@ -1474,11 +1474,11 @@
             "en": "Coupling discovered"
           },
           "changed": {
-            "ko": "과거 재집계가 공유 상류 테이블을 거쳐 운영 모델을 즉시 바꾸는 것을 발견하고, 분리 리팩터링 설계를 시작했습니다.",
+            "ko": "과거 재집계가 공유 상류 테이블을 거쳐 운영 모델을 즉시 바꾸는 문제를 발견하고, 분리 리팩터링 설계 착수",
             "en": "Found that re-aggregating history changed the live model immediately through shared upstream tables, and started a decoupling design."
           },
           "why": {
-            "ko": "실시간 경로가 생기면서 파이프라인 간 의존이 늘었습니다.",
+            "ko": "실시간 경로 추가로 파이프라인 간 의존 증가",
             "en": "The real-time path added coupling between pipelines."
           }
         }
@@ -1487,7 +1487,7 @@
         {
           "id": "trigger",
           "question": {
-            "ko": "추론을 무엇으로 트리거할까?",
+            "ko": "추론 트리거 방식",
             "en": "What should trigger inference?"
           },
           "options": [
@@ -1501,22 +1501,22 @@
             }
           ],
           "evidence": {
-            "ko": "훅 방식은 게임 서버 코드와 파트너 측 변경이 필요했습니다.",
+            "ko": "훅 방식은 게임 서버 코드와 파트너 측 변경 필요",
             "en": "The hook needed game-server code changes and partner-side work."
           },
           "decision": {
-            "ko": "Kafka 토픽을 구독합니다 (데이터 플랫폼 팀과 설계).",
+            "ko": "Kafka 토픽 구독 (데이터 플랫폼 팀과 설계)",
             "en": "Consume the Kafka topic (designed with the data platform team)."
           },
           "consequence": {
-            "ko": "추론이 게임 서버와 분리됐습니다. 장시간 접속 유저는 별도 주기 트리거가 필요합니다.",
+            "ko": "추론을 게임 서버와 분리. 장시간 접속 유저에는 별도 주기 트리거 필요",
             "en": "Inference is decoupled from the game servers. Long-session players need a separate periodic trigger."
           }
         },
         {
           "id": "runtime",
           "question": {
-            "ko": "Spark가 없는 환경에서 어떻게 추론할까?",
+            "ko": "Spark가 없는 환경에서의 추론 방식",
             "en": "How to run inference where Spark isn't available?"
           },
           "options": [
@@ -1530,22 +1530,22 @@
             }
           ],
           "evidence": {
-            "ko": "로컬 마이크로벤치마크에서 추론당 연산 시간은 무시할 수준이었습니다.",
+            "ko": "로컬 마이크로벤치마크에서 추론당 연산 시간은 무시할 수준",
             "en": "In a local micro-benchmark, per-inference compute was negligible."
           },
           "decision": {
-            "ko": "Python + ONNX로 추론합니다.",
+            "ko": "Python + ONNX로 추론",
             "en": "Infer with Python + ONNX."
           },
           "consequence": {
-            "ko": "병목은 연산이 아니라 피처의 최신성이 됐고, 모든 피처가 배치 SQL과 스트리밍 두 벌로 구현되면서 정합성이 핵심 문제가 됐습니다.",
+            "ko": "병목이 연산에서 피처 최신성으로 이동. 모든 피처가 배치 SQL과 스트리밍 두 벌로 구현되면서 정합성이 핵심 문제로 부상",
             "en": "The bottleneck became feature freshness, not compute. And because every feature now had two implementations, batch SQL and streaming, parity became the central problem."
           }
         },
         {
           "id": "prune",
           "question": {
-            "ko": "스트리밍에서 비싸거나 불가능한 피처를 어떻게 할까?",
+            "ko": "스트리밍에서 비용이 크거나 구현이 불가능한 피처의 처리",
             "en": "What to do with features that are expensive or impossible to stream?"
           },
           "options": [
@@ -1559,22 +1559,22 @@
             }
           ],
           "evidence": {
-            "ko": "무거운 로그 그룹: 정밀도 약 0.01 손실, 큰 부하 절감. 윈도 함수 피처: 지표 변화 0.0001 미만. 시계열 DB 근사: 1포인트에 한참 못 미침.",
+            "ko": "무거운 로그 그룹: 정밀도 약 0.01 손실, 큰 부하 절감. 윈도 함수 피처: 지표 변화 0.0001 미만. 시계열 DB 근사: 1포인트에 크게 못 미침.",
             "en": "Heavy log group: about 0.01 precision lost for a large load saving. Window-function features: under 0.0001. Time-series DB approximation: well under one point."
           },
           "decision": {
-            "ko": "앞의 두 그룹은 제거하고, 근사는 수용하되 한계를 문서화했습니다.",
+            "ko": "앞의 두 그룹은 제거, 근사는 수용하되 한계를 문서화",
             "en": "Dropped the first two groups; accepted the approximation and documented its limit."
           },
           "consequence": {
-            "ko": "스트리밍 파이프라인이 단순해졌고, 정확도 비용이 숫자로 남았습니다.",
+            "ko": "스트리밍 파이프라인 단순화, 정확도 비용을 수치로 기록",
             "en": "A simpler streaming pipeline, with the accuracy cost on record."
           }
         },
         {
           "id": "bootstrap-null",
           "question": {
-            "ko": "초기 상태 적재로 생긴 NULL을 어떻게 처리할까?",
+            "ko": "초기 상태 적재로 생긴 NULL의 처리 방식",
             "en": "How to handle NULLs left by state bootstrapping?"
           },
           "options": [
@@ -1592,22 +1592,22 @@
             }
           ],
           "evidence": {
-            "ko": "NULL은 소수의 행, 저중요도 피처에만 생겼고, 0으로 채워도 성능 영향이 없었습니다.",
+            "ko": "NULL은 소수의 행, 저중요도 피처에만 발생했고, 0으로 채워도 성능 영향 없음",
             "en": "NULLs hit a small share of rows, only in low-importance features, and filling them with 0 had no measurable effect."
           },
           "decision": {
-            "ko": "이해관계자와 합의해 NULL → 0을 채택했습니다.",
+            "ko": "이해관계자와 합의해 NULL → 0 채택",
             "en": "Agreed NULL → 0 with stakeholders."
           },
           "consequence": {
-            "ko": "학습 시 관례와 같은 규칙이 되어, 이후 정합성 수정의 기준이 됐습니다.",
+            "ko": "학습 시 관례와 같은 규칙이 되어, 이후 정합성 수정의 기준으로 정착",
             "en": "It matched the training-time convention, which later became the reference for the parity fixes."
           }
         },
         {
           "id": "parity",
           "question": {
-            "ko": "실시간 점수가 배치와 다를 때 무엇을 기준으로 맞출까?",
+            "ko": "실시간 점수와 배치 점수가 다를 때의 정합 기준",
             "en": "When the real-time score disagrees with batch, which side is the reference?"
           },
           "options": [
@@ -1616,86 +1616,86 @@
               "en": "Treat the real-time service's logic as the reference"
             },
             {
-              "ko": "학습 시 전처리를 기준으로 실시간을 맞춤",
+              "ko": "학습 시 전처리를 기준으로 실시간 정합",
               "en": "Align real time to the training-time preprocessing"
             }
           ],
           "evidence": {
-            "ko": "같은 유저·날짜 diff에서 세 원인을 찾았습니다: ONNX는 NULL을 통과시키고 배치는 0으로 채움, 내보낸 QuantileTransformer가 학습 시 매핑을 재현하지 못함, ONNX 분류기 래퍼의 등급 구간 로직 불일치.",
+            "ko": "같은 유저·날짜 diff에서 세 원인 확인: ONNX는 NULL을 통과시키고 배치는 0으로 채움, 내보낸 QuantileTransformer가 학습 시 매핑을 재현하지 못함, ONNX 분류기 래퍼의 등급 구간 로직 불일치.",
             "en": "The same-user, same-day diff found three causes: ONNX passed NULLs through while batch filled 0; the exported QuantileTransformer didn't reproduce the fitted mapping; and the tier-bucket logic in the ONNX classifier wrapper didn't match batch."
           },
           "decision": {
-            "ko": "학습 시 규칙에 맞추고, 등급 로직은 서비스의 ONNX 래퍼 안에서 고쳤습니다.",
+            "ko": "학습 시 규칙에 맞추고, 등급 로직은 서비스의 ONNX 래퍼 안에서 수정",
             "en": "Aligned everything to training-time rules, and fixed the tier logic inside the service's ONNX wrapper."
           },
           "consequence": {
-            "ko": "동료 리뷰 후 지역 출시 전에 반영했습니다. diff 테스트는 모델을 바꿀 때마다 돌리는 절차가 됐습니다.",
+            "ko": "동료 리뷰 후 지역 출시 전에 반영. diff 테스트는 모델 변경마다 실행하는 절차로 정착",
             "en": "Merged after peer review, before the regional release. The diff test became a step for every model change."
           }
         },
         {
           "id": "deploy-gate",
           "question": {
-            "ko": "새 모델을 언제 교체할까?",
+            "ko": "새 모델의 교체 시점",
             "en": "When should the service swap to a new model?"
           },
           "options": [
             {
-              "ko": "모델이나 메타데이터 중 하나라도 바뀌면",
+              "ko": "모델이나 메타데이터 중 하나라도 바뀐 경우",
               "en": "When either the model or the metadata changes"
             },
             {
-              "ko": "둘 다 새로울 때만",
+              "ko": "둘 다 새로운 경우에만",
               "en": "Only when both are new"
             }
           ],
           "evidence": {
-            "ko": "임계값과 전처리 파라미터가 모델과 짝을 이루는 계약의 일부였습니다.",
+            "ko": "임계값과 전처리 파라미터는 모델과 짝을 이루는 계약의 일부",
             "en": "Thresholds and preprocessing parameters are part of the model's contract."
           },
           "decision": {
-            "ko": "둘 다 새로울 때만 교체하고 버전을 붙입니다.",
+            "ko": "둘 다 새로울 때만 교체하고 버전 부여",
             "en": "Swap only when both are new, and version them."
           },
           "consequence": {
-            "ko": "새 모델과 옛 임계값이 섞여 서빙되는 경우가 구조적으로 막혔습니다.",
+            "ko": "새 모델과 옛 임계값이 섞여 서빙되는 경우를 구조적으로 차단",
             "en": "Serving a new model with old thresholds became structurally impossible."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "로그인 시점 실시간 스코어링이 일일 배치와 함께 운영 중입니다.",
+          "ko": "로그인 시점 실시간 스코어링을 일일 배치와 함께 운영 중",
           "en": "Login-time scoring runs in production next to the daily batch."
         },
         {
-          "ko": "등급을 뒤집던 전처리 불일치 세 건을 지역 출시 전에 찾아 고쳤습니다.",
+          "ko": "등급을 뒤집던 전처리 불일치 세 건을 지역 출시 전에 찾아 수정",
           "en": "Three preprocessing mismatches that flipped tiers were found and fixed before the regional release."
         },
         {
-          "ko": "가장 무거운 로그 그룹을 작은 정밀도 손실로 빼서 스트리밍 부하를 크게 줄였고, 윈도 함수 피처는 측정 가능한 손실 없이 제거했습니다.",
+          "ko": "가장 무거운 로그 그룹을 작은 정밀도 손실로 제외해 스트리밍 부하를 크게 줄였고, 윈도 함수 피처는 측정 가능한 손실 없이 제거",
           "en": "Dropping the heaviest log group took a large load off streaming for a small precision cost, and window-function features went with no measurable loss."
         },
         {
-          "ko": "추론 연산은 병목이 아님을 측정으로 보여, 논의를 피처 최신성으로 옮겼습니다.",
+          "ko": "추론 연산이 병목이 아님을 측정으로 보여, 논의의 초점을 피처 최신성으로 전환",
           "en": "Measured that inference compute is not the bottleneck, which moved the discussion to feature freshness."
         },
         {
-          "ko": "실시간 경로가 만든 파이프라인 결합을 발견해 분리 설계를 시작했습니다.",
+          "ko": "실시간 경로가 만든 파이프라인 결합을 발견해 분리 설계 착수",
           "en": "Found the coupling the real-time path created, and started the decoupling design."
         }
       ],
       "learnings": [
         {
-          "ko": "어려운 부분은 모델이 아니라 정합성이었습니다. 피처를 두 번 구현하면 차이는 반드시 생기고, 같은 입력을 양쪽에 넣어 diff하는 것이 가장 빠른 진단입니다.",
+          "ko": "어려운 부분은 모델이 아니라 정합성. 피처를 두 번 구현하면 차이는 반드시 생기며, 같은 입력을 양쪽에 넣어 diff하는 것이 가장 빠른 진단",
           "en": "The hard part was parity, not the model. Implement a feature twice and they will drift; feeding the same input to both and diffing is the fastest diagnosis."
         },
         {
-          "ko": "임계값과 전처리 파라미터는 모델 파일만큼 중요한 배포 대상입니다.",
+          "ko": "임계값과 전처리 파라미터도 모델 파일만큼 중요한 배포 대상",
           "en": "Thresholds and preprocessing parameters are deploy artefacts, as much as the model file is."
         },
         {
-          "ko": "실시간 경로를 추가하면 재집계 같은 평범한 작업이 운영 모델을 건드릴 수 있습니다. 의존성 지도부터 그립니다.",
+          "ko": "실시간 경로를 추가하면 재집계 같은 일상 작업도 운영 모델에 영향을 줄 수 있음. 의존성 지도부터 작성",
           "en": "Add a real-time path, and routine jobs like re-aggregation can touch the live model. Map the dependencies first."
         }
       ],
@@ -1739,19 +1739,19 @@
         "en": "A small language model for in-game assistance: three tasks in one small model"
       },
       "hook": {
-        "ko": "흩어진 추천 기능 세 가지를 이유까지 설명하는 소형 언어 모델 하나로 합칠 수 있는지 검증했습니다. 어댑터 병합은 실패했고, 데이터 병합으로 해결했습니다.",
+        "ko": "흩어진 추천 기능 세 가지를, 이유까지 설명하는 소형 언어 모델 하나로 합칠 수 있는지 검증했다. 어댑터 병합은 실패했고, 데이터 병합으로 해결했다.",
         "en": "Tested whether three separate recommendation features could become one small language model that also explains itself. Merging adapters failed; merging the data worked."
       },
       "context": {
-        "ko": "유닛 구성 추천, 전략 설정 추천, 온보딩(다음에 해볼 모드·기능) 안내가 각각 별도 컴포넌트였습니다. 클라이언트 근처에서 돌리려면 모델이 GB 미만이어야 했고, 게임 엔진의 추론 런타임은 ONNX만 받았습니다. 학습은 소비자용 GPU에서 해야 했습니다.",
+        "ko": "유닛 구성 추천, 전략 설정 추천, 온보딩(다음에 시도할 모드·기능) 안내가 각각 별도 컴포넌트였다. 클라이언트 근처에서 실행하려면 모델이 GB 미만이어야 했고, 게임 엔진의 추론 런타임은 ONNX만 지원했다. 학습은 소비자용 GPU에서 해야 했다.",
         "en": "Unit-loadout recommendation, strategy-configuration recommendation and onboarding (which mode or feature to try next) were separate components. Running anywhere near the client meant a sub-GB model, the engine's inference runtime only took ONNX, and training had to happen on consumer GPUs."
       },
       "problem": {
-        "ko": "테마·예산·일부만 채운 구성 같은 제약을 받아 추천하고 이유를 설명하되, 작은 모델로 세 태스크를 모두 처리해야 했습니다.",
+        "ko": "테마·예산·일부만 채운 구성 같은 제약을 받아 추천하고 이유를 설명하되, 작은 모델로 세 태스크를 모두 처리해야 했다.",
         "en": "Recommend under constraints such as theme, budget or a partly filled loadout, explain why, and do all three tasks in one small model."
       },
       "role": {
-        "ko": "단독 연구·엔지니어. 요구사항, 데이터 설계와 추출, 토크나이저, 학습, 압축, 평가, 연구 보고서, 사내 데모와 발표를 맡았습니다. 연구 보고서의 라이선스·프레임워크 비교표는 공동 문서였고, 게임 디자이너가 피드백을 줬습니다. 프로덕션 출시는 하지 않은 R&D입니다.",
+        "ko": "단독 연구·엔지니어. 요구사항, 데이터 설계와 추출, 토크나이저, 학습, 압축, 평가, 연구 보고서, 사내 데모와 발표를 담당했다. 연구 보고서의 라이선스·프레임워크 비교표는 공동 문서였고, 게임 디자이너가 피드백을 줬다. 프로덕션 출시는 하지 않은 R&D다.",
         "en": "Sole researcher and engineer: requirements, data design and extraction, tokenizer, training, compression, evaluation, the research report, an internal demo and a talk. The license and framework comparison tables in the report were a shared document, and game designers gave feedback. This was R&D; it did not ship to production."
       },
       "ownership": {
@@ -1794,33 +1794,33 @@
       },
       "approach": [
         {
-          "ko": "7~8B, 3~4B, 1B, 135M급 공개 모델을 세 종류 장비에서 메모리, 샘플당 학습 시간, 지연, 답변 품질로 비교하고 라이선스로 먼저 걸렀습니다.",
+          "ko": "7~8B, 3~4B, 1B, 135M급 공개 모델을 세 종류 장비에서 메모리, 샘플당 학습 시간, 지연, 답변 품질로 비교하고, 라이선스로 먼저 선별",
           "en": "Compared 7–8B, 3–4B, 1B and 135M-class open models on three machines for memory, training time per sample, latency and answer quality, after screening on license first."
         },
         {
-          "ko": "기존 추천기(공동 사용 상관 + ALS)를 세 가지 학습 포맷으로 옮겼습니다. 예산·테마·일부 유닛을 무작위로 가리고 복원하게 하는, MLM을 흉내 내는 CLM 방식입니다.",
+          "ko": "기존 추천기(공동 사용 상관 + ALS)를 세 가지 학습 포맷으로 이식. 예산·테마·일부 유닛을 무작위로 가리고 복원하게 하는, MLM을 모사한 CLM 방식",
           "en": "Mapped the existing recommender (co-usage correlation + ALS) onto three training formats: a causal LM imitating masked LM, where budget, theme or some units are hidden and the model restores them."
         },
         {
-          "ko": "SmolLM-135M을 주 모델, TinyLlama-1.1B를 예비로 정하고, 4-bit 로딩 + LoRA로 예상 학습 기간을 몇 주에서 며칠로 줄였습니다.",
+          "ko": "SmolLM-135M을 주 모델, TinyLlama-1.1B를 예비로 정하고, 4-bit 로딩 + LoRA로 예상 학습 기간을 몇 주에서 며칠로 단축",
           "en": "Chose SmolLM-135M as the main model with TinyLlama-1.1B as backup; 4-bit loading + LoRA cut the projected training time from weeks to days."
         },
         {
-          "ko": "도메인 개체 이름을 단일 토큰으로 추가하고 불필요한 기본 어휘를 잘라냈습니다. 임베딩 크기가 바뀌어 LoRA 대신 풀 파인튜닝으로 전환했습니다.",
+          "ko": "도메인 개체 이름을 단일 토큰으로 추가하고 불필요한 기본 어휘 제거. 임베딩 크기 변경으로 LoRA 대신 풀 파인튜닝으로 전환",
           "en": "Added domain entity names as single tokens and trimmed unneeded base vocabulary. The embedding matrix changed shape, so I switched from LoRA to full fine-tuning."
         },
         {
-          "ko": "llama.cpp GGUF 양자화 단계를 비교하고, 구조적 가지치기(L2-norm, Taylor, 가중치 분포를 보고 만든 블록 선택)를 시험했습니다.",
+          "ko": "llama.cpp GGUF 양자화 단계를 비교하고, 구조적 가지치기(L2-norm, Taylor, 가중치 분포 기반 블록 선택) 시험",
           "en": "Compared llama.cpp GGUF quantization levels and tried structured pruning: L2-norm, Taylor, and a custom block selection based on per-block weight distributions."
         },
         {
-          "ko": "세 태스크를 합치기 위해 어댑터 병합과 데이터 병합을 비교했고, 전략 태스크는 '모델이 결정'에서 '투명한 지표가 결정하고 모델이 설명'으로 바꿨습니다.",
+          "ko": "세 태스크 통합을 위해 어댑터 병합과 데이터 병합을 비교하고, 전략 태스크는 '모델이 결정'에서 '투명한 지표가 결정하고 모델이 설명'으로 전환",
           "en": "Compared adapter merging with data merging to combine the three tasks, and moved the strategy task from 'the model decides' to 'a transparent metric decides, the model explains'."
         }
       ],
       "architecture": {
         "caption": {
-          "ko": "학습 파이프라인과, 방향 전환 후 전략 추천 구조. 모두 R&D 단계이며 출시되지 않았습니다.",
+          "ko": "학습 파이프라인과 방향 전환 후 전략 추천 구조. 모두 R&D 단계이며 미출시.",
           "en": "The training pipeline, and the strategy-recommendation design after the pivot. All R&D; none of it shipped."
         },
         "lanes": [
@@ -2071,11 +2071,11 @@
             "en": "Model and hardware benchmark"
           },
           "changed": {
-            "ko": "Apple MPS와 두 세대의 NVIDIA GPU에서 여러 모델 계열을 FP와 4-bit로 비교했습니다. 4-bit는 8B 추론 지연을 약 7~8배 줄였지만, 8GB 카드에서 8B 학습은 메모리 부족이었습니다.",
+            "ko": "Apple MPS와 두 세대의 NVIDIA GPU에서 여러 모델 계열을 FP와 4-bit로 비교. 4-bit는 8B 추론 지연을 약 7~8배 줄였지만, 8GB 카드에서 8B 학습은 메모리 부족",
             "en": "Compared several model families in full precision and 4-bit on Apple MPS and two NVIDIA generations. 4-bit cut 8B inference latency about 7–8x, but 8B training ran out of memory on 8GB cards."
           },
           "why": {
-            "ko": "어떤 크기까지 현실적인지 먼저 알아야 했습니다.",
+            "ko": "현실적으로 가능한 모델 크기의 범위부터 파악 필요",
             "en": "First I needed to know which model sizes were realistic at all."
           }
         },
@@ -2086,11 +2086,11 @@
             "en": "Endless repetition"
           },
           "changed": {
-            "ko": "모델이 최대 길이까지 같은 토큰을 반복했습니다. 원인은 학습 샘플 끝의 EOS 누락이었고, 모든 샘플에 EOS를 붙였습니다.",
+            "ko": "모델이 최대 길이까지 같은 토큰을 반복. 원인은 학습 샘플 끝의 EOS 누락이었고, 모든 샘플에 EOS 추가",
             "en": "The model repeated tokens up to the maximum length. The cause was a missing EOS at the end of training samples, so every sample got one."
           },
           "why": {
-            "ko": "디코딩 파라미터로 덮기 전에 데이터부터 확인했습니다.",
+            "ko": "디코딩 파라미터로 덮기 전에 데이터부터 확인",
             "en": "I checked the data before reaching for decoding parameters."
           }
         },
@@ -2101,11 +2101,11 @@
             "en": "Data design and model choice"
           },
           "changed": {
-            "ko": "필드 마스킹 기반 학습 포맷을 정하고, 연구 보고서에서 데이터 소스, 처리 엔진, 프레임워크, 라이선스, 파인튜닝 라이브러리, 배포 형식을 비교해 SmolLM-135M을 골랐습니다.",
+            "ko": "필드 마스킹 기반 학습 포맷을 정하고, 연구 보고서에서 데이터 소스, 처리 엔진, 프레임워크, 라이선스, 파인튜닝 라이브러리, 배포 형식을 비교해 SmolLM-135M 선정",
             "en": "Settled the field-masking training format, and in the research report compared data sources, processing engines, frameworks, licenses, fine-tuning libraries and deployment formats, then picked SmolLM-135M."
           },
           "why": {
-            "ko": "어텐션이 기존 상관 추천기가 쓰던 공동 출현 신호를 학습할 수 있다는 논거를 먼저 세웠습니다.",
+            "ko": "어텐션이 기존 상관 추천기가 쓰던 공동 출현 신호를 학습할 수 있다는 논거를 먼저 정립",
             "en": "I first wrote down the argument that self-attention can learn the same co-occurrence signal the correlation recommender used."
           }
         },
@@ -2116,11 +2116,11 @@
             "en": "Tokenizer extension and LoRA"
           },
           "changed": {
-            "ko": "도메인 개체 이름을 단일 토큰으로 추가해 샘플 문장의 토큰 수를 절반 넘게 줄였습니다. 최대 길이는 최악의 전체 구성 답변이 들어가는 1024로 정했습니다.",
+            "ko": "도메인 개체 이름을 단일 토큰으로 추가해 샘플 문장의 토큰 수를 절반 넘게 단축. 최대 길이는 최악의 전체 구성 답변이 들어가는 1024로 설정",
             "en": "Added domain entity names as single tokens, cutting a sample sentence's token count by more than half. Set the max length to 1024, the smallest that fits the worst-case full-loadout answer."
           },
           "why": {
-            "ko": "loss를 보니 모델이 '어떤 유닛을 고를지'보다 '여러 토큰짜리 이름 철자'에 용량을 쓰고 있었습니다.",
+            "ko": "loss 분석 결과, 모델이 '어떤 유닛을 고를지'보다 '여러 토큰짜리 이름 철자'에 용량을 소모",
             "en": "The loss showed the model spending capacity on spelling multi-token names rather than choosing units."
           }
         },
@@ -2131,11 +2131,11 @@
             "en": "Compression"
           },
           "changed": {
-            "ko": "GGUF 양자화 단계를 비교해 Q4_K_S를 골랐고, 구조적 가지치기를 시험했습니다. 이후 어휘 축소로 메모리를 한 번 더 줄이고 풀 파인튜닝으로 넘어갔습니다.",
+            "ko": "GGUF 양자화 단계를 비교해 Q4_K_S를 선택하고 구조적 가지치기 시험. 이후 어휘 축소로 메모리를 한 번 더 줄이고 풀 파인튜닝으로 전환",
             "en": "Compared GGUF quantization levels and chose Q4_K_S, and tried structured pruning. Then trimmed the vocabulary for a further memory cut and moved to full fine-tuning."
           },
           "why": {
-            "ko": "배포 후보 크기를 GB 미만으로 확실히 내려야 했습니다.",
+            "ko": "배포 후보 크기를 여유 있게 GB 미만으로 낮출 필요",
             "en": "The packaged model had to be safely under a gigabyte."
           }
         },
@@ -2146,11 +2146,11 @@
             "en": "Prompt optimization"
           },
           "changed": {
-            "ko": "zero/few-shot, CoT, self-consistency, 분해형, ReAct를 조사하고, 프롬프트를 짧게 유지하면서 분해된 지시와 추론 단계를 넣었습니다.",
+            "ko": "zero/few-shot, CoT, self-consistency, 분해형, ReAct를 조사하고, 프롬프트를 짧게 유지하면서 분해된 지시와 추론 단계 추가",
             "en": "Surveyed zero/few-shot, CoT, self-consistency, decomposed prompting and ReAct, then added decomposed instructions and reasoning steps while keeping the prompt short."
           },
           "why": {
-            "ko": "135M 모델에서는 단순한 지시형 프롬프트가 오히려 성능을 떨어뜨렸습니다.",
+            "ko": "135M 모델에서는 단순한 지시형 프롬프트가 오히려 성능을 저하",
             "en": "On a 135M model, plain instruction prompts actually hurt quality."
           }
         },
@@ -2161,11 +2161,11 @@
             "en": "Strategy-configuration task"
           },
           "changed": {
-            "ko": "모드별·유저 필요별 요구사항과 조립형 조건 프롬프트를 설계하고, 3B급 모델로 프롬프트 타당성을 먼저 본 뒤 학습·검증했습니다.",
+            "ko": "모드별·유저 필요별 요구사항과 조립형 조건 프롬프트를 설계하고, 3B급 모델로 프롬프트 타당성을 먼저 확인한 뒤 학습·검증",
             "en": "Designed per-mode and per-need requirements with composable condition prompts, checked prompt feasibility on a 3B-class model, then trained and validated."
           },
           "why": {
-            "ko": "소수 유저가 만든 설정을 대다수가 복사해 쓰고 있었고, 모드마다 설정이 크게 달랐습니다.",
+            "ko": "소수 유저가 만든 설정을 대다수가 복사해 쓰고 있었고, 모드마다 설정이 크게 상이",
             "en": "A small minority authored most configurations in use while everyone else copied, and configurations varied strongly by mode."
           }
         },
@@ -2176,11 +2176,11 @@
             "en": "Merging the three tasks"
           },
           "changed": {
-            "ko": "어댑터 병합은 다른 태스크의 답이 섞여 나왔습니다. 세 태스크 데이터를 ChatML로 통일해 하나의 어댑터로 학습하고, 태스크별 비중을 맞추고, 추천 데이터에 이유를 포함시켜 동작하게 했습니다.",
+            "ko": "어댑터 병합 시 다른 태스크의 답이 섞여 출력. 세 태스크 데이터를 ChatML로 통일해 하나의 어댑터로 학습하고, 태스크별 비중을 맞추고, 추천 데이터에 이유를 포함해 동작 확보",
             "en": "Adapter merging produced answers from the wrong task. Unified the three tasks' data as ChatML, trained one adapter, balanced the task weighting, and added reasons to the recommendation targets, and it worked."
           },
           "why": {
-            "ko": "작은 모델에서 어댑터 간섭의 원인을 분석해 문서로 남겼습니다.",
+            "ko": "작은 모델에서의 어댑터 간섭 원인을 분석해 문서화",
             "en": "I root-caused the adapter interference in a small model and wrote it up."
           }
         },
@@ -2191,11 +2191,11 @@
             "en": "Pivot to a metric-grounded design"
           },
           "changed": {
-            "ko": "게임 디자이너의 피드백으로 구체적 지표를 근거로 쓰도록 바꿨습니다. 설정을 군집화해 보니 가장 인기 있는 설정이 성과가 가장 좋은 설정은 아니었고, 이어 목표 자체의 제로섬 문제를 발견해 개인화 지표로 전환했습니다. 전사 데모를 만들었습니다.",
+            "ko": "게임 디자이너의 피드백에 따라 구체적 지표를 근거로 쓰도록 변경. 설정 군집화 결과 가장 인기 있는 설정이 성과가 가장 좋은 설정은 아니었고, 이어 목표 자체의 제로섬 문제를 발견해 개인화 지표로 전환. 전사 데모 제작",
             "en": "Game-designer feedback pushed the rationale toward concrete metrics. Clustering configurations showed the most popular one was not the best-performing one; then I found the zero-sum flaw in the objective and moved to a personalized metric. Built the company-wide demo."
           },
           "why": {
-            "ko": "모두가 같은 '최적' 설정을 따르면 이점이 상쇄됩니다.",
+            "ko": "모두가 같은 '최적' 설정을 따르면 이점이 상쇄",
             "en": "If everyone follows the same 'best' configuration, the advantage cancels out."
           }
         }
@@ -2204,7 +2204,7 @@
         {
           "id": "size-license",
           "question": {
-            "ko": "어떤 크기, 어떤 라이선스의 모델로 갈까?",
+            "ko": "모델 크기와 라이선스 선택",
             "en": "Which model size, under which license?"
           },
           "options": [
@@ -2226,22 +2226,22 @@
             }
           ],
           "evidence": {
-            "ko": "세 장비 벤치마크와 크기·지연 표. 8B는 로컬 학습이 불가능했습니다. 라이선스 검토에서 일부 '공개' 모델은 사용자 규모나 경쟁사 조항, 학습 데이터 출처 제한이 있었습니다.",
+            "ko": "세 장비 벤치마크와 크기·지연 표. 8B는 로컬 학습 불가. 라이선스 검토 결과 일부 '공개' 모델에 사용자 규모나 경쟁사 조항, 학습 데이터 출처 제한 존재",
             "en": "Benchmarks on three machines plus a size and latency table; 8B couldn't be trained locally. The license review found that some 'open' models carry user-scale or competitor clauses, or data-provenance limits."
           },
           "decision": {
-            "ko": "Apache-2.0인 SmolLM-135M을 주 모델, TinyLlama-1.1B를 예비로 정했습니다.",
+            "ko": "Apache-2.0인 SmolLM-135M을 주 모델, TinyLlama-1.1B를 예비로 선정",
             "en": "SmolLM-135M as the main model and TinyLlama-1.1B as backup, both Apache-2.0."
           },
           "consequence": {
-            "ko": "클라이언트 근처에서 돌릴 수 있는 크기가 됐고, 품질은 도메인 데이터와 토크나이저로 끌어올려야 했습니다.",
+            "ko": "클라이언트 근처에서 실행 가능한 크기 확보. 품질은 도메인 데이터와 토크나이저로 끌어올려야 하는 과제로 남음",
             "en": "A size that could run near the client, with quality to be earned through domain data and the tokenizer."
           }
         },
         {
           "id": "tokenizer",
           "question": {
-            "ko": "기본 BPE를 그대로 쓸까, 도메인 토큰을 추가할까?",
+            "ko": "기본 BPE 유지와 도메인 토큰 추가 중 선택",
             "en": "Keep the base BPE, or add domain tokens?"
           },
           "options": [
@@ -2255,22 +2255,22 @@
             }
           ],
           "evidence": {
-            "ko": "토큰 단위 NLL loss가 여러 토큰짜리 이름에 지배되고 있었습니다. 추가 후 샘플 문장의 토큰 수가 절반 넘게 줄었습니다.",
+            "ko": "토큰 단위 NLL loss가 여러 토큰짜리 이름에 지배됨. 추가 후 샘플 문장의 토큰 수가 절반 넘게 감소",
             "en": "Token-level NLL was dominated by multi-token names. After the change, a sample sentence used less than half the tokens."
           },
           "decision": {
-            "ko": "도메인 토큰을 추가하고, 이후 불필요한 기본 어휘를 잘라냈습니다.",
+            "ko": "도메인 토큰을 추가하고, 이후 불필요한 기본 어휘 제거",
             "en": "Added domain tokens, and later trimmed unneeded base vocabulary."
           },
           "consequence": {
-            "ko": "시퀀스가 짧아지고 메모리가 줄었으며, loss가 철자가 아니라 선택에 집중됐습니다. 대신 임베딩 크기가 바뀌어 LoRA를 쓸 수 없게 되어 풀 파인튜닝으로 넘어갔습니다.",
+            "ko": "시퀀스 단축과 메모리 감소, loss가 철자가 아닌 선택에 집중. 대신 임베딩 크기 변경으로 LoRA를 쓸 수 없어 풀 파인튜닝으로 전환",
             "en": "Shorter sequences, less memory, and a loss focused on choosing rather than spelling. The cost: resized embeddings ruled out LoRA, so training moved to full fine-tuning."
           }
         },
         {
           "id": "quant",
           "question": {
-            "ko": "어디까지 양자화하고, 가지치기는 어떻게 할까?",
+            "ko": "양자화 수준과 가지치기 방식",
             "en": "How far to quantize, and how to prune?"
           },
           "options": [
@@ -2284,22 +2284,22 @@
             }
           ],
           "evidence": {
-            "ko": "Q2·IQ에서 품질이 급락했습니다. 비구조적 가지치기는 0이 늘 뿐 크기·지연이 줄지 않았습니다. 구조적 가지치기는 25%·50% 비율에서 크기·VRAM·지연 감소를 측정했지만, 그 비율에서의 품질은 측정하지 않았습니다.",
+            "ko": "Q2·IQ에서 품질 급락. 비구조적 가지치기는 0만 늘 뿐 크기·지연이 줄지 않음. 구조적 가지치기는 25%·50% 비율에서 크기·VRAM·지연 감소를 측정했으나, 해당 비율의 품질은 미측정",
             "en": "Quality fell off a cliff at Q2 and IQ. Unstructured pruning only added zeros, with no size or latency gain. Structured pruning was measured for size, VRAM and latency at 25% and 50%, but quality at those ratios was not evaluated."
           },
           "decision": {
-            "ko": "Q4_K_S GGUF를 배포 후보로 정했습니다. 가지치기는 해당 비율의 품질을 평가하지 않았으므로 크기·속도 측정 결과로만 남겼습니다.",
+            "ko": "Q4_K_S GGUF를 배포 후보로 선정. 가지치기는 해당 비율의 품질을 평가하지 않았으므로 크기·속도 측정 결과로만 기록",
             "en": "Q4_K_S GGUF became the packaging candidate. Pruning stays on record only as size and speed measurements, since quality at those ratios was never evaluated."
           },
           "consequence": {
-            "ko": "배포 후보 파일은 단순 도메인 모델 대비 약 8배 작고, VRAM은 약 3.4배 적으며, 지연은 약 30% 낮아졌습니다.",
+            "ko": "배포 후보 파일은 단순 도메인 모델 대비 약 8배 작고, VRAM은 약 3.4배 적으며, 지연은 약 30% 감소",
             "en": "The packaged model was about 8x smaller on disk than a naive domain model, used about 3.4x less VRAM, and had about 30% lower latency."
           }
         },
         {
           "id": "merge",
           "question": {
-            "ko": "세 태스크를 한 모델로 어떻게 합칠까?",
+            "ko": "세 태스크를 한 모델로 통합하는 방식",
             "en": "How to combine three tasks in one model?"
           },
           "options": [
@@ -2317,22 +2317,22 @@
             }
           ],
           "evidence": {
-            "ko": "어댑터 병합 모델은 다른 태스크의 답을 냈습니다. 작은 모델에서는 어댑터 변화량이 기본 가중치에 비해 크고 방향이 서로 달라, 합하면 잠재 공간이 예측 불가능하게 움직였습니다. 적절한 병합 가중치를 찾는 탐색도 비쌌습니다.",
+            "ko": "어댑터 병합 모델은 다른 태스크의 답을 출력. 작은 모델에서는 어댑터 변화량이 기본 가중치에 비해 크고 방향이 서로 달라, 합하면 잠재 공간이 예측 불가능하게 이동. 적절한 병합 가중치 탐색 비용도 큼",
             "en": "The merged-adapter model answered with the wrong task. In a small model, adapter updates are large relative to the base weights and point in different directions, so their sum moves the latent space unpredictably, and searching for merge weights is expensive."
           },
           "decision": {
-            "ko": "데이터를 합쳐 ChatML 포맷, 태스크별 동일 비중으로 어댑터 하나를 학습했습니다.",
+            "ko": "데이터를 합쳐 ChatML 포맷, 태스크별 동일 비중으로 어댑터 하나를 학습",
             "en": "Merged the data instead: ChatML format, equal weighting per task, one adapter."
           },
           "consequence": {
-            "ko": "멀티태스크 모델이 동작했습니다. 첫 시도는 loss는 좋았지만 출력이 약해서, 어댑터 크기 조정과 이유가 포함된 학습 타깃으로 보완했습니다.",
+            "ko": "멀티태스크 모델 동작. 첫 시도는 loss는 좋았지만 출력이 약해, 어댑터 크기 조정과 이유를 포함한 학습 타깃으로 보완",
             "en": "The multi-task model worked. The first pass had a good loss but weak outputs, which took adapter sizing and targets that included reasons to fix."
           }
         },
         {
           "id": "zero-sum",
           "question": {
-            "ko": "전략 추천은 무엇을 최적화해야 할까?",
+            "ko": "전략 추천의 최적화 목표",
             "en": "What should strategy recommendation optimise?"
           },
           "options": [
@@ -2346,22 +2346,22 @@
             }
           ],
           "evidence": {
-            "ko": "설정 군집 간 점수 차이는 실제로 있었습니다. 그러나 모두가 같은 설정을 쓰면 전체 점수 차는 제로섬이라 이점이 사라집니다. 유저별로 설정을 바꾸는 시점과 슬롯별 성과의 상관이 크게 달랐습니다.",
+            "ko": "설정 군집 간 점수 차이는 실재. 그러나 모두가 같은 설정을 쓰면 전체 점수 차는 제로섬이 되어 이점이 소멸. 설정을 바꾸는 시점과 슬롯별 성과의 상관이 유저마다 크게 상이",
             "en": "Configuration clusters did differ in score margin. But if everyone adopts the same configuration, total margin is zero-sum and the advantage disappears. How a player's configuration changes tracked per-slot performance varied widely between players."
           },
           "decision": {
-            "ko": "유저의 슬롯별 중요도 벡터와 설정의 슬롯별 평균 점수를 내적해 순위를 매기고, 언어 모델은 그 근거를 문장으로 설명하게 했습니다.",
+            "ko": "유저의 슬롯별 중요도 벡터와 설정의 슬롯별 평균 점수를 내적해 순위를 매기고, 언어 모델은 그 근거를 문장으로 설명하는 구조",
             "en": "Rank configurations by the dot product of each player's per-slot importance vector and the configuration's per-slot average scores, and let the language model explain the result."
           },
           "consequence": {
-            "ko": "결정은 결정적이고 설명 가능해졌고, 디자이너가 요구한 구체적 근거를 제시할 수 있게 됐습니다.",
+            "ko": "결정적이고 설명 가능한 결정 구조 확보, 디자이너가 요구한 구체적 근거 제시 가능",
             "en": "The decision became deterministic and explainable, with the concrete evidence designers had asked for."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "4-bit 로딩 + LoRA로 예상 학습 기간을 몇 주에서 며칠로 (약 11배) 줄였습니다.",
+          "ko": "4-bit 로딩 + LoRA로 예상 학습 기간을 몇 주에서 며칠로 (약 11배) 단축",
           "en": "4-bit loading + LoRA cut projected training time from weeks to days, about 11x."
         },
         {
@@ -2369,7 +2369,7 @@
           "en": "Packaged candidate: about 8x smaller file, about 3.4x less VRAM and about 30% lower latency than a naive domain model."
         },
         {
-          "ko": "메모리는 두 단계로 줄었습니다: 최적화로 약 20%, 어휘 축소로 추가 약 28%.",
+          "ko": "메모리 2단계 감소: 최적화로 약 20%, 어휘 축소로 추가 약 28%",
           "en": "Memory came down in two steps: about 20% from optimization, then a further 28% or so from vocabulary trimming."
         },
         {
@@ -2377,25 +2377,25 @@
           "en": "Prompt design cut training loss by about 70% and raised item-set recall by up to 57% relative. Strategy-model perplexity fell by about two thirds after fine-tuning."
         },
         {
-          "ko": "세 태스크를 처리하는 병합 모델이 동작했고, 전사 데모와 사내 ML 컨퍼런스 발표로 이어졌습니다. 프로덕션 출시는 하지 않았습니다.",
+          "ko": "세 태스크를 처리하는 병합 모델 동작, 전사 데모와 사내 ML 컨퍼런스 발표로 연결. 프로덕션 출시는 하지 않음",
           "en": "A merged three-task model worked, leading to a company-wide demo and an internal ML conference talk. It did not ship to production."
         }
       ],
       "learnings": [
         {
-          "ko": "작은 모델에서는 어댑터가 아니라 데이터를 합칩니다. 어댑터는 기본 모델 대비 커서 서로 간섭합니다.",
+          "ko": "작은 모델에서는 어댑터가 아니라 데이터를 병합. 어댑터가 기본 모델 대비 커서 서로 간섭",
           "en": "With small models, merge the data, not the adapters. Relative to the base, the adapters are big enough to interfere."
         },
         {
-          "ko": "결과 지표가 제로섬이면 추천은 모두의 이점을 상쇄합니다. 개인 단위 목표가 필요했습니다.",
+          "ko": "결과 지표가 제로섬이면 추천이 모두의 이점을 상쇄. 개인 단위 목표가 필요",
           "en": "If the outcome metric is zero-sum, a single recommendation cancels everyone's advantage. The objective had to be personal."
         },
         {
-          "ko": "신호가 있는지 먼저 확인합니다. 간단한 결과 예측기에 설정 피처를 넣자 정확도가 약 10포인트 올랐습니다. 이는 예측 신호가 있다는 근거일 뿐 인과 효과는 아닙니다. 직접 몇 판 해본 검증은 표본이 매우 작은 참고 사항으로만 봤습니다.",
+          "ko": "신호의 존재부터 확인. 간단한 결과 예측기에 설정 피처를 넣자 정확도가 약 10포인트 상승. 이는 예측 신호가 있다는 근거일 뿐 인과 효과는 아님. 직접 플레이한 검증은 표본이 매우 작아 참고 사항으로만 활용",
           "en": "Check that the signal exists first. Adding configuration features to a simple outcome predictor raised its accuracy by about ten points, which shows predictive signal, not a causal effect. A handful of matches I played myself was treated only as a tiny, anecdotal check."
         },
         {
-          "ko": "'공개' 모델이 곧 사용 가능한 모델은 아닙니다. 투자 전에 라이선스부터 봅니다.",
+          "ko": "'공개' 모델이 곧 사용 가능한 모델은 아님. 투자 전에 라이선스부터 검토",
           "en": "'Open' doesn't always mean usable. Read the license before investing."
         }
       ],
@@ -2432,19 +2432,19 @@
         "en": "Moving ML pipelines off a deprecated platform, cost model first"
       },
       "hook": {
-        "ko": "작업별 비용 모델을 먼저 만들고 이전했습니다. 모델링한 정가 기준 컴퓨팅 비용은 약 3분의 2 낮았고, 이전 후 적정 크기 조정으로 실제 청구액을 추가로 줄였습니다.",
+        "ko": "작업별 비용 모델을 먼저 만들고 이전했다. 모델링한 정가 기준 컴퓨팅 비용은 약 3분의 2 낮았고, 이전 후 적정 크기 조정으로 실제 청구액을 추가로 줄였다.",
         "en": "Built a per-job cost model, then migrated. At list prices the modelled compute cost came out about two thirds lower, and right-sizing after the move cut the actual bill further."
       },
       "context": {
-        "ko": "라이브 ML 기능(플레이 스타일 군집, 추천, 매치 결과 예측, 매치메이킹 평점, 이후 이탈·구매)이 중앙 플랫폼 팀이 운영하는 공용 잡 플랫폼(관리형 Spark + 공용 EKS의 GPU) 위에서 Airflow 배치로 돌았고, 지역마다 복제되어 있었습니다. 팀이 고칠 수 없는 장애가 반복됐고, 변경 요청은 느렸으며, 지원 종료가 공지됐습니다.",
+        "ko": "라이브 ML 기능(플레이 스타일 군집, 추천, 매치 결과 예측, 매치메이킹 평점, 이후 이탈·구매)이 중앙 플랫폼 팀이 운영하는 공용 잡 플랫폼(관리형 Spark + 공용 EKS의 GPU) 위에서 Airflow 배치로 실행됐고, 지역마다 복제되어 있었다. 팀이 고칠 수 없는 장애가 반복됐고, 변경 요청은 느렸으며, 지원 종료가 공지됐다.",
         "en": "The team's live ML features (play-style clustering, recommendation, match-outcome prediction, the matchmaking rating, later churn and purchase) ran as Airflow batch jobs on a shared job platform (managed Spark plus GPU on a shared EKS cluster) run by a central platform team, copied per region. Outages the team couldn't fix kept recurring, change requests were slow, and end of support was announced."
       },
       "problem": {
-        "ko": "라이브 서비스를 멈추지 않고 모든 파이프라인을 옮기되, 더 싸고 안정적으로 만들어야 했습니다. 기존 플랫폼 비용은 팀에 청구된 적이 없어 비교 기준부터 만들어야 했습니다.",
+        "ko": "라이브 서비스를 멈추지 않고 모든 파이프라인을 옮기되, 더 저렴하고 안정적으로 만들어야 했다. 기존 플랫폼 비용은 팀에 청구된 적이 없어 비교 기준부터 만들어야 했다.",
         "en": "Move every pipeline without disrupting the live service, and come out cheaper and more reliable. The old platform had never been billed to the team, so even the baseline for comparison had to be built."
       },
       "role": {
-        "ko": "설계, 비용 모델, 스케줄러 비교, EMR 환경과 권한 구성, 포팅, GPU 작업 이전 설계, 라이브러리 업그레이드, 적정 크기 조정, 네트워크 비용 수정, 감시 체계를 맡았습니다. 기존 플랫폼과 공용 Airflow는 중앙 플랫폼 팀 소유였고, 스토리지 정책은 동료가 리뷰했습니다.",
+        "ko": "설계, 비용 모델, 스케줄러 비교, EMR 환경과 권한 구성, 포팅, GPU 작업 이전 설계, 라이브러리 업그레이드, 적정 크기 조정, 네트워크 비용 수정, 감시 체계를 담당했다. 기존 플랫폼과 공용 Airflow는 중앙 플랫폼 팀 소유였고, 스토리지 정책은 동료가 리뷰했다.",
         "en": "I owned the design, the cost model, the scheduler comparison, the EMR environment and permissions, the port, the GPU-job design, library upgrades, right-sizing, the network-cost fix and the watchdogs. The old platform and the shared Airflow belonged to the central platform team, and a colleague reviewed the storage policy."
       },
       "ownership": {
@@ -2495,29 +2495,29 @@
       },
       "approach": [
         {
-          "ko": "작업마다 스케줄, 마스터·워커 수, 인스턴스 종류, 실행 시간, 실행 지역을 표로 만들고 '실행 시간 × 노드 단가 × 횟수 × 지역 수'로 현행과 목표 비용을 비교했습니다.",
+          "ko": "작업마다 스케줄, 마스터·워커 수, 인스턴스 종류, 실행 시간, 실행 지역을 표로 정리하고 '실행 시간 × 노드 단가 × 횟수 × 지역 수'로 현행과 목표 비용 비교",
           "en": "Tabulated every job's schedule, master and worker counts, instance type, runtime and regions, and compared as-is with to-be as runtime × node price × runs × regions."
         },
         {
-          "ko": "Spark 작업은 EMR 일시 클러스터로, GPU 작업은 상시 가동 EKS 대신 AWS Batch(ECS)로 옮겼습니다.",
+          "ko": "Spark 작업은 EMR 일시 클러스터로, GPU 작업은 상시 가동 EKS 대신 AWS Batch(ECS)로 이전",
           "en": "Moved Spark jobs to transient EMR clusters, and GPU jobs to AWS Batch (ECS) instead of an always-on EKS cluster."
         },
         {
-          "ko": "Airflow는 스케줄링과 쿼리 전용 태스크만 맡기고, 무거운 작업은 EMR과 Batch로 보냈습니다.",
+          "ko": "Airflow는 스케줄링과 쿼리 전용 태스크만 담당하고, 무거운 작업은 EMR과 Batch로 분리",
           "en": "Kept Airflow to scheduling and query-only tasks, and sent heavy work to EMR and Batch."
         },
         {
-          "ko": "이전 후 실제 실행 시간과 청구액으로 다시 크기를 조정하고, 숨은 네트워크 비용을 찾아 없앴습니다.",
+          "ko": "이전 후 실제 실행 시간과 청구액으로 크기를 재조정하고, 숨은 네트워크 비용을 찾아 제거",
           "en": "Re-sized against measured runtimes and actual bills after the move, and found and removed a hidden network cost."
         },
         {
-          "ko": "스토리지는 접두사마다 첫·마지막 기록일, 기록 주기, 크기, 증가율을 보고 삭제·저빈도 전환 정책을 따로 정했습니다.",
+          "ko": "스토리지는 접두사마다 첫·마지막 기록일, 기록 주기, 크기, 증가율을 보고 삭제·저빈도 전환 정책을 개별 설정",
           "en": "For storage, set delete or infrequent-access rules per prefix, based on first and last write, write cadence, size and growth."
         }
       ],
       "architecture": {
         "caption": {
-          "ko": "이전 전과 후. 이전 후에는 각 구성 요소의 역할이 하나씩입니다.",
+          "ko": "이전 전과 후. 이전 후에는 구성 요소별로 역할을 하나씩 부여.",
           "en": "Before and after. After the move, each component has exactly one job."
         },
         "lanes": [
@@ -2803,41 +2803,41 @@
             "en": "Storage clean-up"
           },
           "changed": {
-            "ko": "두 ML 버킷의 모든 접두사를 분석해 90·180·365일 후 삭제, 즉시 삭제(레거시·테스트·개인·중복), 원천 로그 저빈도 전환 규칙을 정했습니다. 동료 리뷰 후 아카이브를 먼저 시험하고 삭제를 적용했습니다.",
+            "ko": "두 ML 버킷의 모든 접두사를 분석해 90·180·365일 후 삭제, 즉시 삭제(레거시·테스트·개인·중복), 원천 로그 저빈도 전환 규칙 수립. 동료 리뷰 후 아카이브를 먼저 시험하고 삭제 적용",
             "en": "Analysed every prefix in two ML buckets and set rules: delete after 90, 180 or 365 days; delete now (legacy, test, personal scratch, duplicates); move raw logs to infrequent access. After a colleague's review, tested archiving first, then deletion."
           },
           "why": {
-            "ko": "버킷이 제한 없이 커지고 있었고, 원천 로그는 가끔 다시 필요했습니다.",
+            "ko": "버킷이 제한 없이 증가 중이었고, 원천 로그는 가끔 다시 필요",
             "en": "Buckets were growing without limit, and raw logs were still needed occasionally."
           }
         },
         {
           "when": "2025-03",
           "title": {
-            "ko": "출력 크기 제한을 쓰기 단계로",
+            "ko": "출력 크기 제한 처리를 쓰기 단계로 이동",
             "en": "Output-size cap handled at write time"
           },
           "changed": {
-            "ko": "서버의 파일 크기 제한을 맞추던 다른 팀의 후처리 잡 대신, 쓰기 시점에 크기를 계산해 분할하도록 바꿨습니다.",
+            "ko": "서버의 파일 크기 제한을 맞추던 다른 팀의 후처리 잡 대신, 쓰기 시점에 크기를 계산해 분할하도록 변경",
             "en": "Instead of another team's post-processing job splitting files to the servers' size cap, the batch job now computes size and partitions at write time."
           },
           "why": {
-            "ko": "팀 간 의존과 잡 하나를 없앨 수 있었습니다.",
+            "ko": "팀 간 의존과 잡 하나 제거",
             "en": "It removed a cross-team dependency and a whole job."
           }
         },
         {
           "when": "2025-05",
           "title": {
-            "ko": "새 파이프라인은 일단 기존 플랫폼에",
+            "ko": "새 파이프라인의 기존 플랫폼 우선 배치",
             "en": "New pipeline stays on the old platform, for now"
           },
           "changed": {
-            "ko": "새 이탈 파이프라인 설계에서 기존 플랫폼과 EMR을 장단점 표로 비교하고 기존 플랫폼을 골랐습니다.",
+            "ko": "새 이탈 파이프라인 설계에서 기존 플랫폼과 EMR을 장단점 표로 비교하고 기존 플랫폼 선택",
             "en": "In the design for the new churn pipeline, compared the old platform with EMR in a pros-and-cons table and picked the old platform."
           },
           "why": {
-            "ko": "익숙하고 빨리 만들 수 있었고, 짧은 일일 잡이라 비용 차이가 작았으며, 22시간이 넘는 복구 여유가 있었습니다. EMR의 장점(외부 의존 없음, 자체 해결 가능)도 기록해 뒀습니다.",
+            "ko": "익숙하고 빠르게 구축할 수 있었고, 짧은 일일 잡이라 비용 차이가 작았으며, 22시간이 넘는 복구 여유 확보. EMR의 장점(외부 의존 없음, 자체 해결 가능)도 기록",
             "en": "It was familiar and fast to build on, cost was similar for a short daily job, and there was a 22-hour-plus recovery window. EMR's advantages (no third-party dependency, self-serviceable) were written down too."
           }
         },
@@ -2848,11 +2848,11 @@
             "en": "Cost study and EMR environment"
           },
           "changed": {
-            "ko": "모든 라이브 작업의 현행·목표 비용 모델과 스케줄러 옵션 비교를 만들고, EMR 환경을 구축·시험했습니다. 새 파이프라인 대상도 EMR로 바꿨습니다.",
+            "ko": "모든 라이브 작업의 현행·목표 비용 모델과 스케줄러 옵션 비교를 작성하고, EMR 환경을 구축·시험. 새 파이프라인 대상도 EMR로 변경",
             "en": "Built the as-is and to-be cost model for every live job and the scheduler comparison, and built and tested the EMR environment. The new pipeline's target moved to EMR too."
           },
           "why": {
-            "ko": "장애 빈도와 지원 종료로 기존 플랫폼 의존이 더는 버틸 수 없었습니다.",
+            "ko": "장애 빈도와 지원 종료로 기존 플랫폼 의존을 더는 유지할 수 없는 상황",
             "en": "Outage frequency and end of support made the dependency untenable."
           }
         },
@@ -2863,11 +2863,11 @@
             "en": "Migration under end-of-support pressure"
           },
           "changed": {
-            "ko": "기존 플랫폼에서 GPU 잡이 돌지 않고 잡 등록 한도 초과로 제출이 막히는 와중에, 임시 전용 클러스터로 버티며 Spark 작업을 EMR로 포팅했습니다. GPU 작업은 AWS Batch로 옮겼고, 라이브러리와 OS를 올렸습니다.",
+            "ko": "기존 플랫폼에서 GPU 잡이 실행되지 않고 잡 등록 한도 초과로 제출이 막힌 상황에서, 임시 전용 클러스터로 운영을 유지하며 Spark 작업을 EMR로 포팅. GPU 작업은 AWS Batch로 이전하고, 라이브러리와 OS 업그레이드",
             "en": "With GPU jobs failing and submissions blocked by a job-registry limit on the old platform, I held the line with a temporary dedicated cluster and ported Spark jobs to EMR. GPU jobs moved to AWS Batch, and the libraries and OS were upgraded."
           },
           "why": {
-            "ko": "라이브 출력을 끊지 않아야 했습니다.",
+            "ko": "라이브 출력의 중단 불가",
             "en": "Live outputs could not stop."
           }
         },
@@ -2878,11 +2878,11 @@
             "en": "ONNX output-node rename"
           },
           "changed": {
-            "ko": "라이브러리 업그레이드 중 모델 출력 노드 이름이 바뀌어 클라이언트가 결과를 읽지 못했습니다. 원래 이름으로 다시 내보냈습니다.",
+            "ko": "라이브러리 업그레이드 중 모델 출력 노드 이름이 바뀌어 클라이언트가 결과를 읽지 못함. 원래 이름으로 다시 내보내 해결",
             "en": "The library upgrade renamed the model's output node, so the client couldn't read it. Re-exported with the original name."
           },
           "why": {
-            "ko": "클라이언트 계약은 노드 이름까지 포함합니다.",
+            "ko": "클라이언트 계약은 노드 이름까지 포함",
             "en": "The client contract includes node names."
           }
         },
@@ -2893,11 +2893,11 @@
             "en": "Right-sizing, and lessons from a regional outage"
           },
           "changed": {
-            "ko": "추천 작업의 워커 수를 절반으로, 스토리지 크기·종류를 조정했습니다. 큰 클라우드 리전 장애 때 대체 경로가 크기 분할 단계를 건너뛴 것과 Batch 잡이 대기 상태에 멈출 수 있는 것을 발견해, 대체 경로를 고치고 '핵심 작업 완료' 일일 점검을 추가했습니다.",
+            "ko": "추천 작업의 워커 수를 절반으로 줄이고 스토리지 크기·종류 조정. 대규모 클라우드 리전 장애 때 대체 경로가 크기 분할 단계를 건너뛴 점과 Batch 잡이 대기 상태에 멈출 수 있는 점을 발견해, 대체 경로를 수정하고 '핵심 작업 완료' 일일 점검 추가",
             "en": "Halved the recommendation job's workers and changed its storage size and type. A major cloud-region outage showed that the fallback path skipped the size-splitting step and that Batch jobs could hang waiting; I fixed the fallback and added a daily 'all critical jobs completed' check."
           },
           "why": {
-            "ko": "이전 직후의 설정은 추정치였고, 실제 실행 시간으로 다시 맞춰야 했습니다.",
+            "ko": "이전 직후 설정은 추정치였고, 실제 실행 시간 기준으로 재조정 필요",
             "en": "The settings at cut-over were estimates; they needed re-fitting to measured runtimes."
           }
         },
@@ -2908,11 +2908,11 @@
             "en": "A hidden network cost"
           },
           "changed": {
-            "ko": "다른 리전의 RDS로 가는 트래픽이 NAT를 거치며 전송 비용이 붙고 있었습니다. VPC 피어링으로 바꿔 거의 0으로 만들고, 일일 비용 계산과 헬스체크를 추가했습니다.",
+            "ko": "다른 리전의 RDS로 가는 트래픽이 NAT를 거치며 전송 비용 발생. VPC 피어링으로 바꿔 거의 0으로 줄이고, 일일 비용 계산과 헬스체크 추가",
             "en": "Traffic to an RDS instance in another region was going through NAT and incurring transfer charges. Switched to VPC peering, which took it to near zero, and added a daily cost calculation and health check."
           },
           "why": {
-            "ko": "이전 후 청구서에서 예상에 없던 항목이 보였습니다.",
+            "ko": "이전 후 청구서에서 예상에 없던 항목 발견",
             "en": "An unexpected line showed up on the post-migration bill."
           }
         },
@@ -2923,11 +2923,11 @@
             "en": "Working around warehouse access"
           },
           "changed": {
-            "ko": "Batch 작업은 실행마다 공인 IP가 바뀌고 여분 Elastic IP가 없어 IP 허용 목록을 쓸 수 없었습니다. Airflow가 쿼리만 실행해 결과를 S3로 직접 언로드하고, Batch는 S3에서 읽도록 했습니다.",
+            "ko": "Batch 작업은 실행마다 공인 IP가 바뀌고 여분 Elastic IP가 없어 IP 허용 목록 사용 불가. Airflow가 쿼리만 실행해 결과를 S3로 직접 언로드하고, Batch는 S3에서 읽도록 변경",
             "en": "Batch tasks get a new public IP each run and there were no spare Elastic IPs, so IP allow-listing was impossible. Airflow now runs only the query and unloads straight to S3, and Batch reads from S3."
           },
           "why": {
-            "ko": "ACL 승인은 느렸고, 연산과 웨어하우스 네트워크 신원을 분리하는 편이 단순했습니다.",
+            "ko": "ACL 승인은 느렸고, 연산과 웨어하우스 네트워크 신원을 분리하는 편이 단순",
             "en": "ACL approval was slow, and decoupling compute from the warehouse's network identity was simpler."
           }
         }
@@ -2936,7 +2936,7 @@
         {
           "id": "stay-then-move",
           "question": {
-            "ko": "새 파이프라인을 기존 플랫폼에 둘까, EMR로 갈까?",
+            "ko": "새 파이프라인 위치로 기존 플랫폼과 EMR 중 선택",
             "en": "Build the new pipeline on the old platform, or on EMR?"
           },
           "options": [
@@ -2954,18 +2954,18 @@
             "en": "May comparison: the old platform was familiar and quick, with similar cost for a short job. By July: end of support announced, recurring outages, slow change requests."
           },
           "decision": {
-            "ko": "5월에는 기존 플랫폼, 7월에 EMR로 결정을 뒤집었습니다.",
+            "ko": "5월에는 기존 플랫폼, 7월에 EMR로 결정 번복",
             "en": "Old platform in May; reversed to EMR in July."
           },
           "consequence": {
-            "ko": "처음 결정 때 EMR의 장점을 기록해 둔 덕분에, 조건이 바뀌자 바로 전환할 수 있었습니다.",
+            "ko": "처음 결정 때 EMR의 장점을 기록해 둔 덕분에, 조건이 바뀐 직후 바로 전환",
             "en": "Because EMR's advantages were already written down, the switch was quick once conditions changed."
           }
         },
         {
           "id": "gpu-target",
           "question": {
-            "ko": "GPU 작업을 어디로 옮길까?",
+            "ko": "GPU 작업의 이전 대상",
             "en": "Where should the GPU jobs go?"
           },
           "options": [
@@ -2979,22 +2979,22 @@
             }
           ],
           "evidence": {
-            "ko": "EKS 노드는 사실상 상시 가동이고 다른 팀과 공유됐습니다. ML GPU 작업은 짧은 배치였고, 새 세대 GPU 인스턴스가 시간당 더 쌌습니다.",
+            "ko": "EKS 노드는 사실상 상시 가동이었고 다른 팀과 공유. ML GPU 작업은 짧은 배치였고, 새 세대 GPU 인스턴스가 시간당 더 저렴",
             "en": "The EKS nodes were effectively always on and shared with other teams. The ML GPU jobs were short batches, and a newer GPU instance generation was cheaper per hour."
           },
           "decision": {
-            "ko": "AWS Batch로 옮겼습니다. 작업이 없으면 0까지 축소됩니다.",
+            "ko": "AWS Batch로 이전. 작업이 없으면 0까지 축소",
             "en": "Moved to AWS Batch, which scales to zero between jobs."
           },
           "consequence": {
-            "ko": "해당 GPU 작업의 비용이 몇 배 줄어든 것으로 모델링됐습니다 (관측값 아님).",
+            "ko": "해당 GPU 작업의 비용이 몇 배 줄어드는 것으로 모델링 (관측값 아님)",
             "en": "Modelled: the cost of those GPU jobs came out several-fold lower (not an observed saving)."
           }
         },
         {
           "id": "scheduler",
           "question": {
-            "ko": "스케줄러를 바꿀까?",
+            "ko": "스케줄러 교체 여부",
             "en": "Change the scheduler?"
           },
           "options": [
@@ -3016,22 +3016,22 @@
             }
           ],
           "evidence": {
-            "ko": "과금 모델을 비교했습니다.",
+            "ko": "과금 모델 비교",
             "en": "Compared the pricing models."
           },
           "decision": {
-            "ko": "변경이 가장 적은 관리형 Airflow를 유지하고, 얇은 오케스트레이터로만 씁니다.",
+            "ko": "변경이 가장 적은 관리형 Airflow를 유지하고, 얇은 오케스트레이터로만 사용",
             "en": "Kept the managed Airflow, the smallest change, and used it only as a thin orchestrator."
           },
           "consequence": {
-            "ko": "무거운 작업은 EMR·Batch로 갔고, 역할 분담이 이후 설계 문서의 기준이 됐습니다.",
+            "ko": "무거운 작업은 EMR·Batch로 이동, 역할 분담이 이후 설계 문서의 기준으로 정착",
             "en": "Heavy work went to EMR and Batch, and that split of roles became the basis of the later design doc."
           }
         },
         {
           "id": "right-size",
           "question": {
-            "ko": "이전 직후 설정을 그대로 둘까?",
+            "ko": "이전 직후 설정의 유지 여부",
             "en": "Keep the cut-over settings?"
           },
           "options": [
@@ -3045,22 +3045,22 @@
             }
           ],
           "evidence": {
-            "ko": "추천 작업은 기존 워커 수가 필요 없었습니다.",
+            "ko": "추천 작업에는 기존 워커 수가 불필요",
             "en": "The recommendation job didn't need its worker count."
           },
           "decision": {
-            "ko": "워커를 절반으로 줄이고 스토리지를 조정했습니다.",
+            "ko": "워커를 절반으로 줄이고 스토리지 조정",
             "en": "Halved the workers and adjusted storage."
           },
           "consequence": {
-            "ko": "새 환경의 실제 청구액이 추가로 약 28% 줄었습니다.",
+            "ko": "새 환경의 실제 청구액 추가 약 28% 감소",
             "en": "The actual bill on the new stack dropped by about a further 28%."
           }
         },
         {
           "id": "network",
           "question": {
-            "ko": "예상에 없던 전송 비용을 어떻게 없앨까?",
+            "ko": "예상에 없던 전송 비용의 제거 방법",
             "en": "How to remove an unexpected transfer cost?"
           },
           "options": [
@@ -3074,22 +3074,22 @@
             }
           ],
           "evidence": {
-            "ko": "EMR·Batch·S3와 RDS가 다른 리전에 있었고, 그 트래픽이 NAT를 거쳐 과금되고 있었습니다.",
+            "ko": "EMR·Batch·S3와 RDS가 다른 리전에 있었고, 그 트래픽이 NAT를 거쳐 과금",
             "en": "EMR, Batch and S3 sat in a different region from RDS, and that traffic was billed through NAT."
           },
           "decision": {
-            "ko": "VPC 피어링으로 바꿨습니다.",
+            "ko": "VPC 피어링으로 전환",
             "en": "Switched to VPC peering."
           },
           "consequence": {
-            "ko": "전송 비용이 거의 0이 됐고, 일일 비용 계산을 붙여 다시 생기면 보이게 했습니다.",
+            "ko": "전송 비용이 거의 0으로 감소, 일일 비용 계산을 붙여 재발 시 바로 드러나도록 구성",
             "en": "Transfer cost went to near zero, and a daily cost calculation now makes any recurrence visible."
           }
         },
         {
           "id": "storage",
           "question": {
-            "ko": "스토리지 비용을 일괄 만료로 줄일까?",
+            "ko": "일괄 만료를 통한 스토리지 비용 절감 여부",
             "en": "Cut storage cost with a blanket expiry?"
           },
           "options": [
@@ -3103,30 +3103,30 @@
             }
           ],
           "evidence": {
-            "ko": "접두사별 나이·기록 주기·크기 표와 12개월 예측. 접두사마다 재사용 패턴이 달랐고, 원천 로그는 가끔 다시 필요했습니다.",
+            "ko": "접두사별 나이·기록 주기·크기 표와 12개월 예측. 접두사마다 재사용 패턴이 달랐고, 원천 로그는 가끔 다시 필요",
             "en": "A per-prefix table of age, write cadence and size, plus a 12-month projection. Reuse patterns differed by prefix, and raw logs were still needed now and then."
           },
           "decision": {
-            "ko": "접두사별 정책을 적용하고, 원천 로그는 삭제 대신 저빈도 전환했습니다.",
+            "ko": "접두사별 정책을 적용하고, 원천 로그는 삭제 대신 저빈도 전환",
             "en": "Applied per-prefix rules, moving raw logs to infrequent access instead of deleting them."
           },
           "consequence": {
-            "ko": "저장량은 약 70% 줄었고, 월 스토리지 비용은 절반 넘게 줄어드는 것으로 추정됐으며, 월 증가율도 크게 낮아졌습니다.",
+            "ko": "저장량 약 70% 감소, 월 스토리지 비용은 절반 넘게 감소 추정, 월 증가율도 크게 하락",
             "en": "Stored data fell by about 70%, the monthly storage bill was estimated to fall by more than half, and monthly growth slowed sharply."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "모델링 결과: 정가 기준 월 컴퓨팅 비용이 기존 대비 약 3분의 2 낮게 추정됐습니다. 기존 플랫폼 비용은 팀에 청구된 적이 없어 산정한 값이므로, 이 수치는 관측값이 아닌 모델링 비교입니다.",
+          "ko": "모델링 결과: 정가 기준 월 컴퓨팅 비용이 기존 대비 약 3분의 2 낮게 추정. 기존 플랫폼 비용은 팀에 청구된 적이 없어 산정한 값이므로, 이 수치는 관측값이 아닌 모델링 비교",
           "en": "Modelled: monthly compute at list prices came out about two thirds lower than before. The old platform was never billed to the team, so its cost was imputed; this is a modelled comparison, not an observed saving."
         },
         {
-          "ko": "관측 결과: 이전 후 적정 크기 조정으로 새 환경의 실제 청구액이 추가로 약 28% 줄었습니다.",
+          "ko": "관측 결과: 이전 후 적정 크기 조정으로 새 환경의 실제 청구액 추가 약 28% 감소",
           "en": "Observed: right-sizing after the move cut the actual bill on the new stack by about a further 28%."
         },
         {
-          "ko": "NAT 경유 전송 비용을 거의 0으로 만들었습니다.",
+          "ko": "NAT 경유 전송 비용을 거의 0으로 절감",
           "en": "NAT transfer charges went to near zero."
         },
         {
@@ -3134,21 +3134,21 @@
           "en": "Stored data down about 70%; the monthly storage bill estimated to fall by more than half."
         },
         {
-          "ko": "팀이 고칠 수 없던 공용 플랫폼 장애 의존을 없앴고, 라이브러리·OS가 지원되는 버전으로 올라갔습니다.",
+          "ko": "팀이 고칠 수 없던 공용 플랫폼 장애 의존 제거, 라이브러리·OS를 지원되는 버전으로 업그레이드",
           "en": "Removed the dependency on shared-platform outages the team couldn't fix, and brought libraries and OS up to supported versions."
         }
       ],
       "learnings": [
         {
-          "ko": "비용 모델이 있으면 플랫폼 담당자와의 논의가 의견이 아니라 숫자로 진행됩니다. 다만 모델링한 절감과 관측한 절감은 구분해서 말해야 합니다.",
+          "ko": "비용 모델이 있으면 플랫폼 담당자와의 논의가 의견이 아닌 수치로 진행. 단, 모델링한 절감과 관측한 절감은 구분해 제시해야 함",
           "en": "With a cost model, discussions with platform owners run on numbers, not opinions. But modelled and observed savings have to be reported separately."
         },
         {
-          "ko": "간헐적인 GPU 작업에는 상시 클러스터보다 0까지 줄어드는 배치 실행이 맞습니다.",
+          "ko": "간헐적인 GPU 작업에는 상시 클러스터보다 0까지 축소되는 배치 실행이 적합",
           "en": "For bursty GPU work, batch execution that scales to zero beats an always-on cluster."
         },
         {
-          "ko": "대체 경로도 주 경로와 같은 단계를 거쳐야 합니다. 리전 장애 때 대체 경로가 분할 단계를 빠뜨린 것을 발견했습니다.",
+          "ko": "대체 경로도 주 경로와 같은 단계를 거쳐야 함. 리전 장애 때 대체 경로가 분할 단계를 누락한 사례 발견",
           "en": "A fallback path must run the same steps as the main path. A regional outage revealed that ours had skipped the splitting step."
         }
       ],
@@ -3191,19 +3191,19 @@
         "en": "Running ML in a live game: an on-device model, matchmaking and incidents"
       },
       "hook": {
-        "ko": "배포에서 끝내지 않고, 플레이어가 보는 결과와 매주 돌아가는 파이프라인을 운영했습니다. 장애는 재학습 전에 원인부터 분리했습니다.",
+        "ko": "배포에서 끝내지 않고, 플레이어가 보는 결과와 매주 실행되는 파이프라인을 운영했다. 장애는 재학습 전에 원인부터 분리했다.",
         "en": "Didn't stop at shipping: I ran what players see and the pipelines behind it, week after week. When something broke, I separated the cause before retraining anything."
       },
       "context": {
-        "ko": "매치 후 분석(결과 예측, '더 잘했다면' 반사실 예측, 가장 잘한·못한 슬롯), 유닛 추천, 매치메이킹 평점, 주간 플레이 스타일 군집이 지역별 배치 파이프라인으로 돌았습니다. 매치 결과 모델은 서버 호출 없이 게임 클라이언트 안에서 ONNX로 실행됐습니다. 클라이언트 탑재 구조와 플레이 스타일 방법론은 제가 맡기 전부터 있었습니다.",
+        "ko": "매치 후 분석(결과 예측, '더 잘했다면' 반사실 예측, 가장 잘한·못한 슬롯), 유닛 추천, 매치메이킹 평점, 주간 플레이 스타일 군집이 지역별 배치 파이프라인으로 실행됐다. 매치 결과 모델은 서버 호출 없이 게임 클라이언트 안에서 ONNX로 실행됐다. 클라이언트 탑재 구조와 플레이 스타일 방법론은 담당하기 전부터 존재했다.",
         "en": "Post-match analysis (predicted result, a 'what if you had played better' counterfactual, best and worst slot), unit recommendations, a matchmaking rating and weekly play-style clustering ran as per-region batch pipelines. The match-outcome model ran inside the game client as ONNX, with no server call. The on-device design and the play-style method predate me."
       },
       "problem": {
-        "ko": "공용 플랫폼 장애가 반복됐고, 모델을 교체할 때마다 며칠짜리 수동 QA가 필요했습니다. 원인이 모호한 라이브 이슈가 '모델 문제'로 올라왔습니다.",
+        "ko": "공용 플랫폼 장애가 반복됐고, 모델을 교체할 때마다 며칠짜리 수동 QA가 필요했다. 원인이 모호한 라이브 이슈가 '모델 문제'로 보고됐다.",
         "en": "Shared-platform outages kept recurring, every model swap cost days of manual QA matches, and live issues with unclear causes arrived labelled as model problems."
       },
       "role": {
-        "ko": "2024년 3월 배포 업무를 인수한 뒤 주 담당자로 학습, 평가, ONNX 변환, 릴리스 인계, 모니터링, 장애 대응, 포스트모템, 런북을 맡았습니다. 클라이언트 통합은 클라이언트 엔지니어, 극단값 매치 설계는 QA, 평점 변경 리뷰는 게임 디자인, 매치메이커 자체는 서버 엔지니어링 소유였습니다.",
+        "ko": "2024년 3월 배포 업무를 인수한 뒤 주 담당자로 학습, 평가, ONNX 변환, 릴리스 인계, 모니터링, 장애 대응, 포스트모템, 런북을 담당했다. 클라이언트 통합은 클라이언트 엔지니어, 극단값 매치 설계는 QA, 평점 변경 리뷰는 게임 디자인, 매치메이커 자체는 서버 엔지니어링 소유였다.",
         "en": "Took over release duties in March 2024 and became primary owner: training, evaluation, ONNX export, release hand-off, monitoring, incident response, post-mortems and runbooks. Client engineers integrated the model, QA designed the extreme-value test matches, game design reviewed rating changes, and server engineering owns the matchmaker itself."
       },
       "ownership": {
@@ -3258,23 +3258,23 @@
       },
       "approach": [
         {
-          "ko": "매치 결과 모델을 이진 모델에서 다중 결과 모델로 바꾸고, ONNX 인터페이스 덕분에 클라이언트 코드 변경 없이 모델을 교체했습니다. 이에 맞춰 예측 가드 로직을 다시 설계했습니다.",
+          "ko": "매치 결과 모델을 이진 모델에서 다중 결과 모델로 바꾸고, ONNX 인터페이스 덕분에 클라이언트 코드 변경 없이 모델 교체. 이에 맞춰 예측 가드 로직 재설계",
           "en": "Moved the match-outcome model from a binary model to a multi-outcome result model, and swapped it without client code changes thanks to the ONNX interface. The extra outcome meant redesigning the prediction-guard logic."
         },
         {
-          "ko": "모델 교체마다 하던 수동 QA 매치를, 각 피처의 3σ·5σ·최댓값을 노리는 매치 로그를 한 번 기록해 두고 매 교체마다 다시 채점하는 방식으로 바꿨습니다.",
+          "ko": "모델 교체마다 하던 수동 QA 매치를, 각 피처의 3σ·5σ·최댓값을 겨냥한 매치 로그를 한 번 기록해 두고 교체 때마다 재채점하는 방식으로 전환",
           "en": "Replaced per-swap manual QA matches with matches designed to hit each feature's 3σ, 5σ and maximum, recorded once and re-scored on every swap."
         },
         {
-          "ko": "장애를 모델·클러스터·플랫폼·스케줄러로 분류하고 유형별 복구 정책을 정했습니다. 재시도 가능한 것만 자동화하고, 플랫폼 문제는 사람 에스컬레이션 경로를 문서화했습니다.",
+          "ko": "장애를 모델·클러스터·플랫폼·스케줄러로 분류하고 유형별 복구 정책 수립. 재시도 가능한 유형만 자동화하고, 플랫폼 문제는 사람 에스컬레이션 경로를 문서화",
           "en": "Classified failures as model, cluster, platform or scheduler, with a recovery policy per class. Automated only what is retryable; platform faults get a documented human escalation path."
         },
         {
-          "ko": "라이브 이슈는 먼저 기록된 입력을 오프라인으로 재채점해 모델 문제인지 클라이언트·로그·규칙 문제인지 나눴습니다.",
+          "ko": "라이브 이슈는 기록된 입력의 오프라인 재채점으로 모델 문제인지 클라이언트·로그·규칙 문제인지부터 구분",
           "en": "For live issues, first re-scored the exact logged inputs offline to separate model faults from client, log or rule faults."
         },
         {
-          "ko": "운영 업무에 런북을 남겨, 정기 배포를 팀원에게 넘겼습니다.",
+          "ko": "운영 업무에 런북을 남겨 정기 배포를 팀원에게 인계",
           "en": "Wrote runbooks for the operational work, which let me hand regular deploys to a teammate."
         }
       ],
@@ -3584,11 +3584,11 @@
             "en": "Taking over, and the matchmaking pipeline"
           },
           "changed": {
-            "ko": "배포 업무를 인수하고 운영 매뉴얼을 썼습니다. 매치메이킹 평점 파이프라인을 만들며 실험과 운영 결과 차이를 데이터셋 행 수 차이로 추적해 맞췄고, 작업 상태·실패 알림과 정확도 대시보드를 붙였습니다. 시즌 초기화 후 콜드스타트는 게임 디자인과 합의해 이전 시즌 매치를 포함했습니다.",
+            "ko": "배포 업무를 인수하고 운영 매뉴얼 작성. 매치메이킹 평점 파이프라인을 구축하며 실험과 운영 결과의 차이를 데이터셋 행 수 차이로 추적해 일치시키고, 작업 상태·실패 알림과 정확도 대시보드 추가. 시즌 초기화 후 콜드스타트는 게임 디자인과 합의해 이전 시즌 매치 포함",
             "en": "Took over release duties and wrote the operations manual. While building the matchmaking rating pipeline, traced a gap between experiment and production accuracy to very different row counts and aligned them, then added job-status and failure alerts and an accuracy dashboard. For cold start after a season reset, agreed with game design to include the previous season's matches."
           },
           "why": {
-            "ko": "운영 업무를 맡으려면 먼저 문서와 감시가 있어야 했습니다.",
+            "ko": "운영 업무를 맡기 위한 선행 조건으로 문서와 감시 체계 필요",
             "en": "Owning operations starts with documentation and monitoring."
           }
         },
@@ -3599,11 +3599,11 @@
             "en": "Redesign to a multi-outcome result model"
           },
           "changed": {
-            "ko": "이진 모델이 실제로 나오는 결과 하나를 다른 결과에 뭉뚱그리고 있어 다중 결과 모델로 바꿨습니다. 한 지역 모델이 정확도 하한 아래로 떨어진 것은 그 지역 플레이 성향 변화로 진단하고 재학습했습니다. QA와 세 차례 디버그 로그 평가를 거쳐 지역별로 출시했습니다.",
+            "ko": "이진 모델이 실제로 발생하는 결과 하나를 다른 결과로 묶어 처리하고 있어 다중 결과 모델로 전환. 한 지역 모델이 정확도 하한 아래로 떨어진 원인을 그 지역 플레이 성향 변화로 진단하고 재학습. QA와 세 차례 디버그 로그 평가를 거쳐 지역별로 출시",
             "en": "The binary model was folding a real outcome into another one, so it became a multi-outcome result model. One region's model dropped below its accuracy floor; I diagnosed a shift in that region's play style and retrained. Released region by region after three rounds of debug-log evaluation with QA."
           },
           "why": {
-            "ko": "예측은 플레이어가 실제로 보는 결과의 종류와 맞아야 합니다.",
+            "ko": "예측은 플레이어가 실제로 보는 결과의 종류와 일치해야 함",
             "en": "Predictions should match the outcomes players actually see."
           }
         },
@@ -3614,11 +3614,11 @@
             "en": "Failure taxonomy and automated recovery"
           },
           "changed": {
-            "ko": "지금까지의 실패를 모델·클러스터·플랫폼으로 분류하고, 클러스터 실패는 지연 후 재시도, 스케줄러 중단은 복구 후 유효하면 재실행·아니면 전일 출력, 플랫폼 문제는 에스컬레이션으로 정했습니다.",
+            "ko": "그간의 실패를 모델·클러스터·플랫폼으로 분류. 클러스터 실패는 지연 후 재시도, 스케줄러 중단은 복구 후 유효하면 재실행·아니면 전일 출력, 플랫폼 문제는 에스컬레이션으로 결정",
             "en": "Grouped past failures as model, cluster or platform. Cluster failures retry after a delay; a scheduler outage reruns on recovery if the slot is still valid, otherwise publishes the previous day's output; platform faults escalate."
           },
           "why": {
-            "ko": "자동화할 수 있는 것과 없는 것을 구분해야 했습니다.",
+            "ko": "자동화 가능한 범위와 불가능한 범위의 구분 필요",
             "en": "I needed to separate what can be automated from what can't."
           }
         },
@@ -3629,11 +3629,11 @@
             "en": "Replay-log QA"
           },
           "changed": {
-            "ko": "QA가 극단값 매치를 설계해 로그를 한 번 기록하고, 모델 교체마다 다시 채점합니다. 대시보드는 실제·예측 결과와 점수 차, 최고·최저 슬롯과 평점·통계, 추천 유닛을 보여줍니다.",
+            "ko": "QA가 극단값 매치를 설계해 로그를 한 번 기록하고, 모델 교체마다 재채점. 대시보드에 실제·예측 결과와 점수 차, 최고·최저 슬롯과 평점·통계, 추천 유닛 표시",
             "en": "QA designs extreme-value matches and records the logs once; every model swap re-scores them. The dashboard shows actual versus predicted result and margin, best and worst slot with rating and stats, and the recommended units."
           },
           "why": {
-            "ko": "지역별 교체마다 수동 QA에 며칠이 들었습니다.",
+            "ko": "지역별 교체마다 수동 QA에 며칠 소요",
             "en": "Manual QA took days per regional swap."
           }
         },
@@ -3644,11 +3644,11 @@
             "en": "Two post-mortems"
           },
           "changed": {
-            "ko": "학습 서비스가 하루 넘게 중단된 건과 관리형 Spark 부트스트랩 실패 건에서 의존 배치를 멈추고, 백업 출력으로 복구하고, 사내 장비에서 수동으로 추론을 돌린 뒤 자동화를 복원했습니다. 타임라인과 조치를 포스트모템으로 남겼습니다.",
+            "ko": "학습 서비스가 하루 넘게 중단된 건과 관리형 Spark 부트스트랩 실패 건에서 의존 배치를 중지하고, 백업 출력으로 복구하고, 사내 장비에서 수동으로 추론을 실행한 뒤 자동화 복원. 타임라인과 조치를 포스트모템으로 기록",
             "en": "When the training service was down for over a day, and later when managed Spark failed to bootstrap, I paused dependent batches, restored from backup outputs, ran inference by hand on in-house machines, then restored automation. Both timelines and actions went into post-mortems."
           },
           "why": {
-            "ko": "플랫폼 장애는 자동화할 수 없어도 대응 절차는 만들 수 있습니다.",
+            "ko": "플랫폼 장애는 자동화할 수 없어도 대응 절차는 마련 가능",
             "en": "Platform outages can't be automated away, but the response can be made routine."
           }
         },
@@ -3659,11 +3659,11 @@
             "en": "Matchmaking incident 1: contaminated training data"
           },
           "changed": {
-            "ko": "대기열이 길어지고 ML 평점이 게임 평점과 벌어졌습니다. 두 평점을 비교하다 데이터 생성에 쓰인 시즌 식별자의 이상치를 찾았고, 점검 시간대 로그(QA 트래픽으로 추정)로 추적했습니다. QA 데이터를 제외하도록 코드를 고치고, 데이터를 재생성해 재학습했습니다.",
+            "ko": "대기열이 길어지고 ML 평점과 게임 평점의 격차 확대. 두 평점 비교 중 데이터 생성에 쓰인 시즌 식별자의 이상치를 발견하고, 점검 시간대 로그(QA 트래픽으로 추정)까지 추적. QA 데이터를 제외하도록 코드를 수정하고, 데이터를 재생성해 재학습",
             "en": "Queues got long and the ML rating diverged from the game's own rating. Comparing the two led to an outlier in the season identifier used for training data, traced to logs written during a maintenance window (likely QA traffic). Excluded QA data in code, regenerated the dataset and retrained."
           },
           "why": {
-            "ko": "모델 구조가 아니라 입력 데이터가 원인이었습니다.",
+            "ko": "모델 구조가 아닌 입력 데이터가 원인",
             "en": "The cause was the input data, not the model."
           }
         },
@@ -3674,11 +3674,11 @@
             "en": "Extreme probabilities that players noticed"
           },
           "changed": {
-            "ko": "커뮤니티에서 AI 승률 표시가 거의 0%나 100%에 몰린다는 글이 올라왔습니다. 출력이 현실적으로 퍼지도록 다시 보정해 다음 클라이언트 빌드에 넣었습니다. 교체 중 ONNX 출력 노드 이름이 바뀌어 클라이언트가 읽지 못하는 문제를 잡아 다시 내보냈고, 출시 후 출력 분포를 점검했습니다.",
+            "ko": "커뮤니티에 AI 승률 표시가 거의 0%나 100%에 몰린다는 글이 게시됨. 출력이 현실적인 범위로 분포하도록 재보정해 다음 클라이언트 빌드에 반영. 교체 중 ONNX 출력 노드 이름이 바뀌어 클라이언트가 읽지 못하는 문제를 발견해 다시 내보냈고, 출시 후 출력 분포 점검",
             "en": "Players posted that the AI's displayed win probabilities were piling up near 0% and 100%. I recalibrated so outputs spread realistically and shipped it in the next client build. During the swap the ONNX output node got renamed and the client couldn't read it; I restored the name, re-exported, and checked the output distribution after release."
           },
           "why": {
-            "ko": "플레이어에게 보이는 확률은 믿을 만해 보여야 합니다.",
+            "ko": "플레이어에게 보이는 확률은 신뢰할 수 있어 보여야 함",
             "en": "Probabilities shown to players have to look credible."
           }
         },
@@ -3689,11 +3689,11 @@
             "en": "Hardening and hand-over"
           },
           "changed": {
-            "ko": "리전 장애 후 대체 경로에 분할 단계를 넣고 완료 감시를 추가했습니다. 플레이 스타일 군집이 한 주 동안 크게 쏠린 원인을 거의 쓰이지 않는 슬롯 하나의 극단적 분산으로 찾아 전처리 가드를 넣었고, 로그 스키마 변경으로 잡이 깨진 뒤 스키마 변경 공유 채널을 제안했습니다. 런북을 쓰고 정기 배포를 팀원에게 넘겼습니다.",
+            "ko": "리전 장애 후 대체 경로에 분할 단계를 넣고 완료 감시 추가. 플레이 스타일 군집이 한 주 동안 크게 쏠린 원인을 거의 쓰이지 않는 슬롯 하나의 극단적 분산으로 찾아 전처리 가드를 추가했고, 로그 스키마 변경으로 잡이 깨진 뒤 스키마 변경 공유 채널 제안. 런북을 작성하고 정기 배포를 팀원에게 인계",
             "en": "After a regional outage, added the splitting step to the fallback path and a completion watchdog. Traced a week of badly skewed play-style clusters to one almost-unused slot whose extreme variance dominated the distance metric, and added a preprocessing guard; after a log-schema change broke the weekly job, proposed a shared channel for schema changes. Wrote the runbook and handed regular deploys to a teammate."
           },
           "why": {
-            "ko": "같은 문제가 다시 생기지 않게, 그리고 혼자만 아는 운영이 되지 않게 하려는 것이었습니다.",
+            "ko": "같은 문제의 재발 방지, 그리고 한 사람만 아는 운영 구조 탈피",
             "en": "To stop repeats, and to make sure operations didn't live only in my head."
           }
         },
@@ -3704,11 +3704,11 @@
             "en": "Matchmaking incident 2: a rule outside the model"
           },
           "changed": {
-            "ko": "한 지역에서 일부 유저의 매칭이 매우 오래 걸렸습니다. 오래 쉬다 돌아온 유저에게 보간한 ML 평점이 지나치게 높았고, 보간이 모든 과거 시즌의 최고치를 쓰고 있었습니다. 매치메이킹 R&D에서 얻은 '쉬는 기간만큼 실력이 감쇠한다'는 결과를 써서 시간 감쇠 가중 평균으로 바꾸고, 범위 검사와 출력 상한을 추가했습니다.",
+            "ko": "한 지역에서 일부 유저의 매칭이 매우 오래 걸림. 오래 쉬다 돌아온 유저에게 보간한 ML 평점이 지나치게 높았고, 보간이 모든 과거 시즌의 최고치를 사용하고 있었음. 매치메이킹 R&D에서 얻은 '쉬는 기간만큼 실력이 감쇠한다'는 결과를 근거로 시간 감쇠 가중 평균으로 바꾸고, 범위 검사와 출력 상한 추가",
             "en": "In one region, some players waited a very long time for a match. Long-absent returning players were getting an interpolated ML rating that was far too high, because the interpolation took the maximum over all past seasons. Using the matchmaking R&D finding that skill decays with time away, I replaced it with a time-decayed weighted average and added a range check and an output cap."
           },
           "why": {
-            "ko": "모델이 아니라 모델을 둘러싼 규칙이 원인이었습니다.",
+            "ko": "모델이 아니라 모델을 둘러싼 규칙이 원인",
             "en": "The fault was in the rule around the model, not the model."
           }
         }
@@ -3717,7 +3717,7 @@
         {
           "id": "three-class",
           "question": {
-            "ko": "매치 결과 모델을 이진 모델로 둘까, 다중 결과 모델로 바꿀까?",
+            "ko": "매치 결과 모델의 이진 유지와 다중 결과 전환 중 선택",
             "en": "Keep the match-outcome model binary, or move to a multi-outcome result model?"
           },
           "options": [
@@ -3731,22 +3731,22 @@
             }
           ],
           "evidence": {
-            "ko": "이진 모델에 맞지 않는 결과가 흔했고, 이진 모델은 이를 다른 결과에 뭉뚱그렸습니다.",
+            "ko": "이진 모델에 맞지 않는 결과가 흔했고, 이진 모델은 이를 다른 결과로 묶어 처리",
             "en": "An outcome the binary model could not express was common, and it got folded into another."
           },
           "decision": {
-            "ko": "다중 결과 모델로 바꿨습니다.",
+            "ko": "다중 결과 모델로 전환",
             "en": "Moved to a multi-outcome result model."
           },
           "consequence": {
-            "ko": "초기 정확도가 약간 내려갔고, 예측 가드 로직을 다시 써야 했습니다. 클라이언트 출력 인덱스가 바뀌었지만 ONNX 인터페이스 덕분에 클라이언트 코드는 바꾸지 않았습니다.",
+            "ko": "초기 정확도가 약간 하락했고, 예측 가드 로직 재작성 필요. 클라이언트 출력 인덱스는 바뀌었지만 ONNX 인터페이스 덕분에 클라이언트 코드는 변경 없음",
             "en": "A small initial accuracy dip, and the prediction-guard logic had to be rewritten. The client's output index changed, but the ONNX interface meant no client code change."
           }
         },
         {
           "id": "rating-correction",
           "question": {
-            "ko": "역할에 따라 치우친 슬롯 평점을 어떻게 바로잡을까?",
+            "ko": "역할에 따라 치우친 슬롯 평점의 보정 방법",
             "en": "How to correct slot ratings that are biased by role?"
           },
           "options": [
@@ -3768,22 +3768,22 @@
             }
           ],
           "evidence": {
-            "ko": "분포 분석: 슬롯별 평점 분포가 서로 크게 달랐고 일부는 다봉형이었습니다. 가우시안 혼합은 클라이언트로 옮기기 어렵고 재학습마다 바뀝니다. 평점 체계 재설계는 여러 팀 검토가 필요해 현실적이지 않았습니다.",
+            "ko": "분포 분석: 슬롯별 평점 분포가 서로 크게 달랐고 일부는 다봉형. 가우시안 혼합은 클라이언트 이식이 어렵고 재학습마다 바뀜. 평점 체계 재설계는 여러 팀 검토가 필요해 비현실적",
             "en": "Distribution analysis: rating distributions differed sharply by slot, and some were multimodal. A Gaussian mixture is hard to port to the client and changes with every retrain; re-deriving the rating system needed many teams' review and wasn't realistic."
           },
           "decision": {
-            "ko": "기본 오프셋과 역할별 계수로 된 닫힌 형태의 보정식 하나를 택했습니다.",
+            "ko": "기본 오프셋과 역할별 계수로 된 닫힌 형태의 보정식 하나를 채택",
             "en": "One closed-form correction: a base offset plus a per-role coefficient on score margin."
           },
           "consequence": {
-            "ko": "보정 전후 최고·최저 슬롯 선택 비율을 시뮬레이션하고, 설계 문서와 식을 클라이언트 엔지니어에게 넘겨 릴리스 일정에 넣었으며, 출시 후 라이브에서 확인했습니다.",
+            "ko": "보정 전후 최고·최저 슬롯 선택 비율을 시뮬레이션하고, 설계 문서와 식을 클라이언트 엔지니어에게 넘겨 릴리스 일정에 반영, 출시 후 라이브에서 확인",
             "en": "Simulated the before-and-after best/worst slot shares, handed the design doc and formula to client engineers, scheduled it into a release, and verified it live afterwards."
           }
         },
         {
           "id": "replay-qa",
           "question": {
-            "ko": "모델 교체마다 드는 수동 QA를 어떻게 줄일까?",
+            "ko": "모델 교체마다 드는 수동 QA의 축소 방법",
             "en": "How to cut the manual QA on every model swap?"
           },
           "options": [
@@ -3801,22 +3801,22 @@
             }
           ],
           "evidence": {
-            "ko": "지역별 교체마다 QA에 며칠이 들었습니다.",
+            "ko": "지역별 교체마다 QA에 며칠 소요",
             "en": "QA took days per regional swap."
           },
           "decision": {
-            "ko": "재생 방식을 택하고, QA가 요청한 정보(최고·최저 슬롯 상세, 추천 유닛)를 대시보드에 넣었습니다.",
+            "ko": "재생 방식을 채택하고, QA가 요청한 정보(최고·최저 슬롯 상세, 추천 유닛)를 대시보드에 추가",
             "en": "Chose replay, and added what QA asked for (best/worst slot details, recommended units) to the dashboard."
           },
           "consequence": {
-            "ko": "교체마다 하던 수동 QA 매치가 기록 재생으로 바뀌었고, QA에서 찾은 이슈 대부분은 모델이 아닌 클라이언트 쪽으로 분리됐습니다.",
+            "ko": "교체마다 하던 수동 QA 매치를 기록 재생으로 대체, QA에서 찾은 이슈 대부분은 모델이 아닌 클라이언트 쪽 문제로 분리",
             "en": "Per-swap manual matches became log replays, and most issues QA found were separated out as client-side rather than model faults."
           }
         },
         {
           "id": "recovery-scope",
           "question": {
-            "ko": "장애 복구를 어디까지 자동화할까?",
+            "ko": "장애 복구 자동화의 범위",
             "en": "How much of failure recovery to automate?"
           },
           "options": [
@@ -3830,22 +3830,22 @@
             }
           ],
           "evidence": {
-            "ko": "실패 유형별 분류: 클러스터·스케줄러 실패는 재시도로 복구되지만, 플랫폼 문제(자격 증명, 접근 상실, 클러스터 요청 실패)는 사람이 연락해야 했습니다.",
+            "ko": "실패 유형별 분류: 클러스터·스케줄러 실패는 재시도로 복구되지만, 플랫폼 문제(자격 증명, 접근 상실, 클러스터 요청 실패)는 사람의 연락이 필요",
             "en": "The failure taxonomy: cluster and scheduler failures recover on retry, but platform issues (credentials, lost access, failed cluster requests) needed a person to contact the platform team."
           },
           "decision": {
-            "ko": "클러스터·스케줄러는 재시도와 전일 출력으로 자동화하고, 플랫폼은 알림과 수동 경로를 문서화했습니다. 재시도 루프 버그는 멱등 제출로 막았습니다.",
+            "ko": "클러스터·스케줄러는 재시도와 전일 출력으로 자동화하고, 플랫폼은 알림과 수동 경로를 문서화. 재시도 루프 버그는 멱등 제출로 차단",
             "en": "Automated cluster and scheduler recovery with retries and yesterday's output; documented an alert and manual path for platform faults. A resubmission loop was stopped with idempotent submits."
           },
           "consequence": {
-            "ko": "흔한 실패는 사람 없이 복구되고, 사람이 필요한 실패는 바로 사람에게 갑니다.",
+            "ko": "흔한 실패는 사람 개입 없이 복구, 사람이 필요한 실패는 즉시 담당자에게 전달",
             "en": "Common failures recover without anyone, and the ones that need a person reach a person right away."
           }
         },
         {
           "id": "incident-contamination",
           "question": {
-            "ko": "매치메이킹 대기열이 길어졌습니다. 모델을 바꿔야 할까?",
+            "ko": "매치메이킹 대기열 증가 시 모델 변경 필요 여부",
             "en": "Matchmaking queues grew long. Does the model need changing?"
           },
           "options": [
@@ -3859,22 +3859,22 @@
             }
           ],
           "evidence": {
-            "ko": "ML 평점과 게임 평점을 비교해, 학습 데이터에 점검 시간대 트래픽이 섞인 시즌 식별자 이상치를 찾았습니다.",
+            "ko": "ML 평점과 게임 평점을 비교해, 학습 데이터에 점검 시간대 트래픽이 섞인 시즌 식별자 이상치 발견",
             "en": "Comparing the ML rating with the game rating exposed a season-identifier outlier: maintenance-window traffic in the training data."
           },
           "decision": {
-            "ko": "QA 데이터를 제외하도록 고치고, 데이터를 재생성해 같은 구조로 재학습했습니다.",
+            "ko": "QA 데이터를 제외하도록 수정하고, 데이터를 재생성해 같은 구조로 재학습",
             "en": "Excluded QA data in code, regenerated the data and retrained the same architecture."
           },
           "consequence": {
-            "ko": "평점 예측 오차가 약 3분의 1로 줄었습니다.",
+            "ko": "평점 예측 오차가 약 3분의 1로 감소",
             "en": "Rating-prediction error fell about threefold."
           }
         },
         {
           "id": "incident-interpolation",
           "question": {
-            "ko": "복귀 유저의 매칭이 오래 걸립니다. 평점 모델의 문제일까?",
+            "ko": "복귀 유저 매칭 지연의 원인이 평점 모델인지 여부",
             "en": "Returning players wait too long for matches. Is the rating model at fault?"
           },
           "options": [
@@ -3888,56 +3888,56 @@
             }
           ],
           "evidence": {
-            "ko": "보간이 모든 과거 시즌의 최고치를 써서, 오래된 최고 기록이 지배했습니다. 모델 자체는 정상이었습니다.",
+            "ko": "보간이 모든 과거 시즌의 최고치를 사용해 오래된 최고 기록이 결과를 지배. 모델 자체는 정상",
             "en": "The interpolation took the maximum over all past seasons, so stale peaks dominated. The model itself was fine."
           },
           "decision": {
-            "ko": "R&D에서 얻은 실력 감쇠 결과를 근거로 시간 감쇠 가중 평균으로 바꾸고, 범위 검사·데이터 가드·출력 상한을 넣었습니다.",
+            "ko": "R&D에서 얻은 실력 감쇠 결과를 근거로 시간 감쇠 가중 평균으로 전환하고, 범위 검사·데이터 가드·출력 상한 추가",
             "en": "Switched to a time-decayed weighted average, based on the R&D finding that skill decays with time away, and added a range check, a data guard and an output cap."
           },
           "consequence": {
-            "ko": "다음 배치부터 적용됐고, 신고된 사례에서 평점이 회복되는 것을 확인했습니다.",
+            "ko": "다음 배치부터 적용, 신고된 사례에서 평점 회복 확인",
             "en": "Applied from the next batch; recovery was observed on the reported case."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "클러스터·스케줄러 실패는 자동으로 복구되고, 플랫폼 장애는 문서화된 경로로 바로 에스컬레이션됩니다.",
+          "ko": "클러스터·스케줄러 실패는 자동 복구, 플랫폼 장애는 문서화된 경로로 즉시 에스컬레이션",
           "en": "Cluster and scheduler failures recover automatically; platform faults escalate straight away through a documented path."
         },
         {
-          "ko": "모델 교체마다 하던 수동 QA 매치를 기록 재생과 QA 대시보드로 대체했습니다.",
+          "ko": "모델 교체마다 하던 수동 QA 매치를 기록 재생과 QA 대시보드로 대체",
           "en": "Per-swap manual QA matches were replaced by log replay and a QA dashboard."
         },
         {
-          "ko": "매치메이킹 장애 두 건을 모두 모델 바깥(데이터, 규칙)에서 찾았습니다. 첫 건은 평점 예측 오차를 약 3분의 1로 줄였고, 둘째 건은 신고된 사례에서 회복을 확인했습니다.",
+          "ko": "매치메이킹 장애 두 건의 원인을 모두 모델 바깥(데이터, 규칙)에서 규명. 첫 건은 평점 예측 오차를 약 3분의 1로 줄였고, 둘째 건은 신고된 사례에서 회복 확인",
           "en": "Both matchmaking incidents were traced outside the model, to data and to a rule. The first fix cut rating-prediction error about threefold; on the second, recovery was observed on the reported case."
         },
         {
-          "ko": "플레이어에게 보이는 확률이 극단에 몰리던 문제를 보정으로 고쳤습니다.",
+          "ko": "플레이어에게 보이는 확률이 극단에 몰리던 문제를 보정으로 해결",
           "en": "Fixed player-facing probabilities that piled up at the extremes."
         },
         {
-          "ko": "런북을 통해 정기 배포를 팀원에게 넘겼습니다.",
+          "ko": "런북을 통해 정기 배포를 팀원에게 인계",
           "en": "Handed regular deploys to a teammate through a runbook."
         }
       ],
       "learnings": [
         {
-          "ko": "라이브에서 '모델 문제'로 보이는 것의 상당수는 데이터, 로그, 규칙 문제입니다. 기록된 입력을 오프라인으로 재채점하는 것이 가장 빠른 분리 방법입니다.",
+          "ko": "라이브에서 '모델 문제'로 보이는 현상의 상당수는 데이터, 로그, 규칙 문제. 기록된 입력의 오프라인 재채점이 가장 빠른 분리 방법",
           "en": "In live service, many 'model problems' are data, log or rule problems. Re-scoring the logged inputs offline is the fastest way to tell them apart."
         },
         {
-          "ko": "클라이언트 탑재 모델에서는 노드 이름과 출력 인덱스까지 계약입니다.",
+          "ko": "클라이언트 탑재 모델에서는 노드 이름과 출력 인덱스까지 계약의 일부",
           "en": "For an on-device model, node names and output indices are part of the contract."
         },
         {
-          "ko": "대체 경로는 주 경로와 같은 단계를 거쳐야 하고, 장애 때만 쓰이니 장애 전에 시험해야 합니다.",
+          "ko": "대체 경로는 주 경로와 같은 단계를 거쳐야 하며, 장애 때만 쓰이므로 장애 전에 시험 필요",
           "en": "A fallback path must run the same steps as the main path, and since it only runs during outages, it has to be tested before one."
         },
         {
-          "ko": "런북을 써 두어야 운영 업무를 넘길 수 있습니다.",
+          "ko": "운영 업무 인계의 전제는 런북 작성",
           "en": "Runbooks are what make operational work transferable."
         }
       ],
@@ -3973,23 +3973,23 @@
         "end": "2026-09"
       },
       "title": {
-        "ko": "A/B 결과 검증: 효과와 선택 편향 구분하기",
+        "ko": "A/B 결과 검증: 효과와 선택 편향의 구분",
         "en": "Reading A/B results: separating effect from selection"
       },
       "hook": {
-        "ko": "숫자가 좋아 보일 때 누가 어느 그룹에 들어갔는지부터 확인했고, 근거가 버티는 만큼만 결론을 냈습니다.",
+        "ko": "수치가 좋아 보일 때 누가 어느 그룹에 들어갔는지부터 확인했고, 근거가 뒷받침하는 범위까지만 결론을 냈다.",
         "en": "When the numbers looked great, I first checked who ended up in which group, and concluded only as far as the evidence held."
       },
       "context": {
-        "ko": "운영 파트너가 두 실험을 설계·운영했습니다. 하나는 리텐션 보상 이벤트(2026년 1~2월), 다른 하나는 신규·복귀 유저 대상 개인화 배너와 다채널 메시지 캠페인(2026년 6~9월)입니다. 대상 선정에는 제 이탈 모델의 위험 등급이 쓰였습니다.",
+        "ko": "운영 파트너가 두 실험을 설계·운영했다. 하나는 리텐션 보상 이벤트(2026년 1~2월), 다른 하나는 신규·복귀 유저 대상 개인화 배너와 다채널 메시지 캠페인(2026년 6~9월)이다. 대상 선정에는 직접 구축한 이탈 모델의 위험 등급이 쓰였다.",
         "en": "The operating partner designed and ran two experiments: a retention-reward event (Jan–Feb 2026), and a personalized banner plus multi-channel messaging campaign for new and returning players (Jun–Sep 2026). Targeting used my churn model's risk tiers."
       },
       "problem": {
-        "ko": "단순 비교는 큰 효과를 보여줬지만, 그룹 소속 자체가 참여도에 따라 정해졌습니다. 보상을 '받은' 사람은 그 기간에 접속한 사람이고, 배너를 '본' 사람은 세션 끝까지 플레이한 사람입니다.",
+        "ko": "단순 비교는 큰 효과를 보여 줬지만, 그룹 소속 자체가 참여도에 따라 정해졌다. 보상을 '받은' 사람은 그 기간에 접속한 사람이고, 배너를 '본' 사람은 세션 끝까지 플레이한 사람이다.",
         "en": "Naive comparisons showed big effects, but group membership itself depended on engagement. Players who 'claimed' a reward had logged in during the event; players who 'saw' the banner had played to the end of a session."
       },
       "role": {
-        "ko": "실험 설계와 그룹 분할은 파트너가 했습니다. 저는 위험 등급을 제공하고, 대상 샘플을 디버깅해 다시 전달했으며, 분석·리포트·발표를 맡았습니다. 분석팀이 방법론을 리뷰했습니다. 자동 A/B 리포트 도구는 제가 기획하고 데모를 만들었습니다.",
+        "ko": "실험 설계와 그룹 분할은 파트너가 담당했다. 위험 등급을 제공하고, 대상 샘플을 디버깅해 다시 전달했으며, 분석·리포트·발표를 맡았다. 분석팀이 방법론을 리뷰했다. 자동 A/B 리포트 도구는 직접 기획하고 데모를 만들었다.",
         "en": "The partner designed the experiments and the splits. I supplied the risk tiers, debugged and re-delivered the targeting sample, and did the analysis, reports and presentations; the analytics team reviewed the method. I also specced and demoed an automated A/B report tool."
       },
       "ownership": {
@@ -4028,29 +4028,29 @@
       },
       "approach": [
         {
-          "ko": "결과를 이탈 모델의 위험 등급과 생애 단계(신규·복귀·기존)로 층화했습니다.",
+          "ko": "결과를 이탈 모델의 위험 등급과 생애 단계(신규·복귀·기존)로 층화",
           "en": "Stratified outcomes by the churn model's risk tier and by life stage (new, returning, existing)."
         },
         {
-          "ko": "두 비율 z-검정(Bonferroni 보정), 카이제곱 독립성 검정, Cohen's h, Beta-Binomial 베이지안 사후확률을 함께 봤습니다.",
+          "ko": "두 비율 z-검정(Bonferroni 보정), 카이제곱 독립성 검정, Cohen's h, Beta-Binomial 베이지안 사후확률을 함께 검토",
           "en": "Used two-proportion z-tests with Bonferroni correction, a chi-square test of independence, Cohen's h and a Beta-Binomial Bayesian posterior together."
         },
         {
-          "ko": "보상 간 비교는 두 보상이 모두 제공된 위험 등급으로만 한정했습니다.",
+          "ko": "보상 간 비교는 두 보상이 모두 제공된 위험 등급으로 한정",
           "en": "Restricted reward-versus-reward comparisons to the risk tiers where both rewards were offered."
         },
         {
-          "ko": "노출 여부가 아니라 배정된 그룹으로 비교했습니다(의도 기반 분석). 노출 일자에 맞춘 분석 윈도를 썼습니다.",
+          "ko": "노출 여부가 아니라 배정된 그룹으로 비교(의도 기반 분석). 노출 일자에 맞춘 분석 윈도 사용",
           "en": "Compared groups as assigned, not as exposed (intention-to-treat), with analysis windows aligned to exposure dates."
         },
         {
-          "ko": "채널마다 도달 조건 자체가 선택 필터라는 점을 문서화했습니다.",
+          "ko": "채널마다 도달 조건 자체가 선택 필터라는 점을 문서화",
           "en": "Documented that each channel's eligibility rule is itself a selection filter."
         }
       ],
       "architecture": {
         "caption": {
-          "ko": "분석 흐름. 그룹 배정은 파트너가, 위험 등급과 분석은 제가 맡았습니다.",
+          "ko": "분석 흐름. 그룹 배정은 파트너, 위험 등급과 분석은 직접 담당.",
           "en": "The analysis flow. The partner owns assignment; I own the risk tiers and the analysis."
         },
         "lanes": [
@@ -4284,11 +4284,11 @@
             "en": "Debugging the targeting sample"
           },
           "changed": {
-            "ko": "첫 샘플의 확률 분포가 이상하고 성능이 실험보다 낮았습니다. 전처리 이중 적용, 과도한 클래스 가중치, 단일 기준일 학습을 고쳐 다시 전달했습니다.",
+            "ko": "첫 샘플의 확률 분포가 비정상적이고 성능이 실험보다 낮음. 전처리 이중 적용, 과도한 클래스 가중치, 단일 기준일 학습을 수정해 재전달",
             "en": "The first sample had an odd probability distribution and weaker performance than in experiments. Fixed double-applied preprocessing, an oversized class weight and single-date training, then re-delivered."
           },
           "why": {
-            "ko": "잘못된 등급으로 타기팅하면 실험 자체가 무의미해집니다.",
+            "ko": "잘못된 등급으로 타기팅하면 실험 자체가 무의미",
             "en": "Targeting on broken tiers would make the whole experiment meaningless."
           }
         },
@@ -4299,11 +4299,11 @@
             "en": "Retention-reward analysis"
           },
           "changed": {
-            "ko": "보상 A는 모든 등급, 보상 B는 상위 두 등급에만 제공됐습니다. 그룹은 '무엇을 수령했는지'로 나뉘어, 대조군은 '수령하지 않은 사람'이었습니다. 보상 간 비교를 두 보상이 겹치는 등급으로 한정했습니다.",
+            "ko": "보상 A는 모든 등급, 보상 B는 상위 두 등급에만 제공. 그룹이 '무엇을 수령했는지'로 나뉘어, 대조군은 '수령하지 않은 사람'. 보상 간 비교를 두 보상이 겹치는 등급으로 한정",
             "en": "Reward A went to every tier, reward B only to the top two. Groups were defined by what players claimed, so 'control' meant 'did not claim'. I restricted the reward-versus-reward comparison to the tiers where both existed."
           },
           "why": {
-            "ko": "수령에는 접속이 필요해, 대조군에는 원래 덜 활발한 유저가 모여 있었습니다.",
+            "ko": "수령에는 접속이 필요해, 대조군에는 원래 덜 활발한 유저가 집중",
             "en": "Claiming requires logging in, so the control group was already full of less engaged players."
           }
         },
@@ -4314,11 +4314,11 @@
             "en": "Participation model and an early check"
           },
           "changed": {
-            "ko": "이탈 피처를 재사용한 이벤트 참여 예측 모델을 만들었습니다. 주간 점검에서는 개인화 배너가 참여를 늘리지 않았지만 참여자의 이탈은 훨씬 낮게 보였습니다.",
+            "ko": "이탈 피처를 재사용한 이벤트 참여 예측 모델 구축. 주간 점검에서 개인화 배너는 참여를 늘리지 않았지만 참여자의 이탈은 훨씬 낮게 관찰됨",
             "en": "Built an event-participation model reusing the churn features. A weekly check showed personalized banners didn't raise participation, while participants looked far less likely to churn."
           },
           "why": {
-            "ko": "이 '참여자가 덜 이탈한다'는 관찰이 다음 단계에서 검증 대상이 됐습니다.",
+            "ko": "'참여자가 덜 이탈한다'는 관찰이 다음 단계의 검증 대상",
             "en": "That 'participants churn less' observation became the thing to test next."
           }
         },
@@ -4329,11 +4329,11 @@
             "en": "Exposed versus assigned: a pre-analysis"
           },
           "changed": {
-            "ko": "이전 대규모 캠페인을 사전 분석했습니다. 실제 노출된 유저는 이탈과 4주 리텐션이 훨씬 좋아 보였지만, 배너는 세션 끝에 뜨기 때문에 원래 활발한 유저만 도달한다는 점을 바로 짚었습니다. 배정된 실험군과 대조군을 비교하자 신규·복귀 유저 모두에서 유의한 차이가 없었습니다.",
+            "ko": "이전 대규모 캠페인 사전 분석. 실제 노출된 유저는 이탈과 4주 리텐션이 훨씬 좋아 보였지만, 배너가 세션 끝에 뜨기 때문에 원래 활발한 유저만 도달한다는 점을 즉시 지적. 배정된 실험군과 대조군 비교 시 신규·복귀 유저 모두 유의한 차이 없음",
             "en": "Pre-analysed an earlier large campaign. Exposed players looked far better on churn and week-4 retention, but the banner appears at session end, so only already-active players reach it. Comparing experiment and control as assigned showed no significant difference for either new or returning players."
           },
           "why": {
-            "ko": "노출은 처치가 아니라 참여도의 결과였습니다.",
+            "ko": "노출은 처치가 아니라 참여도의 결과",
             "en": "Exposure was an outcome of engagement, not a treatment."
           }
         },
@@ -4344,11 +4344,11 @@
             "en": "Automated report tool"
           },
           "changed": {
-            "ko": "ID 목록, 시작일, A·B 차이 메모를 넣으면 웨어하우스에서 이탈 확률 차이(7일 피처 윈도 고려), 위험 태그 변화, 접속·리텐션 곡선, 랭크 매치 수를 계산해 HTML 슬라이드로 만드는 도구를 기획하고 데모를 만들었습니다.",
+            "ko": "ID 목록, 시작일, A·B 차이 메모를 입력하면 웨어하우스에서 이탈 확률 차이(7일 피처 윈도 고려), 위험 태그 변화, 접속·리텐션 곡선, 랭크 매치 수를 계산해 HTML 슬라이드로 생성하는 도구를 기획하고 데모 제작",
             "en": "Specced and demoed a tool that takes an ID list, a start date and notes on what differs between A and B, then computes churn-probability differences (minding the 7-day feature window), risk-tag changes, login and retention curves and ranked-match counts from the warehouse, as HTML slides."
           },
           "why": {
-            "ko": "실험마다 같은 수작업 분석이 반복됐습니다.",
+            "ko": "실험마다 같은 수작업 분석 반복",
             "en": "Every experiment meant the same manual analysis."
           }
         },
@@ -4359,11 +4359,11 @@
             "en": "The full test"
           },
           "changed": {
-            "ko": "파트너의 ID 목록을 기다려 배정 기준으로 분석하고, 앱 푸시는 앱 설치자에게만, SMS는 마케팅 수신 동의자에게만 도달한다는 채널별 선택 조건을 문서화했습니다. 중간·최종 리포트를 분석팀과 공유하고 파트너에게 최종 발표했습니다.",
+            "ko": "파트너의 ID 목록을 받아 배정 기준으로 분석하고, 앱 푸시는 앱 설치자에게만, SMS는 마케팅 수신 동의자에게만 도달한다는 채널별 선택 조건을 문서화. 중간·최종 리포트를 분석팀과 공유하고 파트너에게 최종 발표",
             "en": "Waited for the partner's ID lists and analysed by assignment, documenting each channel's selection rule: app pushes reach only players with the app installed, SMS only those who opted into marketing. Shared mid and final reports with the analytics team and gave the final presentation to the partner."
           },
           "why": {
-            "ko": "비교는 배정 목록 안에서만 유효했습니다.",
+            "ko": "비교는 배정 목록 안에서만 유효",
             "en": "Comparisons are only valid within the assignment lists."
           }
         }
@@ -4372,7 +4372,7 @@
         {
           "id": "valid-comparison",
           "question": {
-            "ko": "보상 실험에서 어떤 비교가 유효할까?",
+            "ko": "보상 실험에서 유효한 비교 방식",
             "en": "Which comparison in the reward test is valid?"
           },
           "options": [
@@ -4390,22 +4390,22 @@
             }
           ],
           "evidence": {
-            "ko": "수령에는 접속이 필요해 미수령 대조군은 자기 선택된 집단이었습니다. B는 상위 등급에만 제공돼 전 등급 비교는 등급 구성에 의해 교란됐습니다.",
+            "ko": "수령에는 접속이 필요해 미수령 대조군은 자기 선택된 집단. B는 상위 등급에만 제공돼 전 등급 비교는 등급 구성에 의해 교란",
             "en": "Claiming requires logging in, so the 'did not claim' control was self-selected. B was only offered in the top tiers, so an all-tier comparison is confounded by tier mix."
           },
           "decision": {
-            "ko": "겹치는 등급 안의 A vs B만 비교 가능하다고 보고, 전 등급 비교는 리포트에 '공정하지 않음'으로 표시했습니다.",
+            "ko": "겹치는 등급 안의 A vs B만 비교 가능하다고 판단, 전 등급 비교는 리포트에 '공정하지 않음'으로 표시",
             "en": "Treated only A versus B within the overlapping tiers as comparable, and labelled the all-tier comparison as unfair in the report."
           },
           "consequence": {
-            "ko": "비교 가능한 구간에서는 보상 간 차이를 검출하지 못했습니다. 보상 대 대조군 격차는 대부분 자기 선택으로 설명된다고 봤습니다.",
+            "ko": "비교 가능한 구간에서는 보상 간 차이 미검출. 보상 대 대조군 격차는 대부분 자기 선택으로 설명된다고 판단",
             "en": "No detectable difference between the rewards in the comparable segment; the reward-versus-control gap was read as mostly self-selection."
           }
         },
         {
           "id": "attribution",
           "question": {
-            "ko": "최상위 등급의 리텐션이 크게 오른 것은 보상 B 덕분일까?",
+            "ko": "최상위 등급 리텐션 상승의 보상 B 귀속 여부",
             "en": "Did reward B cause the jump in the top tier's retention?"
           },
           "options": [
@@ -4419,22 +4419,22 @@
             }
           ],
           "evidence": {
-            "ko": "주간 위험 등급 이동을 보면 최상위 등급은 크게 좋아졌지만, 그 등급은 두 보상을 모두 받았습니다. 보상 A만 받은 중간 등급은 오히려 내려갔습니다.",
+            "ko": "주간 위험 등급 이동상 최상위 등급은 크게 개선됐지만, 해당 등급은 두 보상을 모두 받음. 보상 A만 받은 중간 등급은 오히려 하락",
             "en": "Week-over-week tier transitions showed the top tier improving sharply, but that tier received both rewards; the middle tier, which got only A, actually dropped."
           },
           "decision": {
-            "ko": "어느 보상의 효과인지 식별되지 않는다고 봤습니다. 더 긴 기간으로 다시 돌린 분석에서 B의 우위가 시사됐지만, 확인하려면 무작위 실험이 필요하다고 정리했습니다.",
+            "ko": "어느 보상의 효과인지 식별 불가로 판단. 더 긴 기간으로 재분석한 결과 B의 우위가 시사됐지만, 확인에는 무작위 실험이 필요하다고 정리",
             "en": "Treated the attribution as not identified. A later re-run with more days hinted at an edge for B, which I framed as needing a randomized test to confirm."
           },
           "consequence": {
-            "ko": "효과를 과대 주장하지 않았습니다.",
+            "ko": "효과의 과대 주장 방지",
             "en": "No overstated claim."
           }
         },
         {
           "id": "assigned-not-exposed",
           "question": {
-            "ko": "노출된 유저가 훨씬 좋아 보입니다. 노출의 효과일까?",
+            "ko": "노출 유저의 우세한 지표가 노출 효과인지 여부",
             "en": "Exposed players look far better. Is that the exposure's effect?"
           },
           "options": [
@@ -4448,22 +4448,22 @@
             }
           ],
           "evidence": {
-            "ko": "배너는 세션이 끝날 때 떠서 활발한 유저만 도달합니다. 사전 분석에서 배정 기준 비교는 신규·복귀 모두 유의한 차이가 없었습니다.",
+            "ko": "배너는 세션 종료 시점에 표시되어 활발한 유저만 도달. 사전 분석에서 배정 기준 비교는 신규·복귀 모두 유의한 차이 없음",
             "en": "The banner appears at session end, so only active players reach it. In the pre-analysis, the assigned-group comparison showed no significant difference for new or returning players."
           },
           "decision": {
-            "ko": "배정 기준 비교를 주 분석으로 삼았습니다.",
+            "ko": "배정 기준 비교를 주 분석으로 채택",
             "en": "Made the assigned-group comparison the primary analysis."
           },
           "consequence": {
-            "ko": "노출군 비교의 큰 차이는 선택 효과로 보고, 효과로 보고하지 않았습니다.",
+            "ko": "노출군 비교의 큰 차이는 선택 효과로 판단해 효과로 보고하지 않음",
             "en": "The big exposed-versus-unexposed gap was reported as selection, not as an effect."
           }
         },
         {
           "id": "channel-eligibility",
           "question": {
-            "ko": "채널별 효과를 서로 비교할 수 있을까?",
+            "ko": "채널별 효과의 상호 비교 가능 여부",
             "en": "Can channel effects be compared with each other?"
           },
           "options": [
@@ -4477,22 +4477,22 @@
             }
           ],
           "evidence": {
-            "ko": "앱 푸시는 앱 설치자, SMS는 마케팅 수신 동의자에게만 도달해, 채널 도달 자체가 참여도와 연관된 선택이었습니다.",
+            "ko": "앱 푸시는 앱 설치자, SMS는 마케팅 수신 동의자에게만 도달해, 채널 도달 자체가 참여도와 연관된 선택",
             "en": "App pushes reach only app installers and SMS only marketing opt-ins, so reaching someone through a channel is itself a selection tied to engagement."
           },
           "decision": {
-            "ko": "배정 목록 안의 비교만 유효하다고 문서화했습니다.",
+            "ko": "배정 목록 안의 비교만 유효하다고 문서화",
             "en": "Documented that only comparisons within the assignment lists are valid."
           },
           "consequence": {
-            "ko": "채널 순위를 매기는 잘못된 결론을 피했습니다.",
+            "ko": "채널 순위를 매기는 잘못된 결론 회피",
             "en": "Avoided a misleading ranking of channels."
           }
         },
         {
           "id": "automate-report",
           "question": {
-            "ko": "실험마다 반복되는 분석을 어떻게 할까?",
+            "ko": "실험마다 반복되는 분석의 처리 방식",
             "en": "What to do about analysis repeated for every experiment?"
           },
           "options": [
@@ -4506,30 +4506,30 @@
             }
           ],
           "evidence": {
-            "ko": "실험마다 같은 지표(이탈 확률, 위험 태그, 접속·리텐션, 매치 수)를 같은 방식으로 계산하고 있었습니다.",
+            "ko": "실험마다 같은 지표(이탈 확률, 위험 태그, 접속·리텐션, 매치 수)를 같은 방식으로 계산",
             "en": "Every experiment computed the same metrics (churn probability, risk tag, logins and retention, matches) the same way."
           },
           "decision": {
-            "ko": "ID 목록과 시작일을 받아 HTML 슬라이드를 만드는 도구를 기획하고 데모를 만들었습니다. 피처 윈도와 시작일 정렬을 도구 안에서 처리합니다.",
+            "ko": "ID 목록과 시작일을 받아 HTML 슬라이드를 만드는 도구를 기획하고 데모 제작. 피처 윈도와 시작일 정렬을 도구 안에서 처리",
             "en": "Specced and demoed a tool that takes an ID list and start date and produces HTML slides, handling feature-window and start-date alignment inside the tool."
           },
           "consequence": {
-            "ko": "데모까지 완료했고, 발표는 보류된 상태입니다.",
+            "ko": "데모까지 완료, 발표는 보류 상태",
             "en": "The demo is built; its presentation was deferred."
           }
         }
       ],
       "outcome": [
         {
-          "ko": "리텐션 보상: 비교 가능한 등급에서는 보상 간 차이를 검출하지 못했고, 보상 대 대조군 격차는 대부분 자기 선택으로 설명됨을 밝혔습니다. 이후 재분석이 시사한 한 보상의 우위는 무작위 실험으로 확인할 과제로 남겼습니다.",
+          "ko": "리텐션 보상: 비교 가능한 등급에서는 보상 간 차이를 검출하지 못했고, 보상 대 대조군 격차는 대부분 자기 선택으로 설명됨을 규명. 이후 재분석이 시사한 한 보상의 우위는 무작위 실험으로 확인할 과제로 남김",
           "en": "Retention rewards: no detectable difference between rewards in the comparable tiers, and the reward-versus-control gap shown to be mostly self-selection. A possible edge for one reward from a later re-run was left as something a randomized test would need to confirm."
         },
         {
-          "ko": "이전 캠페인 사전 분석에서, 노출군은 훨씬 좋아 보였지만 배정된 그룹 간에는 유의한 차이가 없었습니다.",
+          "ko": "이전 캠페인 사전 분석에서 노출군은 훨씬 좋아 보였지만 배정된 그룹 간에는 유의한 차이 없음",
           "en": "In a pre-analysis of an earlier campaign, exposed players looked far better, but the assigned groups showed no significant difference."
         },
         {
-          "ko": "본 실험: 채널별 선택 조건을 문서화하고, 분석팀 리뷰를 거쳐 최종 리포트를 파트너에게 발표했습니다.",
+          "ko": "본 실험: 채널별 선택 조건을 문서화하고, 분석팀 리뷰를 거쳐 최종 리포트를 파트너에게 발표",
           "en": "Full test: documented each channel's selection rule, and presented the final report to the partner after analytics review."
         },
         {
@@ -4539,15 +4539,15 @@
       ],
       "learnings": [
         {
-          "ko": "노출되었다는 것과 효과가 있다는 것은 다릅니다. 누가 노출되는지부터 봐야 합니다.",
+          "ko": "노출과 효과는 별개. 누가 노출되는지부터 확인 필요",
           "en": "Exposure isn't effect. Start by asking who got exposed."
         },
         {
-          "ko": "그룹이 참여 행동으로 정해지면 대조군은 대조군이 아닙니다. 배정은 자기 선택이 일어나기 전에 이뤄져야 합니다.",
+          "ko": "그룹이 참여 행동으로 정해지면 대조군은 대조군으로 기능하지 못함. 배정은 자기 선택이 일어나기 전에 이뤄져야 함",
           "en": "If groups are defined by what players did, the control isn't a control. Assignment has to happen before anyone self-selects."
         },
         {
-          "ko": "이탈 예측 모델은 실험 분석의 층화 도구로도 쓸 수 있습니다.",
+          "ko": "이탈 예측 모델은 실험 분석의 층화 도구로도 활용 가능",
           "en": "A churn model doubles as a stratification tool for experiment analysis."
         }
       ],
@@ -4585,7 +4585,7 @@
         "en": "Kept the GBM"
       },
       "question": {
-        "ko": "원천 이벤트 시퀀스를 직접 학습하면 사람이 만든 피처보다 나을까?",
+        "ko": "원천 이벤트 시퀀스 직접 학습이 사람이 만든 피처보다 나은지 여부",
         "en": "Would learning from raw event sequences beat hand-built features?"
       },
       "options": {
@@ -4593,15 +4593,15 @@
         "en": "GRU on engineered features, Transformer on raw logs, or the existing GBM"
       },
       "validation": {
-        "ko": "같은 문제에서 비교: GBM > GRU > Transformer.",
+        "ko": "같은 문제에서 비교: GBM > GRU > Transformer",
         "en": "Compared on the same problem: GBM > GRU > Transformer."
       },
       "decision": {
-        "ko": "GBM을 유지하고 딥러닝 트랙을 멈췄습니다.",
+        "ko": "GBM 유지, 딥러닝 트랙 중단",
         "en": "Kept the GBM and stopped the deep-learning track."
       },
       "consequence": {
-        "ko": "가능한 이유(피처 상한, 라벨 품질)와 함께 기록해 같은 GPU 실험을 반복하지 않게 했습니다.",
+        "ko": "가능한 이유(피처 상한, 라벨 품질)와 함께 기록해 같은 GPU 실험의 반복 방지",
         "en": "Written up with the likely reasons (feature ceiling, label quality), so the GPU experiment won't be repeated."
       }
     },
@@ -4613,7 +4613,7 @@
         "en": "Percentile + F-beta tiers"
       },
       "question": {
-        "ko": "모델을 바꾸자 고정 확률 구간이 인원을 제대로 나누지 못했습니다. 등급 기준을 어떻게 잡을까?",
+        "ko": "모델 변경 후 고정 확률 구간이 인원을 제대로 나누지 못하는 상황에서의 등급 기준",
         "en": "After a model swap, fixed probability bins stopped splitting the population sensibly. How should tiers be cut?"
       },
       "options": {
@@ -4621,7 +4621,7 @@
         "en": "Fixed bins, percentiles, or F-beta cut lines with per-region thresholds"
       },
       "validation": {
-        "ko": "확률 분포 이동과 지역별 기준 비율 차이를 확인했습니다.",
+        "ko": "확률 분포 이동과 지역별 기준 비율 차이 확인",
         "en": "Confirmed the shifted probability distribution and the different base rates by region."
       },
       "decision": {
@@ -4629,7 +4629,7 @@
         "en": "Percentile tiers, a recall-leaning F2 line and a precision-leaning F0.8 line, per-region thresholds."
       },
       "consequence": {
-        "ko": "모델이 바뀌어도 등급 크기가 안정적입니다.",
+        "ko": "모델이 바뀌어도 등급 크기 안정",
         "en": "Tier sizes stay stable across model swaps."
       }
     },
@@ -4641,7 +4641,7 @@
         "en": "Masked labels"
       },
       "question": {
-        "ko": "라벨 윈도가 다른 이탈과 구매를 한 모델로 학습할 수 있을까?",
+        "ko": "라벨 윈도가 다른 이탈과 구매의 단일 모델 학습 가능 여부",
         "en": "Can one model learn churn and purchase when their label windows differ?"
       },
       "options": {
@@ -4649,15 +4649,15 @@
         "en": "Drop recent rows, run two models, or give undefined labels zero loss weight"
       },
       "validation": {
-        "ko": "더미 피처로 구현을 검증했고, 성능 변화는 1~2포인트 이내였습니다.",
+        "ko": "더미 피처로 구현 검증, 성능 변화는 1~2포인트 이내",
         "en": "Validated the implementation on dummy features; performance moved by one to two points at most."
       },
       "decision": {
-        "ko": "masking 멀티라벨을 채택했습니다.",
+        "ko": "masking 멀티라벨 채택",
         "en": "Adopted masked multi-label."
       },
       "consequence": {
-        "ko": "추론 한 번으로 두 점수가 나옵니다.",
+        "ko": "추론 한 번으로 두 점수 산출",
         "en": "One inference call returns both scores."
       }
     },
@@ -4669,7 +4669,7 @@
         "en": "Measured pruning"
       },
       "question": {
-        "ko": "스트리밍에서 비싼 피처를 모두 재구현해야 할까?",
+        "ko": "스트리밍에서 비용이 큰 피처의 전면 재구현 여부",
         "en": "Must every stream-expensive feature be re-implemented?"
       },
       "options": {
@@ -4681,11 +4681,11 @@
         "en": "Dropping the heavy log group cost about 0.01 precision; window-function features, under 0.0001."
       },
       "decision": {
-        "ko": "두 그룹을 제거하고, 시계열 DB 근사는 한계를 문서화한 채 수용했습니다.",
+        "ko": "두 그룹을 제거하고, 시계열 DB 근사는 한계를 문서화한 채 수용",
         "en": "Dropped both groups, and accepted the time-series DB approximation with its limit documented."
       },
       "consequence": {
-        "ko": "스트리밍 파이프라인이 단순해졌습니다.",
+        "ko": "스트리밍 파이프라인 단순화",
         "en": "A simpler streaming pipeline."
       }
     },
@@ -4697,7 +4697,7 @@
         "en": "Parity to training rules"
       },
       "question": {
-        "ko": "같은 모델인데 실시간 등급이 배치와 다릅니다. 무엇을 기준으로 맞출까?",
+        "ko": "같은 모델에서 실시간 등급이 배치와 다를 때의 정합 기준",
         "en": "Same model, but real-time tiers differ from batch. Which side is the reference?"
       },
       "options": {
@@ -4705,15 +4705,15 @@
         "en": "The real-time service's logic, or the training-time preprocessing"
       },
       "validation": {
-        "ko": "같은 유저·같은 날짜 diff로 NULL 처리, quantile 변환, 등급 구간 로직의 차이를 찾았습니다.",
+        "ko": "같은 유저·같은 날짜 diff로 NULL 처리, quantile 변환, 등급 구간 로직의 차이 확인",
         "en": "A same-user, same-day diff found mismatches in NULL handling, the quantile transform and the tier-bucket logic."
       },
       "decision": {
-        "ko": "학습 시 규칙에 맞추고 동료 리뷰 후 지역 출시 전에 반영했습니다.",
+        "ko": "학습 시 규칙에 맞추고 동료 리뷰 후 지역 출시 전 반영",
         "en": "Aligned to the training-time rules and shipped after peer review, before the regional release."
       },
       "consequence": {
-        "ko": "diff 테스트가 모델 교체마다 도는 절차가 됐습니다.",
+        "ko": "diff 테스트를 모델 교체마다 실행하는 절차로 정착",
         "en": "The diff test now runs on every model change."
       }
     },
@@ -4725,7 +4725,7 @@
         "en": "Merged the data"
       },
       "question": {
-        "ko": "태스크별 LoRA 어댑터 세 개를 합치면 한 모델로 세 태스크를 처리할 수 있을까?",
+        "ko": "태스크별 LoRA 어댑터 세 개의 병합으로 한 모델이 세 태스크를 처리할 수 있는지 여부",
         "en": "Could merging three task-specific LoRA adapters give one model for all three tasks?"
       },
       "options": {
@@ -4733,15 +4733,15 @@
         "en": "Weighted adapter sum, one adapter on merged data, or classic ML deciding with the language model explaining"
       },
       "validation": {
-        "ko": "병합 모델이 다른 태스크의 답을 냈고, 작은 모델에서 어댑터가 기본 가중치 대비 커서 간섭한다는 원인을 분석했습니다.",
+        "ko": "병합 모델이 다른 태스크의 답을 출력. 작은 모델에서 어댑터가 기본 가중치 대비 커서 간섭한다는 원인 분석",
         "en": "The merged model answered with the wrong task; root cause: in a small model the adapters are large relative to the base and interfere."
       },
       "decision": {
-        "ko": "데이터를 합쳐 어댑터 하나로 학습했습니다.",
+        "ko": "데이터를 합쳐 어댑터 하나로 학습",
         "en": "Merged the data and trained one adapter."
       },
       "consequence": {
-        "ko": "멀티태스크가 동작했습니다.",
+        "ko": "멀티태스크 동작 확인",
         "en": "Multi-task worked."
       }
     },
@@ -4753,7 +4753,7 @@
         "en": "Personal objective"
       },
       "question": {
-        "ko": "모두에게 같은 '최적' 설정을 추천하면 될까?",
+        "ko": "모두에게 같은 '최적' 설정을 추천하는 방식의 타당성",
         "en": "Should everyone get the same 'best' configuration?"
       },
       "options": {
@@ -4761,15 +4761,15 @@
         "en": "Maximise expected score margin, or a per-player objective"
       },
       "validation": {
-        "ko": "모두가 같은 설정을 따르면 점수 차는 제로섬이라 이점이 상쇄됩니다. 유저마다 중시하는 슬롯이 크게 달랐습니다.",
+        "ko": "모두가 같은 설정을 따르면 점수 차는 제로섬이 되어 이점이 상쇄. 유저마다 중시하는 슬롯이 크게 상이",
         "en": "If everyone follows it, score margin is zero-sum and the advantage cancels. Players differed widely in which slots they cared about."
       },
       "decision": {
-        "ko": "유저별 슬롯 중요도와 설정 성과의 내적으로 순위를 매기고, 언어 모델은 근거를 설명합니다.",
+        "ko": "유저별 슬롯 중요도와 설정 성과의 내적으로 순위를 매기고, 언어 모델은 근거를 설명",
         "en": "Rank by the dot product of per-player slot importance and configuration performance; the language model explains the pick."
       },
       "consequence": {
-        "ko": "결정이 설명 가능해졌습니다.",
+        "ko": "설명 가능한 결정 구조 확보",
         "en": "The decision became explainable."
       }
     },
@@ -4781,7 +4781,7 @@
         "en": "On-demand batch"
       },
       "question": {
-        "ko": "GPU 작업을 상시 가동 공용 Kubernetes 클러스터로 옮길까?",
+        "ko": "GPU 작업의 상시 가동 공용 Kubernetes 클러스터 이전 여부",
         "en": "Should GPU jobs move to the always-on shared Kubernetes cluster?"
       },
       "options": {
@@ -4789,15 +4789,15 @@
         "en": "Shared EKS, or AWS Batch (ECS)"
       },
       "validation": {
-        "ko": "작업별 비용 모델: 작업은 짧은 배치인데 클러스터는 상시 가동이었습니다.",
+        "ko": "작업별 비용 모델: 작업은 짧은 배치인데 클러스터는 상시 가동",
         "en": "Per-job cost model: the jobs were short batches, the cluster was always on."
       },
       "decision": {
-        "ko": "0까지 줄어드는 AWS Batch로 옮겼습니다.",
+        "ko": "0까지 축소되는 AWS Batch로 이전",
         "en": "Moved to AWS Batch, which scales to zero."
       },
       "consequence": {
-        "ko": "해당 GPU 작업 비용이 몇 배 줄어든 것으로 모델링됐습니다 (관측값 아님).",
+        "ko": "해당 GPU 작업 비용이 몇 배 줄어드는 것으로 모델링 (관측값 아님)",
         "en": "Modelled: the cost of those GPU jobs came out several-fold lower (not an observed saving)."
       }
     },
@@ -4809,7 +4809,7 @@
         "en": "The rule, not the model"
       },
       "question": {
-        "ko": "복귀 유저의 매칭이 오래 걸립니다. 평점 모델을 재학습해야 할까?",
+        "ko": "복귀 유저 매칭 지연에 대한 평점 모델 재학습 필요 여부",
         "en": "Returning players wait too long for matches. Retrain the rating model?"
       },
       "options": {
@@ -4817,15 +4817,15 @@
         "en": "Retrain, or fix the interpolation rule outside the model"
       },
       "validation": {
-        "ko": "보간이 모든 과거 시즌의 최고치를 쓰고 있었고, 모델은 정상이었습니다.",
+        "ko": "보간이 모든 과거 시즌의 최고치를 사용 중이었고, 모델은 정상",
         "en": "The interpolation used the maximum over all past seasons; the model was fine."
       },
       "decision": {
-        "ko": "R&D 결과를 근거로 시간 감쇠 가중 평균과 범위 가드로 바꿨습니다.",
+        "ko": "R&D 결과를 근거로 시간 감쇠 가중 평균과 범위 가드로 전환",
         "en": "Replaced it with a time-decayed weighted average and a range guard, based on an R&D finding."
       },
       "consequence": {
-        "ko": "다음 배치부터 적용됐고, 신고된 사례에서 회복을 확인했습니다.",
+        "ko": "다음 배치부터 적용, 신고된 사례에서 회복 확인",
         "en": "Applied from the next batch; recovery observed on the reported case."
       }
     },
@@ -4837,7 +4837,7 @@
         "en": "Compare as assigned"
       },
       "question": {
-        "ko": "노출된 유저의 지표가 훨씬 좋아 보였습니다. 노출의 효과일까?",
+        "ko": "노출 유저의 우세한 지표가 노출 효과인지 여부",
         "en": "Exposed players looked far better. Was that the exposure's effect?"
       },
       "options": {
@@ -4845,22 +4845,22 @@
         "en": "Exposed versus unexposed, or assigned experiment versus control"
       },
       "validation": {
-        "ko": "배너는 세션 끝에 떠서 활발한 유저만 도달합니다. 배정 기준으로는 유의한 차이가 없었습니다.",
+        "ko": "배너는 세션 끝에 표시되어 활발한 유저만 도달. 배정 기준으로는 유의한 차이 없음",
         "en": "The banner shows at session end, so only active players reach it. By assignment, there was no significant difference."
       },
       "decision": {
-        "ko": "배정 기준 비교를 주 분석으로 삼고, 노출군 차이는 선택 효과로 보고했습니다.",
+        "ko": "배정 기준 비교를 주 분석으로 채택, 노출군 차이는 선택 효과로 보고",
         "en": "Made the assigned comparison primary, and reported the exposed gap as selection."
       },
       "consequence": {
-        "ko": "효과가 과대평가되지 않았습니다.",
+        "ko": "효과의 과대평가 방지",
         "en": "The effect wasn't overstated."
       }
     }
   ],
   "timeline": {
     "note": {
-      "ko": "2024-03 이후 기록된 업무 기준입니다. 2026년 4~5월은 기록이 없습니다.",
+      "ko": "2024-03 이후 기록된 업무를 기준으로 한다. 2026년 4~5월은 기록이 없다.",
       "en": "Based on work documented since 2024-03. There is no record for April–May 2026."
     },
     "periods": [
@@ -5392,7 +5392,7 @@
         "en": "Question answering over a large codebase"
       },
       "summary": {
-        "ko": "게임플레이 엔지니어의 '이 함수를 바꾸면 무엇이 영향받나' 같은 질문을 위한 도구입니다. 1세대는 Tree-sitter로 정의·호출·상속과 역방향 '사용처' 관계를 추출해, 질문 의도와 대상 심볼을 분류한 뒤 관련 파일로 프롬프트를 구성했습니다. 2세대 웹앱은 토큰 기준 중첩 청킹, BM25 검색, LLM 기반 문맥 압축, 해시 기반 증분 인덱싱, 디렉터리 서비스 인증을 갖췄고 게임플레이 엔지니어링 팀이 쓰고 있습니다.",
+        "ko": "게임플레이 엔지니어의 '이 함수를 바꾸면 무엇이 영향을 받는가' 같은 질문에 답하기 위한 도구다. 1세대는 Tree-sitter로 정의·호출·상속과 역방향 '사용처' 관계를 추출해, 질문 의도와 대상 심볼을 분류한 뒤 관련 파일로 프롬프트를 구성했다. 2세대 웹앱은 토큰 기준 중첩 청킹, BM25 검색, LLM 기반 문맥 압축, 해시 기반 증분 인덱싱, 디렉터리 서비스 인증을 갖췄고, 게임플레이 엔지니어링 팀이 사용 중이다.",
         "en": "A tool for gameplay engineers' questions like 'what breaks if I change this function?'. Generation one used Tree-sitter to extract definitions, calls, inheritance and reverse 'used-in' links, classified the question's intent and target symbol, and assembled a prompt from the related files. Generation two, a web app, adds overlapping token-based chunks, BM25 retrieval, LLM-based contextual compression, hash-based incremental re-indexing and directory-service login; a gameplay engineering team uses it."
       },
       "stack": [
@@ -5412,7 +5412,7 @@
         "en": "Matchmaking R&D"
       },
       "summary": {
-        "ko": "여러 장르의 평점·매칭 사례와 Elo, 참여도 최적화 매칭 논문을 조사하고, 플레이어 평점과 봇 난이도에 따른 승률 지도를 만들었습니다. 신규 유저 봇 매칭, 복귀 유저 평점 보정, 시즌 초기화 분석 문서를 써서 게임 디자인과 공유했고, 복귀 유저 결과는 곧바로 운영 장애 수정에 쓰였습니다.",
+        "ko": "여러 장르의 평점·매칭 사례와 Elo, 참여도 최적화 매칭 논문을 조사하고, 플레이어 평점과 봇 난이도에 따른 승률 지도를 만들었다. 신규 유저 봇 매칭, 복귀 유저 평점 보정, 시즌 초기화 분석 문서를 작성해 게임 디자인과 공유했고, 복귀 유저 결과는 곧바로 운영 장애 수정에 쓰였다.",
         "en": "Surveyed rating and matchmaking practice across genres plus the Elo and engagement-optimised matchmaking literature, and mapped win rate against bots by player rating and bot difficulty. Wrote analyses on bot matches for new players, returning-player rating calibration, and season resets, shared them with game design, and the returning-player finding went straight into a production incident fix."
       },
       "stack": [
@@ -5430,7 +5430,7 @@
         "en": "ML knowledge-management agent POC"
       },
       "summary": {
-        "ko": "에이전트가 자유롭게 행동하지 않고 코드로만 작업하도록, 필수 인자(사용자, 목적, 참조 등)가 모두 채워져야 실행되는 가드된 스크립트(쿼리·학습·리포트)와 팀 지식베이스를 설계했습니다.",
+        "ko": "에이전트가 자유롭게 행동하지 않고 코드로만 작업하도록, 필수 인자(사용자, 목적, 참조 등)가 모두 채워져야 실행되는 가드된 스크립트(쿼리·학습·리포트)와 팀 지식베이스를 설계했다.",
         "en": "Agents act only through code: guarded scripts for querying, training and report building that refuse to run unless every required argument (user, purpose, reference and so on) is filled, plus a team knowledge base."
       },
       "stack": [
@@ -5447,7 +5447,7 @@
         "en": "A client-log audit method"
       },
       "summary": {
-        "ko": "매치 기록 로그의 각 요소를 NULL 패턴으로 인코딩(모두 있으면 0, 모두 없으면 2^n − 1, 일부만 없으면 그 사이)해, 정상적인 NULL과 결함을 구분했습니다. 수치 결함은 없었고, 스탯 변화 없는 유닛 교체 때 스냅샷이 빠지는 로직 결함 하나를 찾아 수정을 요청했습니다.",
+        "ko": "매치 기록 로그의 각 요소를 NULL 패턴으로 인코딩(모두 있으면 0, 모두 없으면 2^n − 1, 일부만 없으면 그 사이)해, 정상적인 NULL과 결함을 구분했다. 수치 결함은 없었고, 스탯 변화 없는 유닛 교체 때 스냅샷이 빠지는 로직 결함 하나를 찾아 수정을 요청했다.",
         "en": "Encoded each element of the match-history log by its NULL pattern (0 if present, 2^n − 1 if absent, values in between if partly null) to separate legitimate NULLs from defects. Found no numeric defects and one logic defect, a missing snapshot on unit swaps without a stat change, and requested a fix."
       },
       "stack": [
