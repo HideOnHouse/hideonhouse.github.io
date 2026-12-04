@@ -1,7 +1,7 @@
 /**
- * Synthetic population + metrics for the threshold / class-weight explorer.
+ * Synthetic population helpers for the home hero pipeline.
  * ILLUSTRATIVE ONLY: seeded random data, not the production model or its metrics.
- * Pure functions, no DOM: imported by the browser and by tools/build.mjs (no-JS fallback).
+ * Pure functions, no DOM.
  */
 
 /** mulberry32: small, fast, deterministic PRNG */

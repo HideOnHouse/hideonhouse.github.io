@@ -10,7 +10,7 @@ python -m http.server 8791  # serve the folder, then:
 node tools/og.mjs           # assets/og.png
 node tools/icons.mjs        # favicon.ico, assets/apple-touch-icon.png
 node tools/links.mjs        # link check
-node tools/qa.mjs qa 0      # console / overflow / widget sweep
+node tools/qa.mjs qa 0      # console / 404 / overflow sweep
 ```
 
 The Chrome tools look for Chrome or Edge in the usual install folders; set `CHROME_PATH` to override.

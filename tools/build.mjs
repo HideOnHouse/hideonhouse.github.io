@@ -2,7 +2,7 @@
 // Output is plain HTML that reads fine without JS; JS only enhances it.
 // Pages: /, /work/<id>/ (x6), /404.html, /sitemap.xml, /robots.txt.  Usage: node tools/build.mjs
 // All internal links are root-absolute ("/…") so the 404 page works at any depth.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
@@ -36,7 +36,6 @@ function split(s) {
 }
 const splitL = (o) => { const k = split(o.ko), e = split(o.en); return [{ ko: k[0], en: e[0] }, k[1] || e[1] ? { ko: k[1], en: e[1] } : null] }
 const ymNum = (s) => { const m = String(s).match(/(\d{4})-(\d{2})/); return m ? +m[1] + (+m[2] - 1) / 12 : null }
-const widgetFile = (id, ext) => existsSync(join(ROOT, `assets/${ext}/widgets/${id}.${ext}`))
 
 const OWN = {
   me: { ko: '직접', en: 'Mine', long: { ko: '직접 구축', en: 'Built by me' } },
@@ -170,8 +169,7 @@ function ownCounts(cs) {
 const ownLegend = (cs, cls = '') => `<ul class="own-legend${cls}">${ownCounts(cs).map(({ k, n }) => `<li><i class="own-sw is-${k}" aria-hidden="true"></i>${L(OWN[k].long)} <span class="mono tnum">${n}</span></li>`).join('')}</ul>`
 
 /* =========================================================================
-   WIDGET SIGNATURES — a static, illustrative glyph of what each case's demo lets you play with
-   (keyed by widget id; a case without a demo is keyed by its case id and shows a plain flow glyph).
+   CASE GLYPHS — a static, illustrative sketch of each case's core idea, keyed by case id.
    Pure shapes (no data values); used on home work cards and as the case-hero figure.
    ========================================================================= */
 function signature(id, { big = false } = {}) {
@@ -180,13 +178,13 @@ function signature(id, { big = false } = {}) {
   const g = () => { let u = 0; for (let k = 0; k < 6; k++) u += r(); return u - 3 }
   const f = (n) => n.toFixed(1)
   let b = ''
-  if (id === 'imbalance-threshold-explorer') {
+  if (id === 'churn-purchase-prediction') {
     // two score densities (rare positives) and a threshold
     const dens = (mu, sd, amp) => { let d = ''; for (let i = 0; i <= 60; i++) { const x = i / 60; d += `${i ? 'L' : 'M'}${f(20 + x * 280)} ${f(122 - amp * Math.exp(-((x - mu) ** 2) / (2 * sd * sd)))}` } return d }
     b += `<path class="sg-cool-a" d="${dens(0.3, 0.12, 92)} L300 122 L20 122Z"/><path class="sg-acc-a" d="${dens(0.62, 0.13, 30)} L300 122 L20 122Z"/>`
     b += `<rect class="sg-wash" x="188" y="14" width="112" height="108"/><line class="sg-thr" x1="188" x2="188" y1="10" y2="126"/><line class="sg-ax" x1="20" x2="300" y1="122.5" y2="122.5"/>`
     b += `<line class="sg-f2" x1="160" x2="160" y1="26" y2="122"/><line class="sg-f08" x1="214" x2="214" y1="26" y2="122"/>`
-  } else if (id === 'parity-simulator') {
+  } else if (id === 'realtime-inference') {
     // the same users scored twice; a few land in a different tier
     const flips = new Set([3, 9, 14])
     for (let i = 0; i < 18; i++) {
@@ -194,19 +192,19 @@ function signature(id, { big = false } = {}) {
       b += `<line class="sg-ln${flips.has(i) ? ' is-acc' : ''}" x1="${f(x)}" x2="${f(x)}" y1="${f(a)}" y2="${f(a + 50 + d)}"/><circle class="sg-ink" cx="${f(x)}" cy="${f(a)}" r="3.6"/><circle class="${flips.has(i) ? 'sg-acc' : 'sg-ink-o'}" cx="${f(x)}" cy="${f(a + 50 + d)}" r="3.6"/>`
     }
     b += `<line class="sg-ax" x1="16" x2="304" y1="126.5" y2="126.5"/>`
-  } else if (id === 'adapter-vs-data-merge') {
+  } else if (id === 'small-llm-finetuning') {
     // three task clusters; merged adapters blur them, merged data keeps them apart
     const C = [[80, 60, 'sg-cool'], [160, 98, 'sg-ink'], [240, 58, 'sg-acc']]
     for (const [cx, cy, c] of C) for (let k = 0; k < 26; k++) b += `<circle class="${c}" cx="${f(cx + g() * 16)}" cy="${f(cy + g() * 12)}" r="2.6"/>`
     for (const [cx, cy] of C) b += `<ellipse class="sg-ring" cx="${cx}" cy="${cy}" rx="38" ry="28"/>`
-  } else if (id === 'always-on-vs-on-demand') {
+  } else if (id === 'platform-migration-cost') {
     // cost against busy hours: a flat always-on line and a rising on-demand line
     b += `<line class="sg-ax" x1="24" x2="300" y1="126.5" y2="126.5"/><line class="sg-ax" x1="24.5" x2="24.5" y1="14" y2="126"/>`
     b += `<line class="sg-flat" x1="24" x2="300" y1="58" y2="58"/><path class="sg-rise" d="M24 120 L300 22"/>`
     const bx = 24 + ((120 - 58) / 98) * 276
     b += `<rect class="sg-wash" x="24" y="14" width="${f(bx - 24)}" height="112"/><line class="sg-thr" x1="${f(bx)}" x2="${f(bx)}" y1="14" y2="126"/><circle class="sg-acc" cx="${f(bx)}" cy="58" r="5"/>`
   } else if (id === 'live-ml-reliability') {
-    // no demo: a static two-lane flow (one shared scheduler, two release paths, one gate each)
+    // a static two-lane flow (one shared scheduler, two release paths, one gate each)
     b += `<rect class="sg-box is-ink" x="18" y="58" width="36" height="34" rx="7"/>`
     b += `<path class="sg-arr" d="M56 75 C72 75 70 41 86 41"/><path class="sg-arr" d="M56 75 C72 75 70 109 86 109"/>`
     for (const [y, gate] of [[24, 2], [92, 1]]) {
@@ -216,7 +214,7 @@ function signature(id, { big = false } = {}) {
         if (i < 3) b += `<path class="sg-arr" d="M${x + 41} ${y + 17} h11 m-4 -4 l4 4 -4 4"/>`
       }
     }
-  } else if (id === 'assigned-vs-exposed') {
+  } else if (id === 'experiment-analysis') {
     // three estimates with intervals; the naive one sits far from zero
     b += `<line class="sg-zero" x1="110" x2="110" y1="16" y2="134"/>`
     ;[[44, 214, 268, 'is-acc'], [84, 84, 136, ''], [124, 60, 160, 'is-dim']].forEach(([y, a, z, c]) => {
@@ -260,8 +258,7 @@ function home() {
       <li class="wc" data-reveal style="--stagger:${i % 2}">
         <a href="/work/${c.id}/">
           <p class="label wc-k"><span class="n">${n2(i + 1)}</span> <span class="tnum mono">${period(c.period)}</span></p>
-          <div class="wc-fig">${signature(c.widget ? c.widget.id : c.id)}${c.widget ? `<span class="wc-demo chip is-accent"><span class="dot"></span>${L({ ko: '인터랙티브 데모', en: 'Interactive demo' })}</span>` : ''}</div>
-          ${c.widget ? `<p class="wc-try">${L(c.widget.title)}</p>` : ''}
+          <div class="wc-fig">${signature(c.id)}</div>
           <h3 class="wc-t">${L(t)}</h3>
           ${sub ? `<p class="wc-sub">${L(sub)}</p>` : ''}
           ${B('p', c.hook, ' class="wc-h"')}
@@ -357,8 +354,8 @@ function home() {
   /* -- about this site */
   const colophon = [
     { ko: '프레임워크와 런타임 의존성 없이, 정적 HTML과 바닐라 ES 모듈로 만들었습니다. 빌드 스크립트 하나가 콘텐츠 JSON에서 모든 페이지를 생성합니다.', en: 'Static HTML and vanilla ES modules, no framework and no runtime dependencies. One build script generates every page from a content JSON file.' },
-    { ko: '모든 차트와 데모는 고정 시드로 브라우저에서 만든 합성 데이터입니다. 실제 지표는 쓰지 않았습니다.', en: 'Every chart and demo runs on synthetic data generated in the browser from a fixed seed. No real metrics are used.' },
-    { ko: 'JavaScript 없이도 모든 내용을 읽을 수 있습니다. 데모는 요약 문장으로, 도식은 연결 목록으로 대체됩니다.', en: 'Everything reads without JavaScript: demos fall back to a summary sentence, diagrams to a list of connections.' },
+    { ko: '모든 차트는 고정 시드로 브라우저에서 만든 합성 데이터입니다. 실제 지표는 쓰지 않았습니다.', en: 'Every chart runs on synthetic data generated in the browser from a fixed seed. No real metrics are used.' },
+    { ko: 'JavaScript 없이도 모든 내용을 읽을 수 있습니다. 도식은 연결 목록으로 대체됩니다.', en: 'Everything reads without JavaScript: diagrams fall back to a list of connections.' },
     { ko: '동작 줄이기 설정을 따르고, 키보드로 모든 컨트롤을 조작할 수 있으며, 라이트·다크와 한국어·영어를 지원합니다.', en: 'It honours reduced-motion settings, every control works from the keyboard, and it has light and dark themes in Korean and English.' },
   ]
 
@@ -373,7 +370,7 @@ ${nav('')}
     <div class="wrap hero-head">
       <p class="label hero-eyebrow"><span class="pulse" aria-hidden="true"></span><span>${L(P.role)} · ${esc(P.company)} · ${L(P.location)}</span><span class="hero-rec"><span>${L(P.record.label)}</span> <b class="tnum mono">${esc(P.record.value)}</b></span></p>
       <h1 class="hero-title">${headline}</h1>
-      <div class="hero-cta"><a class="btn is-primary" href="#work">${L({ ko: '사례 6개와 데모 보기', en: 'See the six cases and demos' })} <span aria-hidden="true">↓</span></a><a class="btn is-ghost" href="${P.links.github}" rel="me">${icons.gh}GitHub <span class="ext" aria-hidden="true">${icons.ext}</span></a></div>
+      <div class="hero-cta"><a class="btn is-primary" href="#work">${L({ ko: '사례 보기', en: 'See the work' })} <span aria-hidden="true">↓</span></a><a class="btn is-ghost" href="${P.links.github}" rel="me">${icons.gh}GitHub <span class="ext" aria-hidden="true">${icons.ext}</span></a></div>
     </div>
     <figure class="pipe" id="pipe" aria-labelledby="pipe-cap">
       <div class="wrap pipe-plot-wrap" aria-hidden="true"><div class="pipe-plot"></div></div>
@@ -398,7 +395,7 @@ ${nav('')}
 
   <section class="section work" id="work">
     <div class="wrap">
-      <div class="sec-head">${idx('01', '작업', 'Work')}<h2>${L(CASES.every((c) => c.widget) ? { ko: '여섯 개의 사례, 각각 직접 조작해 볼 수 있는 데모 포함', en: 'Six cases, each with a demo you can operate' } : { ko: '여섯 개의 사례, 그중 다섯 개는 직접 조작해 볼 수 있는 데모 포함', en: 'Six cases, five with a demo you can operate' })}</h2></div>
+      <div class="sec-head">${idx('01', '작업', 'Work')}<h2>${L({ ko: '여섯 개의 사례', en: 'Six case studies' })}</h2></div>
       <ol class="wcs">${cards}</ol>
     </div>
   </section>
@@ -564,8 +561,6 @@ function decBlock(cs) {
 function casePage(cs, i) {
   const path = `/work/${cs.id}/`
   const [t, sub] = splitL(cs.title)
-  const w = cs.widget
-  const hasJS = !!w && widgetFile(w.id, 'js'), hasCSS = !!w && widgetFile(w.id, 'css')
   const meCount = cs.architecture.nodes.filter((n) => n.owner === 'me').length
   const facts = [
     [{ ko: '직접 만든 구성 요소', en: 'Components I built' }, `${meCount}<small>/${cs.architecture.nodes.length}</small>`],
@@ -577,7 +572,7 @@ function casePage(cs, i) {
   const title = { ko: `${t.ko} — ${NAME}`, en: `${t.en} — ${NAME}` }
   let sn = 0
   const S = (ko, en) => idx(n2(++sn), ko, en)
-  return `${head({ title, desc: cs.hook, path, type: 'article', css: ['/assets/css/case.css', ...(hasCSS ? [`/assets/css/widgets/${w.id}.css`] : [])] })}
+  return `${head({ title, desc: cs.hook, path, type: 'article', css: ['/assets/css/case.css'] })}
 <body class="case">
 <span hidden data-title-ko="${esc(title.ko)}" data-title-en="${esc(title.en)}"></span>
 ${nav('work')}
@@ -591,12 +586,9 @@ ${nav('work')}
           <h1 class="case-title">${L(t)}</h1>
           ${sub ? `<p class="case-sub">${L(sub)}</p>` : ''}
           ${B('p', cs.hook, ' class="case-hook"')}
-          ${w ? `<a class="btn is-primary ch-try" href="#explore">${L({ ko: '직접 해보기', en: 'Try the demo' })} <span aria-hidden="true">↓</span> <span class="ch-try-s">${L({ ko: '30초', en: '30 sec' })}</span></a>` : ''}
         </div>
         <figure class="ch-fig">
-          ${w ? `<a href="#explore" class="ch-sig" ${lab('데모로 이동', 'Jump to the demo')}>${signature(w.id, { big: true })}</a>
-          <figcaption>${L(w.title)}</figcaption>` : `<div class="ch-sig is-static">${signature(cs.id, { big: true })}</div>
-          <figcaption>${L({ ko: '구성 개요', en: 'System at a glance' })}</figcaption>`}
+          <div class="ch-sig is-static">${signature(cs.id, { big: true })}</div>
         </figure>
       </div>
       <dl class="facts">${facts.map(([k, v], j) => `<div data-reveal style="--stagger:${j}"><dt class="label">${L(k)}</dt><dd class="mono tnum">${v}</dd></div>`).join('')}</dl>
@@ -614,16 +606,6 @@ ${nav('work')}
     </div>
   </section>
 
-${w ? `  <section class="section" id="explore">
-    <div class="wrap">
-      <div class="sec-head">${S('직접 해보기', 'Try it')}<h2>${L(w.title)}</h2>${B('p', w.decision, ' class="sec-lede"')}</div>
-      <div class="widget card" data-widget="${w.id}"${hasJS ? ` data-module="/assets/js/widgets/${w.id}.js"` : ''}>
-        <div class="widget-fallback">${B('p', w.fallback)}</div>
-      </div>
-      <p class="widget-cap"><span class="chip is-quiet">${L({ ko: '예시 · 합성 데이터', en: 'Illustrative · synthetic data' })}</span> ${L(w.caption)} ${L(w.data_generator.description)}</p>
-    </div>
-  </section>
-` : ''}
   <section class="section" id="ownership">
     <div class="wrap">
       <div class="sec-head">${S('담당', 'Ownership')}<h2>${L({ ko: '직접 한 일과 함께 한 일', en: 'What I did, and what I did with others' })}</h2></div>
@@ -769,5 +751,4 @@ ${['/', ...CASES.map((c) => `/work/${c.id}/`)].map((p) => `  <url><loc>${SITE}${
 </urlset>
 `)
 writeFileSync(join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: ${SITE}/sitemap.xml\n`)
-const ws = CASES.map((c) => c.widget ? `${c.widget.id}:${widgetFile(c.widget.id, 'js') ? 'js' : '-'}${widgetFile(c.widget.id, 'css') ? '+css' : ''}` : `${c.id}:none`)
-console.log(`built index, ${CASES.length} cases, 404, sitemap, robots, og source\nwidgets: ${ws.join('  ')}`)
+console.log(`built index, ${CASES.length} cases, 404, sitemap, robots, og source`)

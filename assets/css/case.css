@@ -169,30 +169,6 @@ html:not(.js) .tl-now { display: none; }
   .tl-why { flex-direction: column; gap: 2px; }
 }
 /* ==========================================================================
-   WIDGET HOST + shared chart marks
-   ========================================================================== */
-:where(.widget) { padding: 0; }
-.widget-fallback { padding: clamp(20px, 3vw, 40px); max-width: 52em; font-size: var(--fs-lead); line-height: 1.7; color: var(--ink-2); }
-.widget-fallback::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); margin-bottom: var(--s-4); }
-.widget.is-mounted .widget-fallback { display: none; }
-.widget-cap { margin-top: var(--s-4); font-size: var(--fs-xs); color: var(--ink-3); max-width: 90ch; line-height: 1.75; }
-.widget-cap .chip { margin-right: 6px; height: 22px; }
-.xi-mark { width: 3px; align-self: stretch; border-radius: 2px; background: var(--accent); flex: none; }
-.xc-t { font-size: var(--fs-sm); font-weight: 650; }
-.xc-s { font-size: 11.5px; color: var(--ink-3); }
-/* chart marks */
-.x-svg text { font-family: var(--font-mono); }
-.x-flag { fill: var(--accent-wash); }
-.x-hit { fill: transparent; }
-.x-axis { stroke: var(--line-2); }
-.x-tick { font-size: 10px; fill: var(--ink-3); }
-.x-lab { font-family: var(--font-sans) !important; font-size: 10.5px; fill: var(--ink-3); }
-.x-thr { stroke: var(--ink); stroke-width: 1.5; }
-.x-thr-t { font-size: 11px; font-weight: 600; fill: var(--ink); }
-.x-axis-t { font-family: var(--font-sans) !important; font-size: 10.5px; fill: var(--ink-3); }
-.x-tier.is-hot rect:not(.x-hit) { filter: brightness(1.06); }
-
-/* ==========================================================================
    DECISION LOG
    ========================================================================== */
 .dec-bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-bottom: var(--s-5); }
@@ -254,7 +230,6 @@ html:not(.js) .tl-now { display: none; }
 .ch-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col-gap); align-items: end; }
 .ch-text { grid-column: 1 / span 7; }
 .ch-fig { grid-column: 9 / span 4; display: grid; gap: 12px; padding-bottom: 6px; }
-.ch-fig figcaption { font-size: 10.5px; color: var(--ink-3); }
 @media (max-width: 960px) {
   .ch-text, .ch-fig { grid-column: 1 / -1; }
   .ch-fig { margin-top: var(--s-7); max-width: 520px; }
@@ -292,13 +267,7 @@ html:not(.js) .tl-now { display: none; }
    ========================================================================== */
 .case-hero { padding-bottom: clamp(32px, 4vw, 56px); }
 .back { font-size: var(--fs-sm); font-weight: 600; }
-.ch-try { margin-top: var(--s-6); min-height: 46px; padding: 0 20px; }
-.ch-try-s { font-family: var(--font-mono); font-size: var(--fs-micro); opacity: 0.7; font-weight: 500; }
-.ch-sig { display: block; padding: 20px 18px 14px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-1); transition: box-shadow var(--d-2), transform var(--d-3) var(--ease-out); }
-.ch-sig:hover { box-shadow: 0 0 0 1px var(--accent), var(--shadow-2); transform: translateY(-2px); }
-.ch-sig.is-static:hover { box-shadow: 0 0 0 1px var(--line), var(--shadow-1); transform: none; }
-.ch-fig figcaption { font-size: var(--fs-xs); color: var(--ink-3); font-weight: 600; }
-.ch-fig figcaption::before { content: "↳ "; color: var(--accent-ink); }
+.ch-sig { display: block; padding: 20px 18px 14px; border-radius: var(--r-lg); background: var(--surface); box-shadow: 0 0 0 1px var(--line), var(--shadow-1); }
 
 /* Facts: numbers at readout size */
 .facts { margin-top: clamp(32px, 4vw, 56px); }

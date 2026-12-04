@@ -299,13 +299,9 @@ html:not(.js) .pf-cap { display: block; }
 .hero-cta .btn { min-height: 44px; padding: 0 20px; }
 .hero-cta .ext svg { width: 11px; height: 11px; opacity: 0.6; }
 
-/* Work cards: the demo's signature, not a shrunken diagram */
+/* Work cards: a static case glyph, not a shrunken diagram */
 .wc-fig { position: relative; height: auto; display: block; padding: 22px 22px 16px; margin: 2px 0 6px; }
 .wc-fig .sg { max-height: 150px; }
-.wc-demo { position: absolute; left: 12px; top: 12px; height: 24px; font-size: 11px; background: var(--surface); }
-.wc-demo .dot { width: 6px; height: 6px; }
-.wc-try { font-size: var(--fs-sm); color: var(--accent-ink); font-weight: 600; line-height: 1.5; }
-.wc-try::before { content: "↳ "; }
 .js .wc .sg > * { opacity: 0; transition: opacity var(--d-4) var(--ease-out) 150ms; }
 .js .wc.is-in .sg > * { opacity: 1; }
 .wc a:hover .wc-fig { background: color-mix(in srgb, var(--accent) 5%, var(--bg)); }

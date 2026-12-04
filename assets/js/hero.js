@@ -88,7 +88,7 @@ function init(fig) {
   document.documentElement.addEventListener('themechange', () => requestAnimationFrame(readColors))
 
   // ---- Synthetic players ----------------------------------------------------------
-  // Same generator family as the case-study explorer: log-odds per class, class weight 5.
+  // Log-odds per class, class weight 5.
   function makePlayer(id) {
     const churn = R() < 0.11
     const z = churn ? -1.0 + 1.05 * gauss(R) : -3.1 + 1.05 * gauss(R)

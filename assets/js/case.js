@@ -1,8 +1,7 @@
-// Case page: architecture diagram, iteration scroll-spy, decision deep links, widget loader.
+// Case page: architecture diagram, iteration scroll-spy, decision deep links.
 // Everything here enhances markup that is fully readable without JS.
 import './site.js'
 import './diagram.js'
-import { lang } from './site.js'
 
 /* ---- Iterations: the sticky ruler follows the entry you are reading -------- */
 const tl = document.querySelector('[data-tl]')
@@ -54,33 +53,3 @@ function openFromHash() {
 addEventListener('hashchange', openFromHash)
 openFromHash()
 
-/* ---- Widgets: mount(root, {lang}) if the module exists, keep the fallback otherwise -- */
-document.querySelectorAll('.widget[data-module]').forEach(async (host) => {
-  const fallback = host.innerHTML
-  let inst = null
-  const io = new IntersectionObserver(async (es) => {
-    if (!es.some((e) => e.isIntersecting)) return
-    io.disconnect()
-    try {
-      const mod = await import(host.dataset.module)
-      host.innerHTML = ''
-      inst = (await mod.mount(host, { lang: lang() })) || null
-      host.classList.add('is-mounted')
-    } catch (err) {
-      host.innerHTML = fallback
-      host.classList.add('is-failed')
-      console.warn(`widget ${host.dataset.widget} failed to mount`, err)
-      return
-    }
-    document.documentElement.addEventListener('langchange', async () => {
-      if (inst && typeof inst.setLang === 'function') { inst.setLang(lang()); return }
-      try {
-        inst?.destroy?.()
-        const mod = await import(host.dataset.module)
-        host.innerHTML = ''
-        inst = (await mod.mount(host, { lang: lang() })) || null
-      } catch { host.innerHTML = fallback }
-    })
-  }, { rootMargin: '400px 0px' })
-  io.observe(host)
-})

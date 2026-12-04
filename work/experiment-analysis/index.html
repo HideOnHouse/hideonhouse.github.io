@@ -36,7 +36,6 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/case.css">
-<link rel="stylesheet" href="/assets/css/widgets/assigned-vs-exposed.css">
 </head>
 <body class="case">
 <span hidden data-title-ko="A/B 결과 검증 — HideOnHouse" data-title-en="Reading A/B results — HideOnHouse"></span>
@@ -66,11 +65,9 @@
           <h1 class="case-title"><span lang="ko">A/B 결과 검증</span><span lang="en">Reading A/B results</span></h1>
           <p class="case-sub"><span lang="ko">효과와 선택 편향 구분하기</span><span lang="en">separating effect from selection</span></p>
           <p lang="ko" class="case-hook">숫자가 좋아 보일 때 누가 어느 그룹에 들어갔는지부터 확인했고, 근거가 버티는 만큼만 결론을 냈습니다.</p><p lang="en" class="case-hook">When the numbers looked great, I first checked who ended up in which group, and concluded only as far as the evidence held.</p>
-          <a class="btn is-primary ch-try" href="#explore"><span lang="ko">직접 해보기</span><span lang="en">Try the demo</span> <span aria-hidden="true">↓</span> <span class="ch-try-s"><span lang="ko">30초</span><span lang="en">30 sec</span></span></a>
         </div>
         <figure class="ch-fig">
-          <a href="#explore" class="ch-sig" data-label-ko="데모로 이동" data-label-en="Jump to the demo" aria-label="데모로 이동"><svg class="sg is-big" viewBox="0 0 320 150" aria-hidden="true"><line class="sg-zero" x1="110" x2="110" y1="16" y2="134"/><line class="sg-ci is-acc" x1="214" x2="268" y1="44" y2="44"/><line class="sg-ci is-acc" x1="214" x2="214" y1="38" y2="50"/><line class="sg-ci is-acc" x1="268" x2="268" y1="38" y2="50"/><circle class="sg-pt is-acc" cx="241" cy="44" r="5"/><line class="sg-ci " x1="84" x2="136" y1="84" y2="84"/><line class="sg-ci " x1="84" x2="84" y1="78" y2="90"/><line class="sg-ci " x1="136" x2="136" y1="78" y2="90"/><circle class="sg-pt " cx="110" cy="84" r="5"/><line class="sg-ci is-dim" x1="60" x2="160" y1="124" y2="124"/><line class="sg-ci is-dim" x1="60" x2="60" y1="118" y2="130"/><line class="sg-ci is-dim" x1="160" x2="160" y1="118" y2="130"/><circle class="sg-pt is-dim" cx="110" cy="124" r="5"/></svg></a>
-          <figcaption><span lang="ko">배정군 vs 노출군 추정기</span><span lang="en">Assigned versus exposed estimator</span></figcaption>
+          <div class="ch-sig is-static"><svg class="sg is-big" viewBox="0 0 320 150" aria-hidden="true"><line class="sg-zero" x1="110" x2="110" y1="16" y2="134"/><line class="sg-ci is-acc" x1="214" x2="268" y1="44" y2="44"/><line class="sg-ci is-acc" x1="214" x2="214" y1="38" y2="50"/><line class="sg-ci is-acc" x1="268" x2="268" y1="38" y2="50"/><circle class="sg-pt is-acc" cx="241" cy="44" r="5"/><line class="sg-ci " x1="84" x2="136" y1="84" y2="84"/><line class="sg-ci " x1="84" x2="84" y1="78" y2="90"/><line class="sg-ci " x1="136" x2="136" y1="78" y2="90"/><circle class="sg-pt " cx="110" cy="84" r="5"/><line class="sg-ci is-dim" x1="60" x2="160" y1="124" y2="124"/><line class="sg-ci is-dim" x1="60" x2="60" y1="118" y2="130"/><line class="sg-ci is-dim" x1="160" x2="160" y1="118" y2="130"/><circle class="sg-pt is-dim" cx="110" cy="124" r="5"/></svg></div>
         </figure>
       </div>
       <dl class="facts"><div data-reveal style="--stagger:0"><dt class="label"><span lang="ko">직접 만든 구성 요소</span><span lang="en">Components I built</span></dt><dd class="mono tnum">7<small>/11</small></dd></div><div data-reveal style="--stagger:1"><dt class="label"><span lang="ko">함께 만든 부분</span><span lang="en">Built with others</span></dt><dd class="mono tnum">2</dd></div><div data-reveal style="--stagger:2"><dt class="label"><span lang="ko">반복</span><span lang="en">Iterations</span></dt><dd class="mono tnum">6</dd></div><div data-reveal style="--stagger:3"><dt class="label"><span lang="ko">기록한 결정</span><span lang="en">Decisions logged</span></dt><dd class="mono tnum">5</dd></div></dl>
@@ -88,19 +85,9 @@
     </div>
   </section>
 
-  <section class="section" id="explore">
-    <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">02</span> <span lang="ko">직접 해보기</span><span lang="en">Try it</span></p><h2><span lang="ko">배정군 vs 노출군 추정기</span><span lang="en">Assigned versus exposed estimator</span></h2><p lang="ko" class="sec-lede">노출군 비교가 아니라 배정된 그룹 비교(ITT)를 주 분석으로 삼은 이유</p><p lang="en" class="sec-lede">Why the assigned-group comparison (ITT), not the exposed-versus-unexposed one, was the primary analysis</p></div>
-      <div class="widget card" data-widget="assigned-vs-exposed" data-module="/assets/js/widgets/assigned-vs-exposed.js">
-        <div class="widget-fallback"><p lang="ko">배너나 보상에 '노출된' 사람은 애초에 더 활발한 사람입니다. 그래서 처치 효과가 0이어도 노출군이 훨씬 좋아 보입니다. 처치를 배정받은 그룹 전체와 대조군 전체를 비교해야 선택의 영향을 피할 수 있고, 실제 분석에서는 이 비교에서 유의한 차이가 없었습니다.</p><p lang="en">People who get 'exposed' to a banner or reward are more active to begin with, so the exposed group looks far better even when the treatment does nothing. Comparing the whole assigned group with the whole control group avoids that selection, and in the real analysis that comparison showed no significant difference.</p></div>
-      </div>
-      <p class="widget-cap"><span class="chip is-quiet"><span lang="ko">예시 · 합성 데이터</span><span lang="en">Illustrative · synthetic data</span></span> <span lang="ko">설명용 예시입니다. 합성 데이터이며 실제 실험 결과가 아닙니다.</span><span lang="en">Illustrative only. Synthetic data, not real experiment results.</span> <span lang="ko">고정 시드(2026)로 합성 플레이어 20,000명을 만들고 50:50으로 배정합니다. 잠재 참여도 e ~ N(0,1). 노출 확률 = 노출 비율 × 시그모이드(선택 강도 × e), 리텐션 확률 = 시그모이드(-0.3 + 0.9 × e) + 노출 시 실제 효과. 모든 계수와 기본값은 임의로 정했으며 실제 실험의 그룹 크기, 비율, 효과와 무관합니다.</span><span lang="en">20,000 synthetic players from a fixed seed (2026), assigned 50:50. Latent engagement e ~ N(0,1). Exposure probability = exposure rate × sigmoid(selection strength × e); retention probability = sigmoid(-0.3 + 0.9 × e) plus the true effect if exposed. All coefficients and defaults are arbitrary and unrelated to the real experiments' group sizes, rates or effects.</span></p>
-    </div>
-  </section>
-
   <section class="section" id="ownership">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">03</span> <span lang="ko">담당</span><span lang="en">Ownership</span></p><h2><span lang="ko">직접 한 일과 함께 한 일</span><span lang="en">What I did, and what I did with others</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">02</span> <span lang="ko">담당</span><span lang="en">Ownership</span></p><h2><span lang="ko">직접 한 일과 함께 한 일</span><span lang="en">What I did, and what I did with others</span></h2></div>
       <div class="own-grid">
         <div class="own-col is-me" data-reveal><p class="own-h"><i class="own-sw is-me" aria-hidden="true"></i><span lang="ko">직접</span><span lang="en">Mine</span> <span class="mono tnum">5</span></p><ul><li><span lang="ko">대상 선정용 위험 등급 제공과 샘플 디버깅·재전달</span><span lang="en">Risk tiers for targeting, and debugging and re-delivering the sample</span></li><li><span lang="ko">두 실험의 분석 설계와 분석: 층화, 검정, 위험 등급 이동 분석</span><span lang="en">Analysis design and analysis for both experiments: stratification, tests, tier-transition analysis</span></li><li><span lang="ko">이벤트 참여 예측 모델 (이탈 피처 재사용)</span><span lang="en">An event-participation model reusing the churn features</span></li><li><span lang="ko">인터랙티브 HTML 리포트와 파트너 발표</span><span lang="en">Interactive HTML reports and the partner presentations</span></li><li><span lang="ko">자동 A/B 리포트 도구 기획과 데모</span><span lang="en">Spec and demo of the automated A/B report tool</span></li></ul></div>
         <div class="own-col is-with" data-reveal style="--stagger:1"><p class="own-h"><i class="own-sw is-shared" aria-hidden="true"></i><span lang="ko">함께</span><span lang="en">With others</span> <span class="mono tnum">2</span></p><ul><li><span lang="ko">운영 파트너: 실험 설계, 그룹 분할, 노출 일자가 담긴 ID 목록</span><span lang="en">Operating partner: experiment design, group split, ID lists with exposure dates</span></li><li><span lang="ko">분석팀: 방법론 리뷰와 피드백</span><span lang="en">Analytics team: method review and feedback</span></li></ul></div>
@@ -111,7 +98,7 @@
 
   <section class="section" id="architecture">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">04</span> <span lang="ko">아키텍처</span><span lang="en">Architecture</span></p><h2><span lang="ko">분석 흐름. 그룹 배정은 파트너가, 위험 등급과 분석은 제가 맡았습니다.</span><span lang="en">The analysis flow. The partner owns assignment; I own the risk tiers and the analysis.</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">03</span> <span lang="ko">아키텍처</span><span lang="en">Architecture</span></p><h2><span lang="ko">분석 흐름. 그룹 배정은 파트너가, 위험 등급과 분석은 제가 맡았습니다.</span><span lang="en">The analysis flow. The partner owns assignment; I own the risk tiers and the analysis.</span></h2></div>
       
   <div class="arch" data-arch style="--lanes:3">
     <ul class="own-legend arch-legend"><li><i class="own-sw is-me" aria-hidden="true"></i><span lang="ko">직접 구축</span><span lang="en">Built by me</span> <span class="mono tnum">7</span></li><li><i class="own-sw is-shared" aria-hidden="true"></i><span lang="ko">다른 팀과 공동</span><span lang="en">Built with another team</span> <span class="mono tnum">1</span></li><li><i class="own-sw is-other" aria-hidden="true"></i><span lang="ko">다른 팀 소유</span><span lang="en">Owned by another team</span> <span class="mono tnum">3</span></li></ul>
@@ -187,7 +174,7 @@
 
   <section class="section" id="iterations">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">05</span> <span lang="ko">반복</span><span lang="en">Iterations</span></p><h2><span lang="ko">무엇이 바뀌었고, 왜 바꿨나</span><span lang="en">What changed, and why</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">04</span> <span lang="ko">반복</span><span lang="en">Iterations</span></p><h2><span lang="ko">무엇이 바뀌었고, 왜 바꿨나</span><span lang="en">What changed, and why</span></h2></div>
       <div class="tl" data-tl>
     <div class="tl-ruler">
       <div class="tl-track">
@@ -265,7 +252,7 @@
 
   <section class="section" id="decisions">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">06</span> <span lang="ko">결정 로그</span><span lang="en">Decision log</span></p><h2><span lang="ko">무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나</span><span lang="en">What was asked, what settled it, what was chosen</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">05</span> <span lang="ko">결정 로그</span><span lang="en">Decision log</span></p><h2><span lang="ko">무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나</span><span lang="en">What was asked, what settled it, what was chosen</span></h2></div>
       <div class="declog" data-declog>
         <div class="dec-bar js-only"><span class="dec-count"><span lang="ko">결정 5개</span><span lang="en">5 decisions</span></span><button class="btn is-small is-ghost" type="button" data-expand aria-pressed="false"><span lang="ko">모두 펼치기</span><span lang="en">Expand all</span></button></div>
         <div class="dec-list">
@@ -335,7 +322,7 @@
 
   <section class="section" id="outcome">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">07</span> <span lang="ko">결과</span><span lang="en">Outcome</span></p><h2><span lang="ko">결과와 배운 점</span><span lang="en">Outcome and what I learned</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">06</span> <span lang="ko">결과</span><span lang="en">Outcome</span></p><h2><span lang="ko">결과와 배운 점</span><span lang="en">Outcome and what I learned</span></h2></div>
       <div class="out-grid">
         <ol class="outcomes"><li data-reveal style="--stagger:0"><span class="mono">01</span><span lang="ko">리텐션 보상: 비교 가능한 등급에서는 보상 간 차이를 검출하지 못했고, 보상 대 대조군 격차는 대부분 자기 선택으로 설명됨을 밝혔습니다. 이후 재분석이 시사한 한 보상의 우위는 무작위 실험으로 확인할 과제로 남겼습니다.</span><span lang="en">Retention rewards: no detectable difference between rewards in the comparable tiers, and the reward-versus-control gap shown to be mostly self-selection. A possible edge for one reward from a later re-run was left as something a randomized test would need to confirm.</span></li><li data-reveal style="--stagger:1"><span class="mono">02</span><span lang="ko">이전 캠페인 사전 분석에서, 노출군은 훨씬 좋아 보였지만 배정된 그룹 간에는 유의한 차이가 없었습니다.</span><span lang="en">In a pre-analysis of an earlier campaign, exposed players looked far better, but the assigned groups showed no significant difference.</span></li><li data-reveal style="--stagger:2"><span class="mono">03</span><span lang="ko">본 실험: 채널별 선택 조건을 문서화하고, 분석팀 리뷰를 거쳐 최종 리포트를 파트너에게 발표했습니다.</span><span lang="en">Full test: documented each channel's selection rule, and presented the final report to the partner after analytics review.</span></li><li data-reveal style="--stagger:3"><span class="mono">04</span><span lang="ko">자동 A/B 리포트 도구 기획과 데모.</span><span lang="en">A spec and working demo of the automated A/B report tool.</span></li></ol>
         <div class="learn"><blockquote data-reveal style="--stagger:0"><p lang="ko">노출되었다는 것과 효과가 있다는 것은 다릅니다. 누가 노출되는지부터 봐야 합니다.</p><p lang="en">Exposure isn't effect. Start by asking who got exposed.</p></blockquote><blockquote data-reveal style="--stagger:1"><p lang="ko">그룹이 참여 행동으로 정해지면 대조군은 대조군이 아닙니다. 배정은 자기 선택이 일어나기 전에 이뤄져야 합니다.</p><p lang="en">If groups are defined by what players did, the control isn't a control. Assignment has to happen before anyone self-selects.</p></blockquote><blockquote data-reveal style="--stagger:2"><p lang="ko">이탈 예측 모델은 실험 분석의 층화 도구로도 쓸 수 있습니다.</p><p lang="en">A churn model doubles as a stratification tool for experiment analysis.</p></blockquote></div>

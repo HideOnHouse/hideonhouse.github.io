@@ -36,7 +36,6 @@
 <link rel="stylesheet" href="/assets/css/tokens.css">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="stylesheet" href="/assets/css/case.css">
-<link rel="stylesheet" href="/assets/css/widgets/always-on-vs-on-demand.css">
 </head>
 <body class="case">
 <span hidden data-title-ko="지원 종료 플랫폼에서 ML 파이프라인 이전 — HideOnHouse" data-title-en="Moving ML pipelines off a deprecated platform, cost model first — HideOnHouse"></span>
@@ -66,11 +65,9 @@
           <h1 class="case-title"><span lang="ko">지원 종료 플랫폼에서 ML 파이프라인 이전</span><span lang="en">Moving ML pipelines off a deprecated platform, cost model first</span></h1>
           <p class="case-sub"><span lang="ko">비용 모델부터</span><span lang="en"></span></p>
           <p lang="ko" class="case-hook">작업별 비용 모델을 먼저 만들고 이전했습니다. 모델링한 정가 기준 컴퓨팅 비용은 약 3분의 2 낮았고, 이전 후 적정 크기 조정으로 실제 청구액을 추가로 줄였습니다.</p><p lang="en" class="case-hook">Built a per-job cost model, then migrated. At list prices the modelled compute cost came out about two thirds lower, and right-sizing after the move cut the actual bill further.</p>
-          <a class="btn is-primary ch-try" href="#explore"><span lang="ko">직접 해보기</span><span lang="en">Try the demo</span> <span aria-hidden="true">↓</span> <span class="ch-try-s"><span lang="ko">30초</span><span lang="en">30 sec</span></span></a>
         </div>
         <figure class="ch-fig">
-          <a href="#explore" class="ch-sig" data-label-ko="데모로 이동" data-label-en="Jump to the demo" aria-label="데모로 이동"><svg class="sg is-big" viewBox="0 0 320 150" aria-hidden="true"><line class="sg-ax" x1="24" x2="300" y1="126.5" y2="126.5"/><line class="sg-ax" x1="24.5" x2="24.5" y1="14" y2="126"/><line class="sg-flat" x1="24" x2="300" y1="58" y2="58"/><path class="sg-rise" d="M24 120 L300 22"/><rect class="sg-wash" x="24" y="14" width="174.6" height="112"/><line class="sg-thr" x1="198.6" x2="198.6" y1="14" y2="126"/><circle class="sg-acc" cx="198.6" cy="58" r="5"/></svg></a>
-          <figcaption><span lang="ko">상시 가동 클러스터 vs 온디맨드 배치</span><span lang="en">Always-on cluster versus on-demand batch</span></figcaption>
+          <div class="ch-sig is-static"><svg class="sg is-big" viewBox="0 0 320 150" aria-hidden="true"><line class="sg-ax" x1="24" x2="300" y1="126.5" y2="126.5"/><line class="sg-ax" x1="24.5" x2="24.5" y1="14" y2="126"/><line class="sg-flat" x1="24" x2="300" y1="58" y2="58"/><path class="sg-rise" d="M24 120 L300 22"/><rect class="sg-wash" x="24" y="14" width="174.6" height="112"/><line class="sg-thr" x1="198.6" x2="198.6" y1="14" y2="126"/><circle class="sg-acc" cx="198.6" cy="58" r="5"/></svg></div>
         </figure>
       </div>
       <dl class="facts"><div data-reveal style="--stagger:0"><dt class="label"><span lang="ko">직접 만든 구성 요소</span><span lang="en">Components I built</span></dt><dd class="mono tnum">6<small>/14</small></dd></div><div data-reveal style="--stagger:1"><dt class="label"><span lang="ko">함께 만든 부분</span><span lang="en">Built with others</span></dt><dd class="mono tnum">3</dd></div><div data-reveal style="--stagger:2"><dt class="label"><span lang="ko">반복</span><span lang="en">Iterations</span></dt><dd class="mono tnum">9</dd></div><div data-reveal style="--stagger:3"><dt class="label"><span lang="ko">기록한 결정</span><span lang="en">Decisions logged</span></dt><dd class="mono tnum">6</dd></div></dl>
@@ -88,19 +85,9 @@
     </div>
   </section>
 
-  <section class="section" id="explore">
-    <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">02</span> <span lang="ko">직접 해보기</span><span lang="en">Try it</span></p><h2><span lang="ko">상시 가동 클러스터 vs 온디맨드 배치</span><span lang="en">Always-on cluster versus on-demand batch</span></h2><p lang="ko" class="sec-lede">GPU 작업을 상시 가동 공용 클러스터 대신 0까지 줄어드는 AWS Batch로 옮긴 이유</p><p lang="en" class="sec-lede">Why GPU jobs moved to AWS Batch, which scales to zero, instead of an always-on shared cluster</p></div>
-      <div class="widget card" data-widget="always-on-vs-on-demand" data-module="/assets/js/widgets/always-on-vs-on-demand.js">
-        <div class="widget-fallback"><p lang="ko">상시 클러스터는 작업이 없어도 비용이 나갑니다. 하루 몇 번, 짧게 도는 배치 작업이라면 작업할 때만 인스턴스를 띄우고 끝나면 0으로 줄이는 쪽이 쌉니다. 작업이 거의 쉬지 않고 돈다면 반대가 됩니다. ML GPU 작업은 앞의 경우였습니다.</p><p lang="en">An always-on cluster costs money even when idle. For a few short batch jobs a day, starting instances only for the job and scaling to zero afterwards is cheaper; if jobs ran almost continuously, it would be the other way round. Our ML GPU jobs were the first case.</p></div>
-      </div>
-      <p class="widget-cap"><span class="chip is-quiet"><span lang="ko">예시 · 합성 데이터</span><span lang="en">Illustrative · synthetic data</span></span> <span lang="ko">설명용 예시입니다. 상대 단위의 합성 값이며 실제 비용이 아닙니다.</span><span lang="en">Illustrative only. Synthetic values in relative units, not real costs.</span> <span lang="ko">결정적 계산입니다. 상시 비용 = 노드 수 × 24시간 × 30일 × 단가 1. 온디맨드 비용 = 작업 수 × (실행 + 시작 지연) × 30일 × 단가 비율. 모든 기본값과 단가는 임의의 상대 단위이며, 실제 인스턴스 종류, 가격, 작업 일정, 절감률과 무관합니다.</span><span lang="en">A deterministic formula. Always-on = nodes × 24h × 30 days × unit price 1. On-demand = jobs × (runtime + start-up) × 30 days × price ratio. All defaults and prices are arbitrary relative units, unrelated to real instance types, prices, job schedules or savings.</span></p>
-    </div>
-  </section>
-
   <section class="section" id="ownership">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">03</span> <span lang="ko">담당</span><span lang="en">Ownership</span></p><h2><span lang="ko">직접 한 일과 함께 한 일</span><span lang="en">What I did, and what I did with others</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">02</span> <span lang="ko">담당</span><span lang="en">Ownership</span></p><h2><span lang="ko">직접 한 일과 함께 한 일</span><span lang="en">What I did, and what I did with others</span></h2></div>
       <div class="own-grid">
         <div class="own-col is-me" data-reveal><p class="own-h"><i class="own-sw is-me" aria-hidden="true"></i><span lang="ko">직접</span><span lang="en">Mine</span> <span class="mono tnum">7</span></p><ul><li><span lang="ko">작업별 현행 vs 목표 비용 모델과 스케줄러 옵션 비교</span><span lang="en">The per-job as-is versus to-be cost model, and the scheduler comparison</span></li><li><span lang="ko">EMR 환경, IAM·ACL, 관리형 Spark → EMR 코드 포팅</span><span lang="en">The EMR environment, IAM and ACLs, and the managed-Spark-to-EMR code port</span></li><li><span lang="ko">공용 EKS 기각과 AWS Batch(ECS) 설계·이전</span><span lang="en">Rejecting the shared EKS cluster, and designing and moving GPU jobs to AWS Batch (ECS)</span></li><li><span lang="ko">PySpark 2.x → 3.5, TensorFlow 1.x → 2.x, OS 업그레이드</span><span lang="en">PySpark 2.x → 3.5, TensorFlow 1.x → 2.x, and OS upgrades</span></li><li><span lang="ko">이전 후 적정 크기 조정, NAT → VPC 피어링, 일일 비용·헬스체크, 완료 감시</span><span lang="en">Post-move right-sizing, NAT → VPC peering, a daily cost and health check, and a completion watchdog</span></li><li><span lang="ko">스토리지 접두사별 분석, 수명주기 정책, 12개월 비용 예측</span><span lang="en">Per-prefix storage analysis, lifecycle policies and a 12-month cost projection</span></li><li><span lang="ko">출력 크기 제한을 쓰기 단계에서 처리해 다른 팀 후처리 잡 제거</span><span lang="en">Handling the output-size cap at write time, which removed another team's post-processing job</span></li></ul></div>
         <div class="own-col is-with" data-reveal style="--stagger:1"><p class="own-h"><i class="own-sw is-shared" aria-hidden="true"></i><span lang="ko">함께</span><span lang="en">With others</span> <span class="mono tnum">3</span></p><ul><li><span lang="ko">중앙 플랫폼 팀: 기존 플랫폼, 공용 Airflow, 공용 EKS 소유와 플랫폼 측 장애 수정</span><span lang="en">Central platform team: owned the old platform, the shared Airflow and the shared EKS, and fixed platform-side faults</span></li><li><span lang="ko">동료: 스토리지 수명주기 정책 리뷰, Airflow v2 일부 인수</span><span lang="en">Colleagues: reviewed the storage lifecycle policy, took over parts of the Airflow v2 work</span></li><li><span lang="ko">데이터 플랫폼 팀: 하류 적재, 파이프라인 테스트 협의</span><span lang="en">Data platform team: downstream ingestion, consulted on pipeline testing</span></li></ul></div>
@@ -111,7 +98,7 @@
 
   <section class="section" id="architecture">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">04</span> <span lang="ko">아키텍처</span><span lang="en">Architecture</span></p><h2><span lang="ko">이전 전과 후. 이전 후에는 각 구성 요소의 역할이 하나씩입니다.</span><span lang="en">Before and after. After the move, each component has exactly one job.</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">03</span> <span lang="ko">아키텍처</span><span lang="en">Architecture</span></p><h2><span lang="ko">이전 전과 후. 이전 후에는 각 구성 요소의 역할이 하나씩입니다.</span><span lang="en">Before and after. After the move, each component has exactly one job.</span></h2></div>
       
   <div class="arch" data-arch style="--lanes:2">
     <ul class="own-legend arch-legend"><li><i class="own-sw is-me" aria-hidden="true"></i><span lang="ko">직접 구축</span><span lang="en">Built by me</span> <span class="mono tnum">6</span></li><li><i class="own-sw is-other" aria-hidden="true"></i><span lang="ko">다른 팀 소유</span><span lang="en">Owned by another team</span> <span class="mono tnum">8</span></li></ul>
@@ -194,7 +181,7 @@
 
   <section class="section" id="iterations">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">05</span> <span lang="ko">반복</span><span lang="en">Iterations</span></p><h2><span lang="ko">무엇이 바뀌었고, 왜 바꿨나</span><span lang="en">What changed, and why</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">04</span> <span lang="ko">반복</span><span lang="en">Iterations</span></p><h2><span lang="ko">무엇이 바뀌었고, 왜 바꿨나</span><span lang="en">What changed, and why</span></h2></div>
       <div class="tl" data-tl>
     <div class="tl-ruler">
       <div class="tl-track">
@@ -302,7 +289,7 @@
 
   <section class="section" id="decisions">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">06</span> <span lang="ko">결정 로그</span><span lang="en">Decision log</span></p><h2><span lang="ko">무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나</span><span lang="en">What was asked, what settled it, what was chosen</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">05</span> <span lang="ko">결정 로그</span><span lang="en">Decision log</span></p><h2><span lang="ko">무엇을 묻고, 무엇으로 확인하고, 무엇을 골랐나</span><span lang="en">What was asked, what settled it, what was chosen</span></h2></div>
       <div class="declog" data-declog>
         <div class="dec-bar js-only"><span class="dec-count"><span lang="ko">결정 6개</span><span lang="en">6 decisions</span></span><button class="btn is-small is-ghost" type="button" data-expand aria-pressed="false"><span lang="ko">모두 펼치기</span><span lang="en">Expand all</span></button></div>
         <div class="dec-list">
@@ -384,7 +371,7 @@
 
   <section class="section" id="outcome">
     <div class="wrap">
-      <div class="sec-head"><p class="label idx"><span class="n">07</span> <span lang="ko">결과</span><span lang="en">Outcome</span></p><h2><span lang="ko">결과와 배운 점</span><span lang="en">Outcome and what I learned</span></h2></div>
+      <div class="sec-head"><p class="label idx"><span class="n">06</span> <span lang="ko">결과</span><span lang="en">Outcome</span></p><h2><span lang="ko">결과와 배운 점</span><span lang="en">Outcome and what I learned</span></h2></div>
       <div class="out-grid">
         <ol class="outcomes"><li data-reveal style="--stagger:0"><span class="mono">01</span><span lang="ko">모델링 결과: 정가 기준 월 컴퓨팅 비용이 기존 대비 약 3분의 2 낮게 추정됐습니다. 기존 플랫폼 비용은 팀에 청구된 적이 없어 산정한 값이므로, 이 수치는 관측값이 아닌 모델링 비교입니다.</span><span lang="en">Modelled: monthly compute at list prices came out about two thirds lower than before. The old platform was never billed to the team, so its cost was imputed; this is a modelled comparison, not an observed saving.</span></li><li data-reveal style="--stagger:1"><span class="mono">02</span><span lang="ko">관측 결과: 이전 후 적정 크기 조정으로 새 환경의 실제 청구액이 추가로 약 28% 줄었습니다.</span><span lang="en">Observed: right-sizing after the move cut the actual bill on the new stack by about a further 28%.</span></li><li data-reveal style="--stagger:2"><span class="mono">03</span><span lang="ko">NAT 경유 전송 비용을 거의 0으로 만들었습니다.</span><span lang="en">NAT transfer charges went to near zero.</span></li><li data-reveal style="--stagger:3"><span class="mono">04</span><span lang="ko">저장량 약 70% 감소, 월 스토리지 비용은 절반 넘게 감소 추정.</span><span lang="en">Stored data down about 70%; the monthly storage bill estimated to fall by more than half.</span></li><li data-reveal style="--stagger:4"><span class="mono">05</span><span lang="ko">팀이 고칠 수 없던 공용 플랫폼 장애 의존을 없앴고, 라이브러리·OS가 지원되는 버전으로 올라갔습니다.</span><span lang="en">Removed the dependency on shared-platform outages the team couldn't fix, and brought libraries and OS up to supported versions.</span></li></ol>
         <div class="learn"><blockquote data-reveal style="--stagger:0"><p lang="ko">비용 모델이 있으면 플랫폼 담당자와의 논의가 의견이 아니라 숫자로 진행됩니다. 다만 모델링한 절감과 관측한 절감은 구분해서 말해야 합니다.</p><p lang="en">With a cost model, discussions with platform owners run on numbers, not opinions. But modelled and observed savings have to be reported separately.</p></blockquote><blockquote data-reveal style="--stagger:1"><p lang="ko">간헐적인 GPU 작업에는 상시 클러스터보다 0까지 줄어드는 배치 실행이 맞습니다.</p><p lang="en">For bursty GPU work, batch execution that scales to zero beats an always-on cluster.</p></blockquote><blockquote data-reveal style="--stagger:2"><p lang="ko">대체 경로도 주 경로와 같은 단계를 거쳐야 합니다. 리전 장애 때 대체 경로가 분할 단계를 빠뜨린 것을 발견했습니다.</p><p lang="en">A fallback path must run the same steps as the main path. A regional outage revealed that ours had skipped the splitting step.</p></blockquote></div>

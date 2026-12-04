@@ -379,7 +379,7 @@ html:not(.js) .js-only { display: none !important; }
 }
 @keyframes nm-fade { from { opacity: 0; } }
 
-/* Widget signatures (home cards + case hero) */
+/* Case glyphs (home cards + case hero) */
 .sg { display: block; width: 100%; height: auto; overflow: visible; }
 .sg-cool-a { fill: color-mix(in srgb, var(--cool) 28%, transparent); stroke: var(--cool); stroke-width: 1.2; }
 .sg-acc-a { fill: color-mix(in srgb, var(--accent) 30%, transparent); stroke: var(--accent); stroke-width: 1.4; }

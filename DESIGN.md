@@ -60,7 +60,7 @@ Light (default) and dark are separately tuned, not inverted. Dark follows the sy
 
 The two data classes (accent vs cool) were run through the dataviz palette validator in both modes:
 lightness band, chroma floor, CVD separation (ΔE ≥ 20 protan) and contrast all pass.
-Rule of two: accent = the thing under study (current value, flagged class, the choice made); cool = what it is compared against. Anything else is ink or a tier step. Widgets follow the same rule, so blue never means "important".
+Rule of two: accent = the thing under study (current value, flagged class, the choice made); cool = what it is compared against. Anything else is ink or a tier step. Charts and glyphs follow the same rule, so blue never means "important".
 Identity is never colour-only: mirrored position (retained above / churned below the axis), legends, and direct labels.
 
 Texture: a fixed 3.5–5% fractal-noise layer over everything so flat fills feel like paper, not plastic.
@@ -125,30 +125,20 @@ Texture: a fixed 3.5–5% fractal-noise layer over everything so flat fills feel
 
 ---
 
-## 7. Charts (widgets)
-
-- One measure per chart (no dual axes): tier size and tier churn rate are two small multiples.
-- Mirrored histogram, each class normalised within itself so the rare class is visible; flagged region shaded with `--accent-wash`; threshold line + mono label.
-- PR curve with iso-F1 guides; the operating point is the only accent mark.
-- Hover tooltips on bins, bars and the operating point; a "표로 보기" table view; a polite live region announces the state ~450ms after input settles (not on every tick).
-- Widgets render their own SVG at the container's real width (ResizeObserver), so text never scales. The no-JS state is the widget spec's `fallback` prose, rendered by the build.
-
----
-
-## 8. Bilingual
+## 7. Bilingual
 
 Both languages ship in the HTML as sibling `[lang=ko]` / `[lang=en]` elements; `html[data-lang]` hides one. `?lang=en` and `?theme=dark` work as URL overrides; choices persist in `localStorage`. ARIA labels swap via `data-label-ko/en`.
 
-## 9. Build
-`node tools/build.mjs` regenerates everything from `data/content-v2.json`: `index.html`, `work/<id>/index.html` (x6), `404.html`, `sitemap.xml`, `robots.txt` and `tools/og/index.html` (the OG card source). It logs which widget modules exist on disk; a page only references widget JS/CSS that exists, so missing widgets cost no 404s. No bundler; ES modules served as-is. All internal links are root-absolute (`/…`) so `404.html` works at any depth; canonical, OG and sitemap URLs use `site.url` (https://hideonhouse.github.io).
+## 8. Build
+`node tools/build.mjs` regenerates everything from `data/content-v2.json`: `index.html`, `work/<id>/index.html` (x6), `404.html`, `sitemap.xml`, `robots.txt` and `tools/og/index.html` (the OG card source). No bundler; ES modules served as-is. All internal links are root-absolute (`/…`) so `404.html` works at any depth; canonical, OG and sitemap URLs use `site.url` (https://hideonhouse.github.io).
 - `node tools/icons.mjs` renders `favicon.ico` (16/32/48) and `assets/apple-touch-icon.png` (180) from `assets/favicon.svg`.
 - `node tools/og.mjs` renders `assets/og.png` (1200x630) from the OG card via headless Chrome.
-- `node tools/qa.mjs <outdir> [shots] [filter]` sweeps every page x 1440/1024/375 x KO/EN x light/dark: console errors+warnings, document overflow, widget mount state; optional full-page shots.
+- `node tools/qa.mjs <outdir> [shots] [filter]` sweeps every page x 1440/1024/375 x KO/EN x light/dark: console errors+warnings, failed requests, document overflow; optional full-page shots.
 - `node tools/links.mjs` checks every root-relative href/src/data-module and #anchor, plus sitemap URLs.
 All tools except build/links need the local server on :8791. They use `tools/chrome.mjs` (finds Chrome/Edge; `CHROME_PATH` overrides). No absolute local paths in the repo.
 Fonts: Pretendard (jsDelivr) and Hahmlet + JetBrains Mono (Google Fonts) with `display=swap`; `tokens.css` declares metric-adjusted local fallbacks (`size-adjust`/`ascent-override`) so the swap barely shifts layout.
 
-## 10. Components added in v2
+## 9. Components added in v2
 - **Ownership** (`own-*`, `data-owner`): four states, never colour alone. Mine = solid outline + filled accent dot + "직접/Mine"; shared = solid + accent ring + "공동/Shared"; other team = dashed outline, muted text + "다른 팀/Other team"; pre-existing = dotted + "기존/Pre-existing". Legend chips (`.own-legend`, `.own-sw`) always show counts.
 - **Architecture diagram** (`[data-arch]`): lanes are CSS grid columns (`--lanes`), nodes keep content order. `diagram.js` draws from the live layout: adjacent same-lane = straight drop, other same-lane = side arc, cross-lane = S-curve; below 860px lanes stack and arcs move to a 40px left gutter. Hover/focus/tap fills the panel with label, owner and in/out edges (with edge labels). No-JS: each node lists its outgoing edges.
 - **Architecture minimap** (`.mm`): build-time SVG thumbnail of the same graph, coloured by owner. Used on home cards, case hero and the OG card.
@@ -157,15 +147,13 @@ Fonts: Pretendard (jsDelivr) and Hahmlet + JetBrains Mono (Google Fonts) with `d
 - **Home timeline**: period bands on a year ruler; gaps between periods render as a hatched "기록 없음/no record" band; band and card light each other on hover/focus.
 - **Skills**: depth marker (filled = live service, half = built/R&D, ring = benchmarked); a segmented control dims other depths.
 - **Mobile nav**: `<details class="nav-menu">` below 760px, so it opens without JS; JS closes it on link, Escape, outside tap.
-- **Widget contract**: `<div class="widget" data-widget="id" data-module="/assets/js/widgets/id.js">fallback</div>`. `case.js` lazy-imports when near the viewport and calls `mount(root, {lang})`; the return may expose `setLang(lang)` and `destroy()`. On failure the fallback is restored. The synthetic-data caption sits outside the widget. Widgets own their padding (`clamp(20px,3vw,40px)`); the host adds none.
 - **404**: "out of distribution": a synthetic point cloud with the requested path plotted as an outlier.
 
-## 11. Changes in v3 (critique pass)
-- **Order**: home = hero → work → decisions → about + 4 principles (each links to its evidence) → timeline → skills/talks/other (collapsed `<details>`) → about this site → contact. Case = hero → facts → 01 context → 02 try it (widget) → 03 ownership → 04 architecture → 05 iterations → 06 decision log → 07 outcomes.
+## 10. Changes in v3 (critique pass)
+- **Order**: home = hero → work → decisions → about + 4 principles (each links to its evidence) → timeline → skills/talks/other (collapsed `<details>`) → about this site → contact. Case = hero → facts → 01 context → 02 ownership → 03 architecture → 04 iterations → 05 decision log → 06 outcomes.
 - **Rhythm**: `--section-y: clamp(56px, 6vw, 96px)`, one separator between sections, label above heading.
 - **Labels**: Hangul labels in sans 12px/600, tracking 0, `--ink-2`; mono caps only via `:lang(en)`.
-- **Widget signatures** (`.sg-*`): a static SVG glyph per widget (densities + threshold, dot pairs with flips, clusters, cost lines, CIs) replaces the minimap on home cards and the case hero. They preview the interaction, not the architecture. The one case without a demo (live-ml-reliability) gets a static two-lane flow glyph instead: no demo chip, no "Try the demo" button, no Try-it section, and its case sections renumber (`S()` counts them).
-- **Widget conventions**: the case section head carries the widget title; widgets render no title/kicker of their own. One KPI size (`--fs-num`; secondary values 0.75×). Insight callouts sit under the readouts in the right column when the column would otherwise be empty. In-progress readouts keep full ink and show an "in progress" marker; dimming means disabled only.
+- **Case glyphs** (`.sg-*`): a static SVG sketch per case (densities + threshold, dot pairs with flips, clusters, cost lines, two-lane flow, CIs), keyed by case id, on home cards and as the case-hero figure. Purely illustrative, not interactive, no links.
 - **Diagram routing**: orthogonal, in gutters; ports spread along card sides; cross-lane edges between lanes, multi-lane edges on a bus under the stage; cards paint above edges. Below 768px no cross-lane lines: each node lists numbered "→ 10 title" chips, only in-lane verticals are drawn. Nodes may carry a `note` (e.g. "designed with the data platform team") shown on the card and in the panel.
 - **Iterations**: title + why by default, body in a disclosure; "expand all". Rail: active label above, years below, coincident marks nudged ≥14px, 24px hit areas.
 - **Contact**: GitHub is the primary CTA. `linkedin` and `resume_pdf` render only when non-null (see README). No email is published.
